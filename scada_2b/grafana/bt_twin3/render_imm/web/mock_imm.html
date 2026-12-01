@@ -1,0 +1,89 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>2B 트윈 몰입형</title>
+<style>
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#101930;color:#F2F5FA;font-family:"Malgun Gothic","Segoe UI",system-ui,sans-serif}
+#stage{position:absolute;inset:0}
+#stage img{position:absolute;pointer-events:none}
+.hl{animation:pulse 1.6s ease-in-out infinite} @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.hv{opacity:0;transition:opacity .15s}
+svg#hit{position:absolute;inset:0} svg#hit polygon{fill:rgba(0,0,0,0);cursor:pointer}
+.glass{position:absolute;background:rgba(14,22,42,.72);border:1px solid rgba(255,255,255,.12);border-radius:14px;backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.top{position:absolute;left:0;right:0;top:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 22px;background:linear-gradient(180deg,rgba(10,16,32,.85),rgba(10,16,32,0))}
+.h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.10);font-weight:700;font-size:15px} .h small{font-weight:400;color:#B8C2D3;font-size:12px}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.crit{background:#d03b3b;color:#fff} .idle{background:rgba(255,255,255,.10);color:#C9D1DF} .run{background:#fff;color:#0E1A33}
+.k{padding:10px 16px} .k span{display:block;font-size:12px;color:#B8C2D3} .k b{font-size:28px} .k b small{font-size:13px;color:#B8C2D3;font-weight:400;margin-left:3px}
+.row{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:8px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:13px} .row span{color:#B8C2D3}
+.tl{position:relative;padding:5px 16px 5px 36px;font-size:13px} .tl:before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.12)}
+.tl i{position:absolute;left:16px;top:10px;width:12px;height:12px;border-radius:50%;background:#101930;border:2px solid #8892A6} .tl.last i{border-color:#d03b3b;background:#d03b3b}
+.tl em{font-style:normal;color:#B8C2D3;display:block;font-size:12px}
+.stp{display:flex;gap:10px;align-items:center;margin:6px 16px;padding:8px 12px;border:1px solid rgba(255,255,255,.14);border-radius:8px;font-size:13px;font-weight:700} .stp em{font-style:normal;width:22px;height:22px;border-radius:50%;background:#7C93F5;color:#0E1A33;display:flex;align-items:center;justify-content:center;font-size:12px}
+.btn{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.18);cursor:pointer}
+.btn.p{background:#7C93F5;color:#0E1A33;border-color:#7C93F5}
+.al{display:grid;grid-template-columns:18px 70px 1fr 40px 56px;gap:8px;align-items:center;padding:8px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:13px}
+.lbl{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 12px;border-radius:999px;background:rgba(10,16,32,.86);border:1px solid rgba(255,255,255,.22);font-size:13px;font-weight:700;white-space:nowrap}
+.lbl b{color:#9FB3D9;font-weight:700} .lbl.bad{background:#d03b3b;border-color:#ff8a8a} .lbl.bad b{color:#fff} .lbl.sel{outline:2px solid #fff}
+.lbl:after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:18px;background:rgba(255,255,255,.6)} .lbl.bad:after{background:#ff7b7b}
+.chip{position:absolute;transform:translate(-50%,-100%);font-size:11px;font-weight:700;color:#3B2F17;background:#FCF1D8;border:1px solid #8B7349;border-radius:9px;padding:1px 7px}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#0B0B0B;border-radius:10px;padding:10px 14px;font-size:13px;border:2px solid #d03b3b;box-shadow:0 8px 20px rgba(0,0,0,.3)} .tip b{display:block;font-size:14px}
+</style></head><body>
+<div id="stage"></div>
+<svg id="hit" width="1920" height="1080"></svg>
+<div id="labels"></div>
+<div class="top"><b style="font-size:19px">Cellect 2B <span style="font-weight:400;opacity:.7">후공정 디지털 트윈</span></b><span id="crumb" style="opacity:.75">라인 전체</span>
+<span style="margin-left:auto;display:flex;gap:6px"><span class="st idle">● 대기 4</span><span class="st run">◐ 진행 1</span><span class="st crit">◆ 이상 1</span></span><span style="font-size:13px;opacity:.75">운전 #39 · 수신 정상 1초 전</span></div>
+<div class="glass" style="left:22px;top:72px;width:280px"><div class="h">이 운전<small>#39 · 09:45 시작</small></div>
+<div style="display:grid;grid-template-columns:1fr 1fr"><div class="k"><span>투입</span><b>6</b></div><div class="k"><span>완료</span><b>3<small>/ 6</small></b></div><div class="k"><span>GOOD</span><b>2</b></div><div class="k"><span>NG</span><b>0</b></div><div class="k"><span>격리</span><b>1</b></div><div class="k"><span>수율</span><b>66.7<small>%</small></b></div></div></div>
+<div class="glass" id="panel" style="right:22px;top:72px;width:410px;bottom:22px;display:flex;flex-direction:column;overflow:hidden"></div>
+<div class="glass" style="left:22px;bottom:22px;width:860px"><div class="h">알람<small>미확인 먼저 · 줄을 누르면 그 설비로</small></div>
+<div class="al" data-z="INSP" style="cursor:pointer"><span style="color:#ff6b6b">◆</span><span>09:57:23</span><b>메인 검사 · 계측 응답 없음</b><span style="color:#B8C2D3">활성</span><span class="st crit">미확인</span></div>
+<div class="al" data-z="ISO" style="cursor:pointer"><span style="color:#8892A6">▲</span><span>09:52:01</span><span>발열 격리 · PACK 104</span><span style="color:#B8C2D3">복귀</span><span class="st idle">확인</span></div></div>
+<script>
+// 상황(시험 #39): 메인 검사 계측 응답 없음 → 문제 설비 = INSP_STATION(4 m 컨베이어 · RFID ② · 스토퍼)
+const ZN = { IN: '입고 · RFID ①', ASRS: 'AS/RS', ISO: '발열 격리', INSP: '메인 검사', RT: '재검사', F2: '2층 분류' };
+const CNT = { IN: 6, ASRS: 6, ISO: 1, INSP: 2, RT: 0, F2: 2 };
+const BADGRP = ['INSP_STATION'], BADZONE = 'INSP';
+const INFO = {
+  INSP: { bad: true, title: '메인 검사 · 계측 응답 없음', rows: [['무엇', '메인 검사가 계측 엔진(serve)의 판정을 10초 넘게 못 받음'], ['어디', '4 m 롤러 컨베이어 · RFID ② 앞 스토퍼(PACK 103 대기)'], ['언제', '09:57:23 발생 · 18초째 · 미확인'], ['영향', '뒤 팩 105 · 106 랙에서 대기 · 라인 전체 정지 아님']],
+          why: [['09:57:05', 'PACK 103 도착', '검사 센서 감지 · RFID ② 읽음'], ['09:57:06', '계측 요청 보냄', 'D1700 ← 요청'], ['09:57:16', '응답 없음 10초', '제한 시간 초과'], ['09:57:23', '알람 발생', 'ENGINE_TIMEOUT · HMI 표시']],
+          steps: ['계측 엔진(serve) 확인 · 다시 켜기', 'HMI에서 알람 확인', '응답이 오면 검사가 자동으로 이어짐'] },
+  ASRS: { title: 'AS/RS · 정상', rows: [['지금', '105 · 106 보관 중(1열 1단 · 4열 1단)'], ['보관', '6팩 · 평균 144초 · 최고 43.8 °C'], ['크레인', 'A 6회 입고 · B 4회 출고 · 우선 인출 1']] },
+  ISO: { title: '발열 격리 · 정상', rows: [['지난 일', '09:52:01 PACK 104 격리(보관 43.8 °C > 41.0)'], ['처리', 'HMI 수거 완료 · 복귀 · 확인']] },
+  IN: { title: '입고 · RFID ① · 정상', rows: [['지나간 팩', '6 · 마지막 09:53:11'], ['RFID ①', '읽기 실패 0']] },
+  RT: { title: '재검사 · 정상', rows: [['재검사', '0회 · 정치 20초 규칙']] },
+  F2: { title: '2층 분류 · 정상', rows: [['GOOD 출하', '2 · 팔레트 2/4'], ['NG 배출', '0']] } };
+let sel = BADZONE;
+(async function () {
+  const shapes = await (await fetch('shapes.json')).json();
+  // 그림은 처음 한 번만 풀어 둠(blob 주소) — 5초마다 다시 그려도 가벼움(측정: 평균 3 ms)
+  const url = {}; async function load(n) { if (!url[n]) url[n] = URL.createObjectURL(await (await fetch(n)).blob()); return url[n]; }
+  const stage = document.getElementById('stage');
+  stage.innerHTML = '<img src="' + await load('base.jpg') + '" style="left:0;top:0;width:1920px;height:1080px">';
+  for (const z of Object.keys(ZN)) { const s = shapes[z]; const im = new Image(); im.src = await load('hv_' + z + '.png'); im.className = 'hv'; im.id = 'hv_' + z; im.style.left = s.bbox[0] + 'px'; im.style.top = s.bbox[1] + 'px'; stage.appendChild(im); }
+  for (const g of BADGRP) { const s = shapes[g]; const im = new Image(); im.src = await load('hl_' + g + '.png'); im.className = 'hl'; im.style.left = s.bbox[0] + 'px'; im.style.top = s.bbox[1] + 'px'; stage.appendChild(im); }
+  // 누르는 영역 = 구역 윤곽을 감싸는 다각형
+  const hit = document.getElementById('hit');
+  for (const z of Object.keys(ZN)) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'polygon'); p.setAttribute('points', shapes[z].hull.map(q => q.join(',')).join(' ')); p.dataset.z = z;
+    p.onmouseenter = () => document.getElementById('hv_' + z).style.opacity = 1; p.onmouseleave = () => document.getElementById('hv_' + z).style.opacity = z === sel ? .6 : 0; p.onclick = () => pick(z); hit.appendChild(p); }
+  // 이름표(구역 윤곽 맨 위) · 지금 있는 팩
+  const L = document.getElementById('labels');
+  for (const z of Object.keys(ZN)) { const s = shapes[z]; const d = document.createElement('div'); d.className = 'lbl' + (z === BADZONE ? ' bad' : ''); d.dataset.z = z; d.style.left = s.top[0] + 'px'; d.style.top = (s.top[1] - 16) + 'px';
+    d.innerHTML = (z === BADZONE ? '◆ ' : '') + ZN[z] + ' <b>' + CNT[z] + '</b>' + (z === BADZONE ? ' <span style="font-size:11px;background:#fff;color:#d03b3b;border-radius:8px;padding:0 6px">이상</span>' : ''); d.onclick = () => pick(z); L.appendChild(d); }
+  const st = shapes['INSP_STATION'];
+  L.insertAdjacentHTML('beforeend', '<div class="chip" style="left:' + st.center[0] + 'px;top:' + (st.center[1] - 6) + 'px">103</div>');
+  L.insertAdjacentHTML('beforeend', '<div class="tip" style="left:' + (st.bbox[2] + 18) + 'px;top:' + (st.bbox[1] - 70) + 'px"><b>◆ 계측 응답 없음</b>PACK 103 · 검사 위치 · 18초째 대기</div>');
+  document.querySelectorAll('.al[data-z]').forEach(a => a.onclick = () => pick(a.dataset.z));
+  pick(BADZONE); window.__ready = true;
+})();
+function pick(z) {
+  sel = z; document.querySelectorAll('.hv').forEach(h => h.style.opacity = h.id === 'hv_' + z ? .6 : 0);
+  document.querySelectorAll('.lbl').forEach(l => l.classList.toggle('sel', l.dataset.z === z));
+  document.getElementById('crumb').textContent = '라인 전체 › ' + ZN[z];
+  const I = INFO[z], P = document.getElementById('panel');
+  let h = '<div class="h" style="' + (I.bad ? 'background:#d03b3b;border:0' : '') + '"><span>' + (I.bad ? '◆ ' : '') + I.title + '</span>' + (I.bad ? '<span style="margin-left:auto;font-size:12px;background:#fff;color:#d03b3b;border-radius:999px;padding:2px 9px">미확인 18초</span>' : '<span class="st idle" style="margin-left:auto">● 대기</span>') + '</div>';
+  h += I.rows.map(r => '<div class="row"><span>' + r[0] + '</span><div>' + r[1] + '</div></div>').join('');
+  if (I.why) h += '<div class="h" style="border-top:1px solid rgba(255,255,255,.10)">왜 · 직전 신호<small>시간 순</small></div>' + I.why.map((w, i) => '<div class="tl' + (i === I.why.length - 1 ? ' last' : '') + '"><i></i><b>' + w[0] + '</b> ' + w[1] + '<em>' + w[2] + '</em></div>').join('');
+  if (I.steps) h += '<div class="h" style="border-top:1px solid rgba(255,255,255,.10)">할 일</div>' + I.steps.map((s, i) => '<div class="stp"><em>' + (i + 1) + '</em>' + s + '</div>').join('');
+  h += '<div style="display:flex;gap:8px;padding:12px 16px;margin-top:auto"><span class="btn p">' + ZN[z] + ' 상세 ›</span>' + (I.bad ? '<span class="btn">PACK 103 기록</span>' : '') + '<span class="btn">사건 일지</span></div>';
+  P.innerHTML = h;
+}
+</script></body></html>

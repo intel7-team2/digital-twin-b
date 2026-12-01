@@ -1,0 +1,809 @@
+{
+ "uid": "cellect-2b-storage",
+ "title": "Cellect 2B · 03 보관 · 격리",
+ "tags": [
+  "2B",
+  "시안"
+ ],
+ "timezone": "Asia/Seoul",
+ "editable": true,
+ "graphTooltip": 1,
+ "refresh": "",
+ "schemaVersion": 41,
+ "time": {
+  "from": "now-7d",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "run_id",
+    "label": "운전",
+    "type": "query",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "battery-db"
+    },
+    "refresh": 1,
+    "sort": 0,
+    "includeAll": false,
+    "multi": false,
+    "query": "SELECT run_id AS __value, '#' || run_id || ' · ' || to_char(started_at AT TIME ZONE 'Asia/Seoul', 'MM-DD HH24:MI') || ' · ' || coalesce(scene_version, '') || CASE WHEN purpose = 'fake' THEN ' · 시험 기록' ELSE '' END AS __text FROM sim_run WHERE line = '2B' ORDER BY run_id DESC",
+    "definition": "2B 운전 목록",
+    "current": {},
+    "options": [],
+    "hide": 0
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 201,
+   "type": "stat",
+   "title": "보관한 팩",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT count(*) FROM v_2b_rack WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#4F7DF3",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 202,
+   "type": "stat",
+   "title": "평균 보관 시간 (근사)",
+   "description": "크레인 A 입고 → 크레인 B 출고. 출고 시각은 근사 — 라인이 출고 순간을 남기지 않아 '첫 검사 30초 전'(격리는 '격리 판정 20초 전')으로 둠 (post_storage.retrieved_est = true). 시뮬레이션은 에이징을 1분대로 줄여 둠",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 4,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT round(avg(extract(epoch FROM retrieved_at - stored_at))) FROM v_2b_rack WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#2A3866",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 203,
+   "type": "stat",
+   "title": "최장 보관 시간 (근사)",
+   "description": "크레인 A 입고 → 크레인 B 출고. 출고 시각은 근사 — 라인이 출고 순간을 남기지 않아 '첫 검사 30초 전'(격리는 '격리 판정 20초 전')으로 둠 (post_storage.retrieved_est = true).",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT max(extract(epoch FROM retrieved_at - stored_at)) FROM v_2b_rack WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#2A3866",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 204,
+   "type": "stat",
+   "title": "최고 보관 온도",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT max(storage_temp_c) FROM v_2b_rack WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "celsius",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#159A6C",
+        "value": null
+       },
+       {
+        "color": "#F2B705",
+        "value": 35
+       },
+       {
+        "color": "#D9480F",
+        "value": 41
+       }
+      ]
+     },
+     "noValue": "미수집",
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 205,
+   "type": "stat",
+   "title": "발열 격리",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT count(*) FILTER (WHERE hot) FROM v_2b_rack WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#159A6C",
+        "value": null
+       },
+       {
+        "color": "#F2B705",
+        "value": 1
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 206,
+   "type": "stat",
+   "title": "발열 → 수거 확인",
+   "description": "발열 알람 발생 → HMI '격리 팩 수거 완료' 확인까지 평균",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 20,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT round(avg(extract(epoch FROM acked_at - raised_at))) FROM alarm WHERE run_id = $run_id AND code = 'HEAT_ISO'"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#2A3866",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 207,
+   "type": "barchart",
+   "title": "팩별 보관 온도 (41 °C 이상 = 발열 → 우선 인출 · 격리)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT 'PACK ' || plc_no || ' ' || pack_type || 'S' AS \"팩\", storage_temp_c AS \"보관 온도\" FROM v_2b_rack WHERE run_id = $run_id ORDER BY stored_at"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "celsius",
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0,
+      "thresholdsStyle": {
+       "mode": "dashed"
+      }
+     },
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#159A6C",
+        "value": null
+       },
+       {
+        "color": "#F2B705",
+        "value": 35
+       },
+       {
+        "color": "#D9480F",
+        "value": 41
+       }
+      ]
+     },
+     "min": 20,
+     "max": 46
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "vertical",
+    "xTickLabelRotation": -45,
+    "showValue": "auto",
+    "barWidth": 0.8,
+    "legend": {
+     "showLegend": false
+    },
+    "tooltip": {
+     "mode": "single"
+    },
+    "colorByField": "보관 온도"
+   }
+  },
+  {
+   "id": 208,
+   "type": "barchart",
+   "title": "팩별 보관 시간 (출고 시각 근사)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 4,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT 'PACK ' || plc_no || ' ' || pack_type || 'S' AS \"팩\", extract(epoch FROM retrieved_at - stored_at) AS \"보관 시간\" FROM v_2b_rack WHERE run_id = $run_id ORDER BY stored_at"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#4F7DF3"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "vertical",
+    "xTickLabelRotation": -45,
+    "showValue": "auto",
+    "barWidth": 0.8,
+    "legend": {
+     "showLegend": false
+    },
+    "tooltip": {
+     "mode": "single"
+    }
+   }
+  },
+  {
+   "id": 209,
+   "type": "table",
+   "title": "랙 칸 사용 기록",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 13,
+    "w": 14,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT rack_slot AS \"칸\", rack_col || '열 ' || rack_row || '단' AS \"위치\", 'PACK ' || plc_no AS \"팩\", pack_type || 'S' AS \"종류\", stored_at AS \"입고\", retrieved_at AS \"출고\", CASE WHEN retrieved_est THEN '근사' ELSE '' END AS \"출고 시각\", dwell_s AS \"보관 s\", storage_temp_c AS \"온도 °C\", CASE WHEN hot THEN '발열' ELSE '' END AS \"상태\" FROM v_2b_rack WHERE run_id = $run_id ORDER BY stored_at"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "center",
+      "cellOptions": {
+       "type": "auto"
+      },
+      "inspect": false,
+      "minWidth": 50
+     },
+     "noValue": ""
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "온도 °C"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#159A6C",
+           "value": null
+          },
+          {
+           "color": "#F2B705",
+           "value": 35
+          },
+          {
+           "color": "#D9480F",
+           "value": 41
+          }
+         ]
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "상태"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "발열": {
+            "color": "#D9480F",
+            "index": 0
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   }
+  },
+  {
+   "id": 210,
+   "type": "table",
+   "title": "발열 격리 이력",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 14,
+    "y": 13,
+    "w": 10,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT 'PACK ' || r.plc_no AS \"팩\", r.storage_temp_c AS \"보관 °C\", r.stored_at AS \"입고\", r.retrieved_at AS \"우선 인출\", pr.decided_at AS \"격리 판정\", a.acked_by AS \"확인\", round(extract(epoch FROM a.acked_at - a.raised_at)) AS \"알람→확인 s\" FROM v_2b_rack r JOIN post_result pr ON pr.pack_id = r.pack_id LEFT JOIN alarm a ON a.run_id = r.run_id AND a.code = 'HEAT_ISO' AND a.message LIKE '%PACK ' || r.plc_no || ' %' WHERE r.run_id = $run_id AND r.hot ORDER BY r.stored_at"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "center",
+      "cellOptions": {
+       "type": "auto"
+      },
+      "inspect": false,
+      "minWidth": 50
+     },
+     "noValue": ""
+    },
+    "overrides": []
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   }
+  },
+  {
+   "id": 211,
+   "type": "histogram",
+   "title": "보관 온도 분포 (2B 전체 운전) — 정상 25~35 °C · 발열 41~45 °C",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 22,
+    "w": 24,
+    "h": 7
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT storage_temp_c AS \"보관 온도\" FROM v_2b_rack WHERE storage_temp_c IS NOT NULL"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "celsius",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#4F7DF3"
+     },
+     "custom": {
+      "fillOpacity": 80,
+      "lineWidth": 1
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "bucketSize": 1,
+    "combine": false,
+    "legend": {
+     "showLegend": false
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "title": "01 메인",
+   "type": "link",
+   "url": "/d/cellect-2b-main?${run_id:queryparam}",
+   "icon": "dashboard"
+  },
+  {
+   "title": "02 품질 · 추적",
+   "type": "link",
+   "url": "/d/cellect-2b-quality?${run_id:queryparam}",
+   "icon": "dashboard"
+  },
+  {
+   "title": "03 보관 · 격리",
+   "type": "link",
+   "url": "/d/cellect-2b-storage?${run_id:queryparam}",
+   "icon": "dashboard"
+  },
+  {
+   "title": "04 흐름 · 리드타임",
+   "type": "link",
+   "url": "/d/cellect-2b-flow?${run_id:queryparam}",
+   "icon": "dashboard"
+  }
+ ]
+}

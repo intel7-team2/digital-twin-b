@@ -1,0 +1,24 @@
+apiVersion: 1
+# 2A와 같은 이름 · UID(battery-db). 접속 주소는 SCADA_PG_URL로 바꾼다:
+#   로컬 시험 DB  127.0.0.1:5434 (Start-Grafana-2B.ps1 기본)
+#   팀 공용 DB    127.0.0.1:5433 (SSH 터널, battery-db docs/server.md) — 비밀번호는 저장소에 두지 않음
+# grafana 계정의 동시 연결 5개는 2A · 2B Grafana가 같이 나눠 쓰므로 2B는 2개까지만.
+datasources:
+  - name: battery-db
+    uid: battery-db
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: $SCADA_PG_URL
+    user: grafana
+    editable: false
+    secureJsonData:
+      password: $SCADA_PG_PASSWORD
+    jsonData:
+      database: battery
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+      maxOpenConns: 2
+      maxIdleConns: 1
+      maxIdleConnsAuto: false
+      connMaxLifetime: 600

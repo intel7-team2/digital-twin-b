@@ -1,0 +1,1661 @@
+{
+ "uid": "cellect-2b-main",
+ "title": "Cellect 2B · 01 메인 · 운전 총괄",
+ "tags": [
+  "2B",
+  "시안"
+ ],
+ "timezone": "Asia/Seoul",
+ "editable": true,
+ "graphTooltip": 1,
+ "refresh": "30s",
+ "schemaVersion": 41,
+ "time": {
+  "from": "now-7d",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "run_id",
+    "label": "운전",
+    "type": "query",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "battery-db"
+    },
+    "refresh": 1,
+    "sort": 0,
+    "includeAll": false,
+    "multi": false,
+    "query": "SELECT run_id AS __value, '#' || run_id || ' · ' || to_char(started_at AT TIME ZONE 'Asia/Seoul', 'MM-DD HH24:MI') || ' · ' || coalesce(scene_version, '') || CASE WHEN purpose = 'fake' THEN ' · 시험 기록' ELSE '' END AS __text FROM sim_run WHERE line = '2B' ORDER BY run_id DESC",
+    "definition": "2B 운전 목록",
+    "current": {},
+    "options": [],
+    "hide": 0
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "선택 운전",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 6,
+    "h": 3
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT '#' || run_id || ' · ' || coalesce(scene_version, '') AS v FROM v_2b_run_kpi WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#1E2A4F",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "데이터 종류",
+   "description": "purpose = 'fake' 는 우리 실제 PLC 시험 기록을 옮긴 화면 개발용 데이터",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 6,
+    "y": 0,
+    "w": 4,
+    "h": 3
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT CASE WHEN purpose = 'fake' THEN '시험 기록 (fake)' ELSE '실데이터' END AS v FROM v_2b_run_kpi WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#2A3866",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "2B 수신 상태",
+   "description": "v_2b_feed: 번역기가 30초마다 남기는 수신 상태(collector_health · v_collector_status, 2A와 같은 표 · 90초 넘으면 끊김) + 열린 운전. 운전 중 · 수신 정상 / 라인 쉼 · 수집기 정상(초록), 밀림 · 실패 사건(노랑), 수신 끊김(운전 중) · 일지 기록기 멈춤(빨강), 라인 · 수집기 꺼짐(회색)",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 10,
+    "y": 0,
+    "w": 4,
+    "h": 3
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT label FROM v_2b_feed"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#8F9BBB",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집",
+     "mappings": [
+      {
+       "type": "regex",
+       "options": {
+        "pattern": "^운전 중.*",
+        "result": {
+         "color": "#159A6C",
+         "index": 0
+        }
+       }
+      },
+      {
+       "type": "regex",
+       "options": {
+        "pattern": "^라인 쉼.*",
+        "result": {
+         "color": "#159A6C",
+         "index": 1
+        }
+       }
+      },
+      {
+       "type": "regex",
+       "options": {
+        "pattern": "^(밀림|실패).*",
+        "result": {
+         "color": "#F2B705",
+         "index": 2
+        }
+       }
+      },
+      {
+       "type": "regex",
+       "options": {
+        "pattern": "^(수신 끊김|일지 기록기).*",
+        "result": {
+         "color": "#D9480F",
+         "index": 3
+        }
+       }
+      },
+      {
+       "type": "regex",
+       "options": {
+        "pattern": "^라인 · 수집기 꺼짐$",
+        "result": {
+         "color": "#8F9BBB",
+         "index": 4
+        }
+       }
+      }
+     ]
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "열린 알람 (2B)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 14,
+    "y": 0,
+    "w": 4,
+    "h": 3
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT count(*) FROM v_alarm_active WHERE line = '2B'"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#159A6C",
+        "value": null
+       },
+       {
+        "color": "#F2B705",
+        "value": 1
+       },
+       {
+        "color": "#D9480F",
+        "value": 3
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 5,
+   "type": "stat",
+   "title": "라인 상태",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 18,
+    "y": 0,
+    "w": 6,
+    "h": 3
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT state FROM v_station_now WHERE station_code = '2B-LINE'"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#8F9BBB",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 6,
+   "type": "stat",
+   "title": "투입 팩",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 3,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT packs_in FROM v_2b_run_kpi WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#4F7DF3",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 7,
+   "type": "stat",
+   "title": "GOOD",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 4,
+    "y": 3,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT good FROM v_2b_run_kpi WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#159A6C",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 8,
+   "type": "stat",
+   "title": "NG",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 3,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT ng FROM v_2b_run_kpi WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#D9480F",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 9,
+   "type": "stat",
+   "title": "발열 격리",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 3,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT iso FROM v_2b_run_kpi WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#F2B705",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 10,
+   "type": "stat",
+   "title": "수율 (격리 포함)",
+   "description": "GOOD / 판정 끝난 팩(GOOD + NG + 격리). HMI 운전 현황 수율과 같은 정의",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 3,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT yield_pct FROM v_2b_run_kpi WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#D9480F",
+        "value": null
+       },
+       {
+        "color": "#F2B705",
+        "value": 70
+       },
+       {
+        "color": "#159A6C",
+        "value": 85
+       }
+      ]
+     },
+     "noValue": "미수집",
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 11,
+   "type": "stat",
+   "title": "재검 회복",
+   "description": "재검사를 받은 팩 중 GOOD으로 돌아온 팩",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 20,
+    "y": 3,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT retest_recovered || ' / ' || retested AS v FROM v_2b_run_kpi WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#2A3866",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 12,
+   "type": "piechart",
+   "title": "판정 구성",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 7,
+    "w": 6,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT good AS \"GOOD\", ng AS \"NG\", iso AS \"발열 격리\" FROM v_2b_run_kpi WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "GOOD"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#159A6C"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "NG"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#D9480F"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "발열 격리"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#F2B705"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "pieType": "donut",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "values": [
+      "value"
+     ]
+    },
+    "displayLabels": [
+     "value"
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "type": "table",
+   "title": "AS/RS 랙 24칸 · 이 운전의 보관 기록 (칸 = 최고 보관 온도 °C)",
+   "description": "관통형 랙: 크레인 A 입고 → 크레인 B 출고. 칸 값 = 이 운전에서 그 칸에 보관된 팩의 최고 보관 온도. 41 °C 이상이면 발열 → 우선 인출 · 격리. (칸 위치는 시험 기록에 없어 4S 1~3열 · 6S 4~6열 빈칸 순서로 근사)",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 6,
+    "y": 7,
+    "w": 10,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT g.rack_row AS \"단\", max(CASE WHEN rack_col = 1 THEN storage_temp_c END) AS \"1열 4S\", max(CASE WHEN rack_col = 2 THEN storage_temp_c END) AS \"2열 4S\", max(CASE WHEN rack_col = 3 THEN storage_temp_c END) AS \"3열 4S\", max(CASE WHEN rack_col = 4 THEN storage_temp_c END) AS \"4열 6S\", max(CASE WHEN rack_col = 5 THEN storage_temp_c END) AS \"5열 6S\", max(CASE WHEN rack_col = 6 THEN storage_temp_c END) AS \"6열 6S\" FROM generate_series(1, 4) g(rack_row) LEFT JOIN v_2b_rack r ON r.rack_row = g.rack_row AND r.run_id = $run_id GROUP BY 1 ORDER BY 1 DESC"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "center",
+      "cellOptions": {
+       "type": "auto"
+      },
+      "inspect": false,
+      "minWidth": 50
+     },
+     "noValue": ""
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "1열 4S"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#2A3866",
+           "value": null
+          },
+          {
+           "color": "#4F7DF3",
+           "value": 1
+          },
+          {
+           "color": "#F2B705",
+           "value": 35
+          },
+          {
+           "color": "#D9480F",
+           "value": 41
+          }
+         ]
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "unit",
+        "value": "celsius"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "2열 4S"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#2A3866",
+           "value": null
+          },
+          {
+           "color": "#4F7DF3",
+           "value": 1
+          },
+          {
+           "color": "#F2B705",
+           "value": 35
+          },
+          {
+           "color": "#D9480F",
+           "value": 41
+          }
+         ]
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "unit",
+        "value": "celsius"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "3열 4S"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#2A3866",
+           "value": null
+          },
+          {
+           "color": "#4F7DF3",
+           "value": 1
+          },
+          {
+           "color": "#F2B705",
+           "value": 35
+          },
+          {
+           "color": "#D9480F",
+           "value": 41
+          }
+         ]
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "unit",
+        "value": "celsius"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "4열 6S"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#2A3866",
+           "value": null
+          },
+          {
+           "color": "#4F7DF3",
+           "value": 1
+          },
+          {
+           "color": "#F2B705",
+           "value": 35
+          },
+          {
+           "color": "#D9480F",
+           "value": 41
+          }
+         ]
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "unit",
+        "value": "celsius"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "5열 6S"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#2A3866",
+           "value": null
+          },
+          {
+           "color": "#4F7DF3",
+           "value": 1
+          },
+          {
+           "color": "#F2B705",
+           "value": 35
+          },
+          {
+           "color": "#D9480F",
+           "value": 41
+          }
+         ]
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "unit",
+        "value": "celsius"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "6열 6S"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#2A3866",
+           "value": null
+          },
+          {
+           "color": "#4F7DF3",
+           "value": 1
+          },
+          {
+           "color": "#F2B705",
+           "value": 35
+          },
+          {
+           "color": "#D9480F",
+           "value": 41
+          }
+         ]
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "unit",
+        "value": "celsius"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   }
+  },
+  {
+   "id": 14,
+   "type": "table",
+   "title": "NG · 격리 원인",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 7,
+    "w": 8,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT result AS \"결과\", cause AS \"원인\", packs AS \"팩\" FROM v_2b_ng_cause WHERE run_id = $run_id ORDER BY packs DESC"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "center",
+      "cellOptions": {
+       "type": "auto"
+      },
+      "inspect": false,
+      "minWidth": 50
+     },
+     "noValue": "기록 없음"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "결과"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "NG": {
+            "color": "#D9480F",
+            "index": 0
+           },
+           "ISO": {
+            "color": "#F2B705",
+            "index": 1
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   }
+  },
+  {
+   "id": 15,
+   "type": "stat",
+   "title": "평균 보관 시간 (근사)",
+   "description": "크레인 A 입고 → 크레인 B 출고. 출고 시각은 근사 — 라인이 출고 순간을 남기지 않아 '첫 검사 30초 전'(격리는 '격리 판정 20초 전')으로 둠 (post_storage.retrieved_est = true).",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 11,
+    "w": 4,
+    "h": 5
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT avg_dwell_s FROM v_2b_run_kpi WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#2A3866",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 16,
+   "type": "stat",
+   "title": "시간당 처리",
+   "description": "팩 / 시간 (입고 간격 기준)",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 20,
+    "y": 11,
+    "w": 4,
+    "h": 5
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT packs_per_hour FROM v_2b_run_kpi WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#2A3866",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "미수집",
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/.*/",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true
+   }
+  },
+  {
+   "id": 17,
+   "type": "table",
+   "title": "알람 이력 (이 운전)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 16,
+    "w": 14,
+    "h": 7
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT a.raised_at AS \"발생\", a.code AS \"코드\", a.station_code AS \"위치\", a.message AS \"내용\", a.acked_at AS \"확인\", a.acked_by AS \"확인자\", a.cleared_at AS \"해제\" FROM alarm a WHERE a.run_id = $run_id ORDER BY a.raised_at DESC"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "center",
+      "cellOptions": {
+       "type": "auto"
+      },
+      "inspect": false,
+      "minWidth": 50
+     },
+     "noValue": "기록 없음"
+    },
+    "overrides": []
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   }
+  },
+  {
+   "id": 18,
+   "type": "table",
+   "title": "운전 비교 (2B 전체)",
+   "description": "운전 번호를 누르면 그 운전으로 이동",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 14,
+    "y": 16,
+    "w": 10,
+    "h": 7
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT run_id AS rid, '#' || run_id AS \"운전\", to_char(started_at AT TIME ZONE 'Asia/Seoul', 'MM-DD HH24:MI') AS \"시작\", scene_version AS \"씬\", packs_in AS \"투입\", good AS \"GOOD\", ng AS \"NG\", iso AS \"격리\", yield_pct AS \"수율 %\", retested AS \"재검\" FROM v_2b_run_kpi ORDER BY run_id DESC"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "center",
+      "cellOptions": {
+       "type": "auto"
+      },
+      "inspect": false,
+      "minWidth": 50
+     },
+     "noValue": "기록 없음"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "수율 %"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#D9480F",
+           "value": null
+          },
+          {
+           "color": "#F2B705",
+           "value": 70
+          },
+          {
+           "color": "#159A6C",
+           "value": 85
+          }
+         ]
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "rid"
+      },
+      "properties": [
+       {
+        "id": "custom.hidden",
+        "value": true
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "운전"
+      },
+      "properties": [
+       {
+        "id": "links",
+        "value": [
+         {
+          "title": "이 운전 보기",
+          "url": "/d/cellect-2b-main?var-run_id=${__data.fields.rid}"
+         },
+         {
+          "title": "이 운전 흐름 · 리드타임",
+          "url": "/d/cellect-2b-flow?var-run_id=${__data.fields.rid}"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "title": "01 메인",
+   "type": "link",
+   "url": "/d/cellect-2b-main?${run_id:queryparam}",
+   "icon": "dashboard"
+  },
+  {
+   "title": "02 품질 · 추적",
+   "type": "link",
+   "url": "/d/cellect-2b-quality?${run_id:queryparam}",
+   "icon": "dashboard"
+  },
+  {
+   "title": "03 보관 · 격리",
+   "type": "link",
+   "url": "/d/cellect-2b-storage?${run_id:queryparam}",
+   "icon": "dashboard"
+  },
+  {
+   "title": "04 흐름 · 리드타임",
+   "type": "link",
+   "url": "/d/cellect-2b-flow?${run_id:queryparam}",
+   "icon": "dashboard"
+  }
+ ]
+}

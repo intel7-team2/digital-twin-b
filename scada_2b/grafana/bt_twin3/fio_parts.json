@@ -1,0 +1,5522 @@
+[
+{
+"prefab": "Rack",
+"key": "044a41f1-a878-4252-89c5-9dbf9236782f",
+"x": 266.0,
+"y": 25.0,
+"z": 136.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Rack",
+"key": "d1b07fc0-e1ca-42cb-af8c-7dd048e490b6",
+"x": 266.0,
+"y": 25.0,
+"z": 163.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "e06ac3d8-3323-4f3b-84a6-a1b9addc721d",
+"x": 298.0,
+"y": 2.0,
+"z": 184.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "dcfba1c7-b51a-4d9f-a251-5a0925341829",
+"x": 302.0,
+"y": 5.0,
+"z": 188.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "f4402c6c-9486-4da0-9eb0-e0548681bd1e",
+"x": 302.0,
+"y": 5.0,
+"z": 180.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "a68ded42-a0b6-489d-a8be-85b9a05c7ec7",
+"x": 281.0,
+"y": 5.0,
+"z": 188.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "b0b3d856-054a-4cf4-b528-dc4fa8c90c44",
+"x": 281.0,
+"y": 5.0,
+"z": 180.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "LoadingConveyor",
+"key": "6f9d4d25-f763-457e-9a77-a4dcef7a3044",
+"x": 285.0,
+"y": 2.0,
+"z": 184.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "StackerCrane",
+"key": "97a4bd1f-6f22-4bb9-9368-ee97ebce1e94",
+"x": 276.0,
+"y": 33.0,
+"z": 146.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"targetPosition"
+]
+},
+{
+"prefab": "StackerCrane",
+"key": "1fc4038d-3057-4398-b0c8-324d34512725",
+"x": 256.0,
+"y": 33.0,
+"z": 146.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"targetPosition"
+]
+},
+{
+"prefab": "LoadingConveyor",
+"key": "c054bf90-ccfe-4b99-aa0f-3f4ede9c6677",
+"x": 246.0,
+"y": 2.0,
+"z": 184.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "b847433d-8de7-425d-a2c3-3579ddf2ea7b",
+"x": 243.0,
+"y": 5.0,
+"z": 188.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "a0a12487-042f-4279-b64e-0bd509366165",
+"x": 243.0,
+"y": 5.0,
+"z": 180.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "Emitter",
+"key": "5816ffbd-6879-47c4-b7b3-111a56f33bbf",
+"x": 334.0,
+"y": 6.0,
+"z": 184.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "22b16b4e-00ae-4f76-8930-6a366153060c",
+"x": 330.0,
+"y": 2.0,
+"z": 184.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "50ae5ee5-ba0f-4c22-b526-86bc66446569",
+"x": 314.0,
+"y": 2.0,
+"z": 184.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerStop",
+"key": "61ee3b2a-8f7e-4658-aa75-67f517572ee8",
+"x": 318.0,
+"y": 3.0,
+"z": 184.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "77a0b7d0-33d3-4dde-837d-ed61a22c3861",
+"x": 322.0,
+"y": 5.0,
+"z": 188.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "139d7608-24f9-4c8a-b851-de7500fddf4d",
+"x": 322.0,
+"y": 5.0,
+"z": 180.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "8ab8579f-31f4-4794-a1c7-c8915c4ae737",
+"x": 322.0,
+"y": 8.0,
+"z": 189.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "b45fd6be-9b22-4a9e-b925-852c260043e4",
+"x": 322.0,
+"y": 8.0,
+"z": 179.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "RFIDReader",
+"key": "21ecd390-206f-4a54-a2e7-9dd946dc1ed3",
+"x": 321.0,
+"y": 4.0,
+"z": 188.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"GroupIO1"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "2827234b-c2a9-4aac-9a69-c8e03e86034f",
+"x": 234.0,
+"y": 2.0,
+"z": 184.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "ElectricSwitchboard",
+"key": "2609e2e8-6316-4563-bad2-fc1fc7f4232e",
+"x": 100.0,
+"y": 12.0,
+"z": 88.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "EmergencyStopButton",
+"key": "7f6b7546-b0b9-48ca-ada1-dd1af4e559e3",
+"x": 100.0,
+"y": 13.0,
+"z": 90.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "StartPushButton",
+"key": "50a67e7f-3fda-4495-a58f-237415cfd4fe",
+"x": 101.0,
+"y": 12.0,
+"z": 90.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "StopPushButton",
+"key": "fc93dec5-d8f9-49d7-9336-e39e689c7c55",
+"x": 100.0,
+"y": 12.0,
+"z": 90.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "ResetPushButton",
+"key": "c7e6ec87-2f65-418b-a205-60cf03d124ab",
+"x": 99.0,
+"y": 12.0,
+"z": 90.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Turntable",
+"key": "48275b85-39c9-48d9-bffd-6e7eaf79c465",
+"x": 219.0,
+"y": 2.0,
+"z": 184.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"roll"
+]
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "d26ae518-51c1-47d7-88a7-845e9284117a",
+"x": 228.0,
+"y": 5.0,
+"z": 188.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "6a1c95c7-8446-4dff-a21b-1e560ccb187a",
+"x": 228.0,
+"y": 5.0,
+"z": 180.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "46bbd13a-a697-475e-b301-661c4fa1361b",
+"x": 219.0,
+"y": 2.0,
+"z": 200.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "7050b543-01e5-4303-a676-99c650e22f13",
+"x": 223.0,
+"y": 5.0,
+"z": 201.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "98b3288c-4ee2-47df-b38d-1862e290c105",
+"x": 215.0,
+"y": 5.0,
+"z": 201.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "RollerStop",
+"key": "c189fbb6-3a6e-411d-836a-95ce73230c22",
+"x": 219.0,
+"y": 3.0,
+"z": 206.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "d69f6333-02ab-44db-878c-d2128deede0b",
+"x": 219.0,
+"y": 2.0,
+"z": 168.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "03aea867-65c7-4a0e-953d-b814c45430d4",
+"x": 223.0,
+"y": 5.0,
+"z": 162.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "787d1427-639f-411a-9944-209943026b9f",
+"x": 215.0,
+"y": 5.0,
+"z": 162.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "Turntable",
+"key": "2fdab9ce-de12-43f0-a86a-6ebff31ddc55",
+"x": 219.0,
+"y": 2.0,
+"z": 153.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"roll"
+]
+},
+{
+"prefab": "RollerConveyor4M",
+"key": "96293ec8-a1d1-4408-ab94-9a4cdafe3810",
+"x": 195.0,
+"y": 2.0,
+"z": 153.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerStop",
+"key": "7427b9bb-102a-4cf1-b023-9e231ac19cad",
+"x": 183.0,
+"y": 3.0,
+"z": 153.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "5d68aeb9-1cfc-4ec1-b637-65674e69be4f",
+"x": 187.0,
+"y": 5.0,
+"z": 157.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "5a29124d-3acb-410b-b867-b232c53611b2",
+"x": 187.0,
+"y": 5.0,
+"z": 149.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "RFIDReader",
+"key": "1a0782dc-87a5-41e0-9b48-3e770895ff0b",
+"x": 186.0,
+"y": 4.0,
+"z": 157.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"GroupIO1"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "bd86fb2e-fa22-4d22-ba22-b9756693b9b6",
+"x": 171.0,
+"y": 2.0,
+"z": 153.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "fd11852e-1edb-4742-bf05-86342a1b39b3",
+"x": 165.0,
+"y": 5.0,
+"z": 157.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "192469a6-6cd0-4111-bb67-dbfea254ebc4",
+"x": 165.0,
+"y": 5.0,
+"z": 149.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "Turntable",
+"key": "a2fe3829-0ef4-4f58-b2a5-86942b88362e",
+"x": 156.0,
+"y": 2.0,
+"z": 153.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"roll"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "126fbbf2-a0ce-4d28-8cea-743f1881688c",
+"x": 140.0,
+"y": 2.0,
+"z": 153.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "3cfcdee8-ded9-46cc-9994-31df4d658407",
+"x": 138.0,
+"y": 2.0,
+"z": 153.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Turntable",
+"key": "9e1d7483-fe3d-4896-a51c-f6d365984d05",
+"x": 122.0,
+"y": 2.0,
+"z": 153.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"roll"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "6c9d7a49-4b59-4e49-b1f0-557c367167bf",
+"x": 156.0,
+"y": 2.0,
+"z": 137.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "f75b088d-7a51-4d17-b7c0-7e7dc99ba514",
+"x": 160.0,
+"y": 5.0,
+"z": 133.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "0cd872a3-38d4-4901-a542-f0f987e45e3d",
+"x": 152.0,
+"y": 5.0,
+"z": 133.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "CurvedRollerConveyor",
+"key": "ff89afe1-b8c2-493e-96f3-808feccec9a2",
+"x": 152.0,
+"y": 2.0,
+"z": 122.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "40e5c04a-d8f0-4c09-9fd9-16391536fb5c",
+"x": 137.0,
+"y": 2.0,
+"z": 118.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerStop",
+"key": "13c4b7cd-ae7e-4b8f-a4f5-7e012bf5b63a",
+"x": 133.0,
+"y": 3.0,
+"z": 118.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "d00540fa-ef16-4844-8995-4e475c992952",
+"x": 137.0,
+"y": 5.0,
+"z": 122.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "a03efac4-c30b-4ce2-b402-5bca8ffb8c91",
+"x": 137.0,
+"y": 5.0,
+"z": 114.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "RFIDReader",
+"key": "d163bd87-cae7-430d-a76e-71e46d1446e8",
+"x": 136.0,
+"y": 4.0,
+"z": 122.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"GroupIO1"
+]
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "d080e869-cf7b-483d-983c-851e06074705",
+"x": 131.0,
+"y": 5.0,
+"z": 122.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "f7255bb8-d973-4483-8340-a09bc693e589",
+"x": 131.0,
+"y": 5.0,
+"z": 114.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "Turntable",
+"key": "f7533256-6fe9-4834-bbbd-757d75ec0442",
+"x": 122.0,
+"y": 2.0,
+"z": 118.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"roll"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "1bde9712-324f-4fce-ba50-105a15dacefa",
+"x": 122.0,
+"y": 2.0,
+"z": 134.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "5e05c54c-eec2-4856-9a79-570c16c64a53",
+"x": 122.0,
+"y": 2.0,
+"z": 137.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "DiffusePhotoelectricSensor",
+"key": "f96fa8fd-4664-4bdf-b7c2-0b3a272daae0",
+"x": 126.0,
+"y": 5.0,
+"z": 139.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "6fc92f42-dabf-4e5e-832e-3eef5a37bf86",
+"x": 106.0,
+"y": 2.0,
+"z": 153.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerStop",
+"key": "081b4c34-0f07-43a4-85d1-7834f9c51af4",
+"x": 100.0,
+"y": 3.0,
+"z": 153.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "DiffusePhotoelectricSensor",
+"key": "20fd904d-6fa7-4dd9-88ef-8bf48494b695",
+"x": 103.0,
+"y": 5.0,
+"z": 157.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Elevator",
+"key": "bac65439-315d-405a-a9ab-d83448543635",
+"x": 93.0,
+"y": 33.0,
+"z": 152.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": [
+"Roll"
+]
+},
+{
+"prefab": "InductiveSensor",
+"key": "afc71c1e-83b7-45bf-86c3-f9bbe8b0f903",
+"x": 89.0,
+"y": 3.0,
+"z": 146.0,
+"fwd": [
+0.0,
+-1.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "InductiveSensor",
+"key": "ad51ce06-5a4c-4b54-9e13-d84b41ba5f29",
+"x": 89.0,
+"y": 30.0,
+"z": 146.0,
+"fwd": [
+0.0,
+-1.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "0274ce41-c03f-463b-ba19-c6dffc1e8b30",
+"x": 107.0,
+"y": 27.0,
+"z": 153.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "515d3c02-08c9-4cdb-9a18-f4ebcb9b4fa3",
+"x": 122.0,
+"y": 27.0,
+"z": 153.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerStop",
+"key": "673fc2f1-5354-4c7d-87d5-115ada488664",
+"x": 128.0,
+"y": 28.0,
+"z": 153.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "DiffusePhotoelectricSensor",
+"key": "d740dc5c-aaec-4c54-b883-cd39f519f2f1",
+"x": 125.0,
+"y": 30.0,
+"z": 157.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "4f24db8b-e243-42d2-8d3d-6499fa7f9452",
+"x": 138.0,
+"y": 27.0,
+"z": 153.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "65d66369-6258-4cf5-a37b-d7ebd9ade2c5",
+"x": 154.0,
+"y": 27.0,
+"z": 153.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Remover",
+"key": "175033b2-cc50-45d5-a4c2-f21a9cb1919e",
+"x": 161.0,
+"y": 31.0,
+"z": 153.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "PickNPlace",
+"key": "ca6477dd-1c91-4314-9243-ac1aa4415579",
+"x": 127.0,
+"y": 36.0,
+"z": 150.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": [
+"beamVoltage"
+]
+},
+{
+"prefab": "BeltConveyor2M",
+"key": "36058434-6a90-4f43-9210-7c76c96f0bd3",
+"x": 124.0,
+"y": 28.0,
+"z": 140.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "BeltConveyor2M",
+"key": "e7f0f1db-3817-484c-a7e8-7af662ad5f07",
+"x": 124.0,
+"y": 28.0,
+"z": 124.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "BeltConveyor2M",
+"key": "a3a677c2-9f7a-447b-9ead-23473d9d0737",
+"x": 124.0,
+"y": 28.0,
+"z": 108.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "BeltConveyor2M",
+"key": "24fe5476-06b1-4f4a-a03b-974f2044fff6",
+"x": 136.0,
+"y": 28.0,
+"z": 144.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Remover",
+"key": "6112a9be-9268-4f9c-9b77-3fd399f7c432",
+"x": 140.0,
+"y": 34.0,
+"z": 144.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "46fc8f2a-394b-4ab3-b34c-5090d5daf605",
+"x": 128.0,
+"y": 33.0,
+"z": 102.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "7f2c86fa-cec1-41d6-baa1-dd3ceeb69156",
+"x": 120.0,
+"y": 33.0,
+"z": 102.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "Palletizer",
+"key": "ca277d6a-c1dd-4a2e-911e-42fde2e0415a",
+"x": 129.0,
+"y": 22.0,
+"z": 92.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"turn"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "51ae5084-86dc-4468-b9be-5dc0d569cc12",
+"x": 132.0,
+"y": 14.0,
+"z": 106.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RollerConveyor2M",
+"key": "b5fcbf94-9a48-4295-adcb-6adfcb9aa7a9",
+"x": 132.0,
+"y": 14.0,
+"z": 79.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectivePhotoelectricSensor",
+"key": "b2a413df-a4e9-4d45-998d-9d4d9df3d778",
+"x": 136.0,
+"y": 17.0,
+"z": 87.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "-0.0625",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "RetroreflectiveMirror",
+"key": "bdedaf1d-e6fb-4d93-ac3a-7097bd0ff27e",
+"x": 128.0,
+"y": 17.0,
+"z": 87.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "Emitter",
+"key": "46bae8c6-9348-4350-a9db-dbe7cf1f077b",
+"x": 132.0,
+"y": 18.0,
+"z": 110.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Remover",
+"key": "3a90144a-0cd4-408e-843f-5c84e72c55c1",
+"x": 132.0,
+"y": 18.0,
+"z": 75.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "PlatformL",
+"key": "5dea42d9-3644-481e-8dd5-693c8d186407",
+"x": 113.0,
+"y": 23.0,
+"z": 153.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformL",
+"key": "6232e691-9f51-452d-a267-2299448b9cbc",
+"x": 137.0,
+"y": 23.0,
+"z": 153.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformL",
+"key": "e3822799-f51e-448d-a4e3-e536c13cf4d2",
+"x": 161.0,
+"y": 23.0,
+"z": 153.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "722622d0-1731-40db-893f-bbb118b339f1",
+"x": 112.0,
+"y": 5.0,
+"z": 145.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "96421098-02fd-4b72-9b9e-7a85d84c020d",
+"x": 112.0,
+"y": 16.0,
+"z": 145.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "6322db16-fa8f-42d6-bb8b-e8c9d8c90560",
+"x": 112.0,
+"y": 5.0,
+"z": 161.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "4ef229cd-cd7b-475d-891e-9de27856736d",
+"x": 112.0,
+"y": 16.0,
+"z": 161.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "cf732c69-ea20-496f-8ea0-16cfd7c5eb09",
+"x": 135.0,
+"y": 5.0,
+"z": 145.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "dddf748e-5bf9-4c13-be1f-a26e7ff7d1ea",
+"x": 135.0,
+"y": 16.0,
+"z": 145.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "ed85a31b-f6b3-47ba-941a-f6f922cf82e0",
+"x": 135.0,
+"y": 5.0,
+"z": 161.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "3d2f3ee2-8db6-45b8-8e1b-5c8b5e191051",
+"x": 135.0,
+"y": 16.0,
+"z": 161.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "bfc6439b-4b67-4c0d-a08d-a8caa9a10878",
+"x": 168.0,
+"y": 5.0,
+"z": 145.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "985b8d49-5d87-47e5-af43-494b0ba94da8",
+"x": 168.0,
+"y": 16.0,
+"z": 145.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "76cbf4fb-9aa4-4bd4-b759-04245fd2cc50",
+"x": 168.0,
+"y": 5.0,
+"z": 161.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "8129e0ec-2b81-4af8-a4ac-d1af1af4a366",
+"x": 168.0,
+"y": 16.0,
+"z": 161.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "a76b6828-0f57-4ca6-adfd-b1503be725c8",
+"x": 308.0,
+"y": 10.0,
+"z": 100.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "90fee3d1-13c7-4574-b7cc-3e099ad4d435",
+"x": 239.0,
+"y": 10.0,
+"z": 100.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "6c63d747-9e0e-4d70-bd09-30b12dfae284",
+"x": 308.0,
+"y": 10.0,
+"z": 117.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "da26da35-4963-4088-97dd-3746901e93a9",
+"x": 239.0,
+"y": 10.0,
+"z": 117.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "5924f27f-79ca-4884-acf9-b3d31f47d621",
+"x": 308.0,
+"y": 10.0,
+"z": 134.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "8ae1c677-35d8-43b0-979d-f32a232a33f4",
+"x": 239.0,
+"y": 10.0,
+"z": 134.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "c75aba61-6177-4dcc-8cae-c553e1a5011e",
+"x": 308.0,
+"y": 10.0,
+"z": 151.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "f6e9f63d-46f9-4b3f-a459-d1353cae1343",
+"x": 239.0,
+"y": 10.0,
+"z": 151.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "f1101011-bbe0-40f5-9548-fcf4bd7a4dde",
+"x": 308.0,
+"y": 10.0,
+"z": 168.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "43253049-28ea-4bb4-ad74-ae0df78562a1",
+"x": 239.0,
+"y": 10.0,
+"z": 168.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "d5c50d2e-c2cd-485f-9b00-aede24ab3866",
+"x": 308.0,
+"y": 10.0,
+"z": 202.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "53eaf74a-c4c3-417c-bc83-ab158f3da052",
+"x": 239.0,
+"y": 10.0,
+"z": 202.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "f4295145-58fa-4111-89ed-102c876fab14",
+"x": 299.0,
+"y": 10.0,
+"z": 91.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "17c4ecf4-4dbc-4ebf-8f5e-1e02ee678c00",
+"x": 282.0,
+"y": 10.0,
+"z": 91.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "4921f2a9-a913-426a-9f12-da63708f10af",
+"x": 265.0,
+"y": 10.0,
+"z": 91.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "17b3cd39-019b-4e51-8c8e-268f46562ee0",
+"x": 248.0,
+"y": 10.0,
+"z": 91.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "e5261160-91b0-4fc8-937b-d00a9079aa62",
+"x": 282.0,
+"y": 10.0,
+"z": 211.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "d7bf9e97-0117-4db9-b4cc-27740b9fd973",
+"x": 265.0,
+"y": 10.0,
+"z": 211.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "22717431-dc69-4b64-a7ea-06c9f5970439",
+"x": 248.0,
+"y": 10.0,
+"z": 211.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "LightCurtainEmitter",
+"key": "bef6f420-312d-4050-8aac-11fc7faa9416",
+"x": 293.0,
+"y": 9.0,
+"z": 211.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": [
+"beam0"
+]
+},
+{
+"prefab": "LightCurtainReceiver",
+"key": "e3ef6e9c-e22c-4e51-b2a8-4fb4cdf8e4ae",
+"x": 303.0,
+"y": 9.0,
+"z": 211.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "38b7380c-8c29-4cae-a882-9424eadf174f",
+"x": 202.0,
+"y": 10.0,
+"z": 166.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "a8525ad6-da77-4b38-8ed6-721ccb6d9c65",
+"x": 202.0,
+"y": 10.0,
+"z": 140.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "8e255f2f-d6b8-49b7-afa1-ea3629db82f9",
+"x": 185.0,
+"y": 10.0,
+"z": 166.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "833a5d52-7acd-4433-8668-11e731ee4ecd",
+"x": 185.0,
+"y": 10.0,
+"z": 140.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "8b008290-85e2-4927-8d45-8ba633a71b80",
+"x": 145.0,
+"y": 10.0,
+"z": 107.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "5b16ce56-8e79-4f88-a4b6-b06685148696",
+"x": 162.0,
+"y": 10.0,
+"z": 107.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "e742e447-f9f2-4750-a7d0-cb53534ac2ca",
+"x": 171.0,
+"y": 10.0,
+"z": 116.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "47cfabc5-681a-4c91-ad2c-fdafda86e57e",
+"x": 229.0,
+"y": 10.0,
+"z": 204.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "61ccc78f-babd-4c3a-aa0a-c77b27089d6f",
+"x": 209.0,
+"y": 10.0,
+"z": 204.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "SafeguardL",
+"key": "5c3e51b9-2eb5-4eb4-8e08-5e7b8e3cfa16",
+"x": 219.0,
+"y": 10.0,
+"z": 213.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "be407b5c-ac0c-4d03-962e-d6116f041f95",
+"x": 84.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "6f3deb87-c6ad-47b5-92ce-4d9a2481f36e",
+"x": 84.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "5f04f691-3061-4141-be57-bf609b6843fb",
+"x": 101.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "d05d5a05-7b2e-4b3b-a150-34c140697d7e",
+"x": 101.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "19c53c44-c999-4bb0-8969-2c8a484b6b58",
+"x": 118.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "bdbe395a-82aa-4808-8a90-9525cfc94e61",
+"x": 118.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "295a30be-a64a-4994-a28e-169126b82028",
+"x": 135.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "67441ebc-288b-4884-bb42-75d20194a2f0",
+"x": 135.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "0faf9667-82aa-4e24-a72a-cf3e434c91da",
+"x": 152.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "7bb8d33b-1378-4b73-b240-2277ebdf71a9",
+"x": 152.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "a357e993-9f45-4c10-a7c0-35fb375ac77c",
+"x": 169.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "2e09661b-7b2a-47d3-9e34-5db4cfad24da",
+"x": 169.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "29c29b5d-d8cd-4369-87c2-93ca6caf7e2e",
+"x": 186.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "9f37840a-37e8-47ad-afd8-3c2b2d3d7a31",
+"x": 203.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "c13b43fa-13d0-42b0-bfa4-5db0356bb7f2",
+"x": 203.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "1e80bd4b-fdec-4eb2-91a9-8ddfd689d8fc",
+"x": 220.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "fa71751d-b503-4291-9478-80cfda311340",
+"x": 220.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "7908e0bc-5b0e-4123-bd51-be09b8ab4c68",
+"x": 237.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "b9ba40f4-bab8-4dcc-a7bc-4394966836b0",
+"x": 237.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "e38e9593-c553-44a1-9581-418f646247ca",
+"x": 254.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "20807e2c-12b5-4d00-a4e8-c3208cf75a16",
+"x": 254.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "60b93a38-ea0c-47a3-9dca-d7cfbb941b8d",
+"x": 271.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "5adf5590-0e93-46b1-84ee-d7825f752c67",
+"x": 271.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "9a8c88fb-c9d6-43ea-a9a1-02b39242b33b",
+"x": 288.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "b368c0b2-cd85-41df-b43a-df240982dbcf",
+"x": 288.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "e231df76-7935-424e-9d95-71da90b0e010",
+"x": 305.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "bb4d24e1-76c7-422d-b46a-8311f219efc7",
+"x": 305.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "b6a78c0c-7273-4cb9-9145-3b3076ee6562",
+"x": 322.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "f5809c08-00f7-480e-be4b-f8fed9092c2e",
+"x": 322.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "4af126c3-236d-4967-adc2-fa914c3235cf",
+"x": 339.0,
+"y": 6.0,
+"z": 83.0,
+"fwd": [
+1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+-1.0
+],
+"yaw": 90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "b1fae069-326e-44bc-bacb-fb9d74605a4b",
+"x": 339.0,
+"y": 6.0,
+"z": 220.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "aeb2e9ff-ae27-4ebc-a5a5-2bf01ec15330",
+"x": 348.0,
+"y": 6.0,
+"z": 92.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "dbbfd1f4-8f5c-4408-b7c3-2eb66b986daa",
+"x": 75.0,
+"y": 6.0,
+"z": 92.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "d4d32ecd-8f72-43ad-b640-e1f9b617da5d",
+"x": 348.0,
+"y": 6.0,
+"z": 109.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "d34b75c1-4dac-449f-ae85-e17b6d5e0d3e",
+"x": 75.0,
+"y": 6.0,
+"z": 109.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "3a76a0ce-df61-4586-bd6b-9a7abc986b4c",
+"x": 348.0,
+"y": 6.0,
+"z": 126.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "fa03463d-ed85-4fe4-b07e-cf67f33ac8fe",
+"x": 75.0,
+"y": 6.0,
+"z": 126.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "2061673e-ca61-4bc8-80c7-88bd9e07a1bc",
+"x": 75.0,
+"y": 6.0,
+"z": 143.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "b09cd4dc-5d14-4037-96e5-7447d06d9f63",
+"x": 348.0,
+"y": 6.0,
+"z": 160.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "0c536e88-445d-455b-b188-16ac3bc4e9f6",
+"x": 75.0,
+"y": 6.0,
+"z": 160.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "8d88463c-fe3d-4da8-8ae2-d8b36df889e3",
+"x": 348.0,
+"y": 6.0,
+"z": 177.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "c2ebfd80-af32-4d84-9a9b-26b928356175",
+"x": 75.0,
+"y": 6.0,
+"z": 177.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "49de3f02-f5e7-43d1-b223-333c0fc27bd4",
+"x": 348.0,
+"y": 6.0,
+"z": 194.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "911fc2e4-4db3-4368-bde0-6715169234e3",
+"x": 75.0,
+"y": 6.0,
+"z": 194.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "b487465c-95c2-47f2-9d01-93577227a964",
+"x": 348.0,
+"y": 6.0,
+"z": 211.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Safeguard",
+"key": "50b5dead-f57e-4a62-af05-4aeb64f51f2c",
+"x": 75.0,
+"y": 6.0,
+"z": 211.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformL",
+"key": "d18c4c7b-d5b9-4439-8dcd-3307e6bc1794",
+"x": 125.0,
+"y": 11.0,
+"z": 206.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "HandrailXL",
+"key": "67fa5472-3499-4e03-87eb-4860bc9f77f9",
+"x": 125.0,
+"y": 16.0,
+"z": 198.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "HandrailXL",
+"key": "bb22b7f9-d265-4331-a0e4-42192bbbbde8",
+"x": 125.0,
+"y": 16.0,
+"z": 213.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformL",
+"key": "1e2512b2-6add-408d-b872-0399a1343cc2",
+"x": 147.0,
+"y": 11.0,
+"z": 206.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "HandrailXL",
+"key": "536d1217-d5d9-4e60-92d1-b2f8bd2a41bf",
+"x": 147.0,
+"y": 16.0,
+"z": 198.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "HandrailXL",
+"key": "993b1139-5c10-44bc-a3be-fc5b0d5c19d3",
+"x": 147.0,
+"y": 16.0,
+"z": 213.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformL",
+"key": "4977ac3f-ec12-451a-880d-ce1d54decbb6",
+"x": 169.0,
+"y": 11.0,
+"z": 206.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "HandrailXL",
+"key": "d11a1cd8-e026-4535-84c7-1d2f433f0118",
+"x": 169.0,
+"y": 16.0,
+"z": 198.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "HandrailXL",
+"key": "e6c14779-18cb-4792-84e5-c677798c687d",
+"x": 169.0,
+"y": 16.0,
+"z": 213.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "d11a7106-4956-4b99-9a97-b27e657c34e3",
+"x": 114.0,
+"y": 5.0,
+"z": 199.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "4ed3ca44-de06-4959-8d1f-56882bac23ef",
+"x": 114.0,
+"y": 5.0,
+"z": 213.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "cc7b7765-b9d7-46bf-b659-e9db6debcf94",
+"x": 136.0,
+"y": 5.0,
+"z": 199.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "0e91bd7b-ede4-4484-a4f2-e810ee7c4311",
+"x": 136.0,
+"y": 5.0,
+"z": 213.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "c45e860c-b8cb-4d40-9604-21c3ce74a68b",
+"x": 158.0,
+"y": 5.0,
+"z": 199.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "2a6db5e9-ff61-4ea6-8316-86c66c186df8",
+"x": 158.0,
+"y": 5.0,
+"z": 213.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "cd4d4a67-3b28-49b6-a00f-7f6e28530666",
+"x": 179.0,
+"y": 5.0,
+"z": 199.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "901ce3f4-6ebd-4955-abd7-b6e00b156c1c",
+"x": 179.0,
+"y": 5.0,
+"z": 213.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "HandrailM",
+"key": "f6de9e5c-61cf-4263-b6a8-3bacd0e3f4ad",
+"x": 114.0,
+"y": 15.0,
+"z": 202.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "HandrailM",
+"key": "32c8da28-f3e6-4f8f-8052-a27b24ffd37e",
+"x": 114.0,
+"y": 15.0,
+"z": 210.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformM",
+"key": "c8ce0b0c-0ccd-4e64-a9e9-a3cd4c61b993",
+"x": 184.0,
+"y": 11.0,
+"z": 202.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "882dc3a2-be1e-4b5d-b2e7-39edf9f4e53d",
+"x": 187.0,
+"y": 5.0,
+"z": 199.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Stairs",
+"key": "f282c3b8-80e0-4c76-b412-a9cbae19efc1",
+"x": 185.0,
+"y": 10.0,
+"z": 207.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "StairsHandrail",
+"key": "ffbd1651-7906-4382-836e-4419a7e5d4ef",
+"x": 181.0,
+"y": 11.0,
+"z": 214.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "StairsHandrail",
+"key": "b763fa00-be51-4ac3-b6ca-7a7bde3c0bad",
+"x": 188.0,
+"y": 11.0,
+"z": 214.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "CornerHandrail",
+"key": "884b457d-d7b9-4835-aa76-f15079465810",
+"x": 184.0,
+"y": 16.0,
+"z": 201.0,
+"fwd": [
+-1.0,
+0.0,
+0.0
+],
+"right": [
+0.0,
+0.0,
+1.0
+],
+"yaw": -90.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Column",
+"key": "42301787-6e45-4bab-8d60-212ef309fa74",
+"x": 194.0,
+"y": 8.0,
+"z": 178.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "ElectricSwitchboard",
+"key": "7c58c085-d960-44d0-a886-a693b6a16101",
+"x": 195.0,
+"y": 12.0,
+"z": 178.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "DigitalDisplay",
+"key": "e939739b-d1a8-47af-895d-c8c2d96890be",
+"x": 197.0,
+"y": 12.0,
+"z": 178.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Column",
+"key": "a2721058-5cfd-4995-b466-31ec7663cc1c",
+"x": 150.0,
+"y": 8.0,
+"z": 101.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "ElectricSwitchboard",
+"key": "57eb31c4-acda-42ae-b165-c8d6f9d0664c",
+"x": 151.0,
+"y": 12.0,
+"z": 101.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "DigitalDisplay",
+"key": "938f27f4-6a56-4a40-9e4a-bece2caf0307",
+"x": 153.0,
+"y": 12.0,
+"z": 101.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Column",
+"key": "677268df-c2d1-4886-9f31-c16102e53def",
+"x": 202.0,
+"y": 8.0,
+"z": 206.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "ElectricSwitchboard",
+"key": "5bb01653-2cc9-411f-9c4c-2189395e7ff9",
+"x": 203.0,
+"y": 12.0,
+"z": 206.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "DigitalDisplay",
+"key": "22812a79-9b2c-4a17-8e9d-5f285e360607",
+"x": 205.0,
+"y": 12.0,
+"z": 206.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Column",
+"key": "c42905e0-75c9-4669-bbff-789b80038277",
+"x": 314.0,
+"y": 8.0,
+"z": 205.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "ElectricSwitchboard",
+"key": "4610d303-93cc-4a20-afa2-e55fe990f016",
+"x": 315.0,
+"y": 12.0,
+"z": 205.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "DigitalDisplay",
+"key": "6f001112-0ca9-4424-8489-14e06af63d42",
+"x": 317.0,
+"y": 12.0,
+"z": 205.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Column",
+"key": "89aec36e-0153-481c-a0b6-0ddef9dcf8a1",
+"x": 235.0,
+"y": 8.0,
+"z": 212.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "WarningLight",
+"key": "12617a22-6ba1-4ed6-b8b4-b14b79d84769",
+"x": 235.0,
+"y": 17.0,
+"z": 212.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Column",
+"key": "381bee90-292d-4a32-9e8d-f0c0b951d079",
+"x": 311.0,
+"y": 8.0,
+"z": 214.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "WarningLight",
+"key": "d60071a2-5141-451a-abe2-37c6fc3e55bf",
+"x": 311.0,
+"y": 17.0,
+"z": 214.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Column",
+"key": "9234cb6c-fc6c-4ce4-8971-49254ffe8232",
+"x": 184.0,
+"y": 8.0,
+"z": 175.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "WarningLight",
+"key": "b4f0a11f-0afe-4d1e-9579-4ce541b0796b",
+"x": 184.0,
+"y": 17.0,
+"z": 175.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Column",
+"key": "5b775278-ae0e-45d9-bbdd-f801451900f9",
+"x": 176.0,
+"y": 8.0,
+"z": 122.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "WarningLight",
+"key": "c4852ee2-d1e5-45ec-a0b3-924e43487b01",
+"x": 176.0,
+"y": 17.0,
+"z": 122.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "Rack",
+"key": "d74db6b3-bce0-4533-b480-487134e025cf",
+"x": 400.0,
+"y": 25.0,
+"z": 110.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Rack",
+"key": "c5a1bf6b-91cf-4e2d-a6ca-ab1202e89964",
+"x": 400.0,
+"y": 25.0,
+"z": 137.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Rack",
+"key": "deadb5a5-6c6a-46f9-9352-ce69972c3649",
+"x": 400.0,
+"y": 25.0,
+"z": 164.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "MachiningCenter",
+"key": "32fff793-c167-4eeb-84ec-724da3e92e31",
+"x": 42.0,
+"y": 9.0,
+"z": 110.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"produceLids"
+]
+},
+{
+"prefab": "MachiningCenter",
+"key": "6a496b71-ba71-40ec-8bc9-e76acad3d10c",
+"x": 42.0,
+"y": 9.0,
+"z": 150.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"produceLids"
+]
+},
+{
+"prefab": "Tank",
+"key": "d37c0623-1e83-4131-953d-1ac33f7fa976",
+"x": 400.0,
+"y": 18.0,
+"z": 215.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Fill Valve"
+]
+},
+{
+"prefab": "Tank",
+"key": "1b345ae8-23c8-4d0b-99b3-2877f775d0e9",
+"x": 372.0,
+"y": 18.0,
+"z": 215.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Fill Valve"
+]
+},
+{
+"prefab": "Remover",
+"key": "4cbb93e9-a7f7-47c8-80ee-862ac9b3b89c",
+"x": 219.0,
+"y": 6.0,
+"z": 202.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": [
+"Default"
+]
+},
+{
+"prefab": "MetalCorner",
+"key": "fcf6463d-1f33-4cbf-8b91-b49a5c01f7a0",
+"x": 128.0,
+"y": 32.0,
+"z": 102.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0.0625",
+"io": []
+},
+{
+"prefab": "MetalCorner",
+"key": "e949dcce-e0cd-45ec-b5cc-15a7d84f5725",
+"x": 120.0,
+"y": 32.0,
+"z": 102.0,
+"fwd": [
+0.0,
+0.0,
+-1.0
+],
+"right": [
+-1.0,
+0.0,
+0.0
+],
+"yaw": 180.0,
+"fine_pos": "-0.0625",
+"io": []
+},
+{
+"prefab": "Column",
+"key": "01b5123f-4a1e-408b-a743-9705762f4c0a",
+"x": 322.0,
+"y": 1.0,
+"z": 190.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "Column",
+"key": "dc41febe-675c-49a9-8c53-31a125a0f204",
+"x": 322.0,
+"y": 1.0,
+"z": 178.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformL",
+"key": "fd3ecc4b-6532-499f-bfbe-c05ff722822d",
+"x": 130.0,
+"y": 10.0,
+"z": 106.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformL",
+"key": "4ee63fe5-fc80-43fe-989d-eca8c7074fea",
+"x": 130.0,
+"y": 10.0,
+"z": 90.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformL",
+"key": "fdc200c3-9fd5-4165-bb88-5a7d1f47e719",
+"x": 130.0,
+"y": 10.0,
+"z": 74.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "5ef89e82-2e77-422b-afba-3f23aa3cb8e7",
+"x": 119.0,
+"y": 4.0,
+"z": 67.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "fd7c8f39-dbb1-4306-b0ec-c311a7e0d604",
+"x": 141.0,
+"y": 4.0,
+"z": 67.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "06cc9353-d5fb-4630-8694-52355759ed1b",
+"x": 119.0,
+"y": 4.0,
+"z": 89.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "e067b520-cf1d-4b7b-91cb-2cb662430903",
+"x": 141.0,
+"y": 4.0,
+"z": 89.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "c5187505-e603-458c-8ce9-9fc4c5c945ee",
+"x": 119.0,
+"y": 4.0,
+"z": 111.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "6b04792d-ac87-483d-8a8c-c40b6bdb15eb",
+"x": 141.0,
+"y": 4.0,
+"z": 111.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformM",
+"key": "bf1b1eed-945b-4736-be03-9559dcaa2b85",
+"x": 124.0,
+"y": 24.0,
+"z": 105.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformM",
+"key": "42df289b-3b03-4ad7-8579-b7864acfd5d2",
+"x": 124.0,
+"y": 24.0,
+"z": 113.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformM",
+"key": "0501a48f-d095-495a-8ab0-c46504a1828e",
+"x": 124.0,
+"y": 24.0,
+"z": 121.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformM",
+"key": "5fd28899-e48f-4299-8027-c2faac51c467",
+"x": 124.0,
+"y": 24.0,
+"z": 129.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformM",
+"key": "d36a1c77-cada-4003-ad01-c03ac34ee5d5",
+"x": 124.0,
+"y": 24.0,
+"z": 137.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformS",
+"key": "42d9f2ae-2161-4f30-ba51-a0009b1e3fcb",
+"x": 124.0,
+"y": 24.0,
+"z": 143.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformM",
+"key": "9fb14f4f-25da-4852-81d9-bd2643e869db",
+"x": 132.0,
+"y": 24.0,
+"z": 141.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformM",
+"key": "9d569c73-d5db-461c-b076-d41e38aa5120",
+"x": 140.0,
+"y": 24.0,
+"z": 141.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "6bb9de36-b505-4b1c-8844-34ed21cf9072",
+"x": 128.0,
+"y": 5.0,
+"z": 127.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "31d081fc-9820-45ef-8c12-0e6e4f7d58ae",
+"x": 128.0,
+"y": 17.0,
+"z": 127.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "6f6796f1-c2f2-4c31-8e95-68ce29ff7ab7",
+"x": 128.0,
+"y": 5.0,
+"z": 138.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "00ea4a2a-8d1e-4e2a-a9b1-779bf17e886b",
+"x": 128.0,
+"y": 17.0,
+"z": 138.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "a6a111d1-b42a-441d-8859-bcea752cb5be",
+"x": 143.0,
+"y": 5.0,
+"z": 138.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "96cf2de4-01c5-4838-9427-e13926e9ce17",
+"x": 143.0,
+"y": 17.0,
+"z": 138.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+},
+{
+"prefab": "PlatformPillar",
+"key": "2756926a-9821-4396-86f2-bc08513c5887",
+"x": 120.0,
+"y": 17.0,
+"z": 103.0,
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"right": [
+1.0,
+0.0,
+0.0
+],
+"yaw": 0.0,
+"fine_pos": "0",
+"io": []
+}
+]

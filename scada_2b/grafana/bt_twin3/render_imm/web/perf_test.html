@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><title>perf</title></head><body style="margin:0;background:#111;color:#eee;font:14px sans-serif">
+<div id="root" style="position:relative;width:1920px;height:1080px"></div><pre id="out"></pre>
+<script>
+(async function () {
+  const shapes = await (await fetch('shapes.json')).json();
+  const names = ['base.jpg'].concat(Object.keys(shapes).flatMap(k => ['hl_' + k + '.png', 'hv_' + k + '.png']));
+  const b64 = {};   // 대시보드에 넣는 꼴(data URI)
+  for (const n of names) { const b = await (await fetch(n)).blob(); b64[n] = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); }
+  const total = Object.values(b64).reduce((a, s) => a + s.length, 0);
+  const root = document.getElementById('root');
+  function html(src) {
+    let h = '<img src="' + src['base.jpg'] + '" style="position:absolute;inset:0;width:1920px">';
+    for (const k of Object.keys(shapes)) { const s = shapes[k]; h += '<img src="' + src['hl_' + k + '.png'] + '" style="position:absolute;left:' + s.bbox[0] + 'px;top:' + s.bbox[1] + 'px;display:' + (k === 'INSP_STATION' ? 'block' : 'none') + '">'; h += '<img src="' + src['hv_' + k + '.png'] + '" style="position:absolute;left:' + s.bbox[0] + 'px;top:' + s.bbox[1] + 'px;display:none">'; }
+    for (let i = 0; i < 400; i++) h += '<div style="position:absolute;left:' + (i % 40) * 40 + 'px;top:' + Math.floor(i / 40) * 20 + 'px">' + i + '</div>';
+    return h;
+  }
+  async function bench(label, src, n) {
+    const ts = [];
+    for (let i = 0; i < n; i++) { const a = performance.now(); root.innerHTML = html(src); await Promise.all([...root.querySelectorAll('img')].map(im => im.decode().catch(() => 0))); ts.push(performance.now() - a); }
+    return label + ': 평균 ' + (ts.reduce((a, b) => a + b, 0) / n).toFixed(1) + ' ms · 최대 ' + Math.max(...ts).toFixed(1) + ' ms';
+  }
+  const r1 = await bench('A 지금 방식(data URI를 매번 innerHTML)', b64, 15);
+  const blob = {}; for (const n of names) { const bin = atob(b64[n].split(',')[1]); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); blob[n] = URL.createObjectURL(new Blob([u8], { type: n.endsWith('.jpg') ? 'image/jpeg' : 'image/png' })); }
+  const r2 = await bench('B blob 주소(한 번만 풀고 매번 innerHTML)', blob, 15);
+  // C: 그림 층은 한 번만 만들고, 바뀌는 표시(보이기 · 숨기기 · 글자)만 고침
+  root.innerHTML = html(blob); const imgs = [...root.querySelectorAll('img')]; const ts = [];
+  for (let i = 0; i < 15; i++) { const a = performance.now(); imgs.forEach((im, j) => { im.style.display = (j === 1 + (i % 10) * 2) ? 'block' : (j ? 'none' : 'block'); }); root.querySelectorAll('div').forEach(d => d.textContent = i); await new Promise(r => requestAnimationFrame(r)); ts.push(performance.now() - a); }
+  const r3 = 'C 그림 층 유지 + 표시만 고침: 평균 ' + (ts.reduce((a, b) => a + b, 0) / 15).toFixed(1) + ' ms · 최대 ' + Math.max(...ts).toFixed(1) + ' ms';
+  document.getElementById('out').textContent = JSON.stringify({ 그림수: names.length, dataURI_KB: Math.round(total / 1024), r1, r2, r3, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null });
+  window.__perf = document.getElementById('out').textContent;
+})();
+</script></body></html>

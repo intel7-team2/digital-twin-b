@@ -1,0 +1,5704 @@
+{
+ "uid": "cellect-2b-main-next",
+ "title": "Cellect 2B · 01 메인 (다음 판 · 검토용)",
+ "tags": [
+  "2B",
+  "검토용"
+ ],
+ "timezone": "Asia/Seoul",
+ "editable": false,
+ "graphTooltip": 0,
+ "refresh": "5s",
+ "schemaVersion": 41,
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "run_id",
+    "label": "운전",
+    "type": "query",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "battery-db"
+    },
+    "refresh": 1,
+    "sort": 0,
+    "includeAll": false,
+    "multi": false,
+    "query": "SELECT run_id AS __value, '#' || run_id || ' · ' || to_char(started_at AT TIME ZONE 'Asia/Seoul', 'MM-DD HH24:MI') || ' · ' || coalesce(scene_version, '') || CASE WHEN purpose <> 'test' THEN ' · ' || purpose ELSE '' END AS __text FROM sim_run WHERE line = '2B' ORDER BY run_id DESC",
+    "definition": "2B 운전 목록",
+    "current": {},
+    "options": [],
+    "hide": 0
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "canvas",
+   "title": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "transparent": true,
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 2
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT n.line_label, f.label AS feed, '투입 ' || n.packs_in || ' · 진행 ' || n.in_process AS packs FROM v_2b_now n CROSS JOIN v_2b_feed f WHERE n.run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#eef0f4"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "inlineEditing": false,
+    "showAdvancedTypes": true,
+    "panZoom": false,
+    "infinitePan": false,
+    "root": {
+     "type": "frame",
+     "name": "root",
+     "elements": [
+      {
+       "type": "rectangle",
+       "name": "bar",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "#1E2A4F"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 14
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 0,
+        "top": 0,
+        "width": 1854,
+        "height": 68,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "title",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "Cellect 2B · 후공정 라인"
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 28,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 24,
+        "top": 0,
+        "width": 600,
+        "height": 68,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "l_packs",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "팩"
+        },
+        "color": {
+         "fixed": "#c9d3f0"
+        },
+        "size": 14,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1570,
+        "top": 4,
+        "width": 260,
+        "height": 18,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "packs",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "packs",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 22,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1570,
+        "top": 22,
+        "width": 260,
+        "height": 32,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "l_feed",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "수신"
+        },
+        "color": {
+         "fixed": "#c9d3f0"
+        },
+        "size": 14,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1230,
+        "top": 4,
+        "width": 300,
+        "height": 18,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "feed",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "feed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 22,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1230,
+        "top": 22,
+        "width": 300,
+        "height": 32,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "l_line_label",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "라인"
+        },
+        "color": {
+         "fixed": "#c9d3f0"
+        },
+        "size": 14,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 890,
+        "top": 4,
+        "width": 300,
+        "height": 18,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "line_label",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "line_label",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 22,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 890,
+        "top": 22,
+        "width": 300,
+        "height": 32,
+        "rotation": 0
+       }
+      }
+     ],
+     "background": {
+      "color": {
+       "fixed": "transparent"
+      }
+     },
+     "border": {
+      "color": {
+       "fixed": "transparent"
+      }
+     },
+     "constraint": {
+      "horizontal": "left",
+      "vertical": "top"
+     },
+     "placement": {}
+    }
+   }
+  },
+  {
+   "id": 2,
+   "type": "canvas",
+   "title": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "transparent": true,
+   "gridPos": {
+    "x": 0,
+    "y": 2,
+    "w": 24,
+    "h": 3
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT CASE kind WHEN 'OK' THEN 0 WHEN 'ALARM' THEN 1 ELSE 2 END AS k, (kind <> 'OK')::int AS lb, CASE WHEN kind = 'OK' THEN '● ' || what ELSE ' ' END AS okwhat, CASE WHEN kind = 'OK' THEN who ELSE ' ' END AS okwho, CASE WHEN kind <> 'OK' THEN what ELSE ' ' END AS what, CASE WHEN kind <> 'OK' THEN who ELSE ' ' END AS who, loc, step1, step2, step3, coalesce(NULLIF(concat_ws(' · ', note, NULLIF(meta, '')), ''), ' ') AS meta, (step1 IS NOT NULL)::int AS s1, (step2 IS NOT NULL)::int AS s2, (step3 IS NOT NULL)::int AS s3, CASE WHEN kind <> 'OK' THEN '할 일' ELSE ' ' END AS todo FROM v_2b_banner WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#eef0f4"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "k"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#181b1f",
+           "value": null
+          },
+          {
+           "color": "#C62F2E",
+           "value": 1
+          },
+          {
+           "color": "#2b3038",
+           "value": 2
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "lb"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "transparent",
+           "value": null
+          },
+          {
+           "color": "#ffffff",
+           "value": 1
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "s[123]"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "transparent",
+           "value": null
+          },
+          {
+           "color": "#ffffff",
+           "value": 1
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "inlineEditing": false,
+    "showAdvancedTypes": true,
+    "panZoom": false,
+    "infinitePan": false,
+    "root": {
+     "type": "frame",
+     "name": "root",
+     "elements": [
+      {
+       "type": "rectangle",
+       "name": "bg",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "k",
+         "fixed": "#181b1f"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "#2a2f37"
+        },
+        "width": 1,
+        "radius": 14
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 0,
+        "top": 0,
+        "width": 1854,
+        "height": 106,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "loc",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "loc",
+         "fixed": ""
+        },
+        "color": {
+         "field": "k",
+         "fixed": "#C62F2E"
+        },
+        "size": 28,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "lb",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 12
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 24,
+        "top": 24,
+        "width": 210,
+        "height": 60,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "okwhat",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "okwhat",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 30,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 24,
+        "top": 0,
+        "width": 320,
+        "height": 106,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "okwho",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "okwho",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#aab0ba"
+        },
+        "size": 20,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 330,
+        "top": 0,
+        "width": 900,
+        "height": 106,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "what",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "what",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 32,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 256,
+        "top": 12,
+        "width": 700,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "who",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "who",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 22,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 256,
+        "top": 58,
+        "width": 760,
+        "height": 36,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "st3",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "step3",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s3",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 12
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1580,
+        "top": 14,
+        "width": 250,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "st2",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "step2",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s2",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 12
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1318,
+        "top": 14,
+        "width": 250,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "st1",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "step1",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s1",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 12
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1056,
+        "top": 14,
+        "width": 250,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "todo",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "todo",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 964,
+        "top": 14,
+        "width": 80,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "meta",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "meta",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 14,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 730,
+        "top": 68,
+        "width": 1100,
+        "height": 28,
+        "rotation": 0
+       }
+      }
+     ],
+     "background": {
+      "color": {
+       "fixed": "transparent"
+      }
+     },
+     "border": {
+      "color": {
+       "fixed": "transparent"
+      }
+     },
+     "constraint": {
+      "horizontal": "left",
+      "vertical": "top"
+     },
+     "placement": {}
+    }
+   }
+  },
+  {
+   "id": 3,
+   "type": "gauge",
+   "title": "수율 · 목표 85%",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 5,
+    "w": 4,
+    "h": 6
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT yield_pct FROM v_2b_now WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "decimals": 1,
+     "min": 0,
+     "max": 100,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#EF9F27",
+        "value": null
+       },
+       {
+        "color": "#cfd3da",
+        "value": 85
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "shape": "circle",
+    "barWidthFactor": 0.2,
+    "segmentCount": 1,
+    "segmentSpacing": 0.3,
+    "barShape": "flat",
+    "endpointMarker": "none",
+    "sparkline": false,
+    "showThresholdMarkers": true,
+    "showThresholdLabels": false,
+    "textMode": "value",
+    "orientation": "auto",
+    "effects": {
+     "barGlow": false,
+     "centerGlow": false,
+     "rounded": false,
+     "spotlight": false,
+     "gradient": false
+    },
+    "text": {
+     "valueSize": 40
+    },
+    "sizing": "auto",
+    "minVizWidth": 75,
+    "minVizHeight": 75
+   }
+  },
+  {
+   "id": 4,
+   "type": "canvas",
+   "title": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "transparent": false,
+   "gridPos": {
+    "x": 4,
+    "y": 5,
+    "w": 20,
+    "h": 6
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT good, ng, iso, done || ' / ' || packs_in AS s_done, retested || ' · 회복 ' || retest_recovered AS s_rt, coalesce(avg_dwell_s || '초', '—') AS s_dwell FROM v_2b_now WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#eef0f4"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "inlineEditing": false,
+    "showAdvancedTypes": true,
+    "panZoom": false,
+    "infinitePan": false,
+    "root": {
+     "type": "frame",
+     "name": "root",
+     "elements": [
+      {
+       "type": "rectangle",
+       "name": "t_good",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "#1f232a"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 12
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 0,
+        "top": 0,
+        "width": 505,
+        "height": 128,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "ellipse",
+       "name": "d_good",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "#cfd3da"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 22,
+        "top": 20,
+        "width": 12,
+        "height": 12,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "l_good",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "GOOD"
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 42,
+        "top": 8,
+        "width": 300,
+        "height": 36,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "u_good",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "팩"
+        },
+        "color": {
+         "fixed": "#aab0ba"
+        },
+        "size": 16,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 421,
+        "top": 8,
+        "width": 64,
+        "height": 36,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "good",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "good",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 72,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 18,
+        "top": 42,
+        "width": 465,
+        "height": 80,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "t_ng",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "#1f232a"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 12
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 517,
+        "top": 0,
+        "width": 505,
+        "height": 128,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "ellipse",
+       "name": "d_ng",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "#c98b8b"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 539,
+        "top": 20,
+        "width": 12,
+        "height": 12,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "l_ng",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "NG"
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 559,
+        "top": 8,
+        "width": 300,
+        "height": 36,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "u_ng",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "팩"
+        },
+        "color": {
+         "fixed": "#aab0ba"
+        },
+        "size": 16,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 938,
+        "top": 8,
+        "width": 64,
+        "height": 36,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "ng",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "ng",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 72,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 535,
+        "top": 42,
+        "width": 465,
+        "height": 80,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "t_iso",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "#1f232a"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 12
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1034,
+        "top": 0,
+        "width": 505,
+        "height": 128,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "ellipse",
+       "name": "d_iso",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "#c9a25a"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1056,
+        "top": 20,
+        "width": 12,
+        "height": 12,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "l_iso",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "발열 격리"
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1076,
+        "top": 8,
+        "width": 300,
+        "height": 36,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "u_iso",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "팩"
+        },
+        "color": {
+         "fixed": "#aab0ba"
+        },
+        "size": 16,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1455,
+        "top": 8,
+        "width": 64,
+        "height": 36,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "iso",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "iso",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 72,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1052,
+        "top": 42,
+        "width": 465,
+        "height": 80,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "b_s_done",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "#1b1e24"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 12
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 0,
+        "top": 140,
+        "width": 505,
+        "height": 64,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "l_s_done",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "완료 / 투입"
+        },
+        "color": {
+         "fixed": "#aab0ba"
+        },
+        "size": 20,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 22,
+        "top": 140,
+        "width": 300,
+        "height": 64,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "s_done",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "s_done",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 30,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 183,
+        "top": 140,
+        "width": 300,
+        "height": 64,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "b_s_rt",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "#1b1e24"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 12
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 517,
+        "top": 140,
+        "width": 505,
+        "height": 64,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "l_s_rt",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "재검사"
+        },
+        "color": {
+         "fixed": "#aab0ba"
+        },
+        "size": 20,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 539,
+        "top": 140,
+        "width": 300,
+        "height": 64,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "s_rt",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "s_rt",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 30,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 700,
+        "top": 140,
+        "width": 300,
+        "height": 64,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "b_s_dwell",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "#1b1e24"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 12
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1034,
+        "top": 140,
+        "width": 505,
+        "height": 64,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "l_s_dwell",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "평균 보관 (근사)"
+        },
+        "color": {
+         "fixed": "#aab0ba"
+        },
+        "size": 20,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1056,
+        "top": 140,
+        "width": 300,
+        "height": 64,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "s_dwell",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "s_dwell",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 30,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1217,
+        "top": 140,
+        "width": 300,
+        "height": 64,
+        "rotation": 0
+       }
+      }
+     ],
+     "background": {
+      "color": {
+       "fixed": "transparent"
+      }
+     },
+     "border": {
+      "color": {
+       "fixed": "transparent"
+      }
+     },
+     "constraint": {
+      "horizontal": "left",
+      "vertical": "top"
+     },
+     "placement": {}
+    }
+   }
+  },
+  {
+   "id": 5,
+   "type": "canvas",
+   "title": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "transparent": false,
+   "gridPos": {
+    "x": 0,
+    "y": 11,
+    "w": 24,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT * FROM v_2b_line_now WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#eef0f4"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "hl_.*"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#20242b",
+           "value": null
+          },
+          {
+           "color": "#C62F2E",
+           "value": 1
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "dim_line"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "transparent",
+           "value": null
+          },
+          {
+           "color": "rgba(17,18,23,0.62)",
+           "value": 1
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "now_.*"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#eef0f4"
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "special",
+          "options": {
+           "match": "null+nan",
+           "result": {
+            "color": "transparent",
+            "index": 0
+           }
+          }
+         },
+         {
+          "type": "special",
+          "options": {
+           "match": "empty",
+           "result": {
+            "color": "transparent",
+            "index": 1
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "inlineEditing": false,
+    "showAdvancedTypes": true,
+    "panZoom": false,
+    "infinitePan": false,
+    "root": {
+     "type": "frame",
+     "name": "root",
+     "elements": [
+      {
+       "type": "text",
+       "name": "ttl",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "라인 · 지나간 팩 (상자 숫자) · 흰 칩 = 지금 있는 팩"
+        },
+        "color": {
+         "fixed": "#c3c8d1"
+        },
+        "size": 20,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 8,
+        "top": 0,
+        "width": 900,
+        "height": 32,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "fl1",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "#15181d"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 12
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 0,
+        "top": 36,
+        "width": 1405,
+        "height": 244,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "fl2",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "#1a1d23"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 12
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1405,
+        "top": 36,
+        "width": 449,
+        "height": 244,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "f1",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "1층"
+        },
+        "color": {
+         "fixed": "#7d838e"
+        },
+        "size": 16,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1345,
+        "top": 40,
+        "width": 52,
+        "height": 24,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "f2",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "2층"
+        },
+        "color": {
+         "fixed": "#7d838e"
+        },
+        "size": 16,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1794,
+        "top": 40,
+        "width": 52,
+        "height": 24,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "IN",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "입고"
+        },
+        "color": {
+         "fixed": "#c3c8d1"
+        },
+        "size": 18,
+        "align": "center",
+        "valign": "top"
+       },
+       "background": {
+        "color": {
+         "field": "hl_in",
+         "fixed": "#20242b"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "#3a404a"
+        },
+        "width": 2,
+        "radius": 16
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 16,
+        "top": 68,
+        "width": 150,
+        "height": 84,
+        "rotation": 0
+       },
+       "connections": [
+        {
+         "source": {
+          "x": 1,
+          "y": 0
+         },
+         "target": {
+          "x": -1,
+          "y": 0
+         },
+         "targetName": "ASA",
+         "color": {
+          "fixed": "#4a515c"
+         },
+         "size": {
+          "fixed": 3,
+          "min": 1,
+          "max": 10
+         },
+         "path": "straight",
+         "direction": {
+          "fixed": "forward"
+         },
+         "radius": {
+          "fixed": 10
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "IN_n",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "c_in",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 38,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 16,
+        "top": 102,
+        "width": 150,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "ASA",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "크레인 A"
+        },
+        "color": {
+         "fixed": "#c3c8d1"
+        },
+        "size": 18,
+        "align": "center",
+        "valign": "top"
+       },
+       "background": {
+        "color": {
+         "field": "hl_asa",
+         "fixed": "#20242b"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "#3a404a"
+        },
+        "width": 2,
+        "radius": 16
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 255,
+        "top": 68,
+        "width": 150,
+        "height": 84,
+        "rotation": 0
+       },
+       "connections": [
+        {
+         "source": {
+          "x": 1,
+          "y": 0
+         },
+         "target": {
+          "x": -1,
+          "y": 0
+         },
+         "targetName": "RACK",
+         "color": {
+          "fixed": "#4a515c"
+         },
+         "size": {
+          "fixed": 3,
+          "min": 1,
+          "max": 10
+         },
+         "path": "straight",
+         "direction": {
+          "fixed": "forward"
+         },
+         "radius": {
+          "fixed": 10
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "ASA_n",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "c_asa",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 38,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 255,
+        "top": 102,
+        "width": 150,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "RACK",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "랙 보관"
+        },
+        "color": {
+         "fixed": "#c3c8d1"
+        },
+        "size": 18,
+        "align": "center",
+        "valign": "top"
+       },
+       "background": {
+        "color": {
+         "field": "hl_rack",
+         "fixed": "#20242b"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "#3a404a"
+        },
+        "width": 2,
+        "radius": 16
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 494,
+        "top": 68,
+        "width": 150,
+        "height": 84,
+        "rotation": 0
+       },
+       "connections": [
+        {
+         "source": {
+          "x": 1,
+          "y": 0
+         },
+         "target": {
+          "x": -1,
+          "y": 0
+         },
+         "targetName": "ASB",
+         "color": {
+          "fixed": "#4a515c"
+         },
+         "size": {
+          "fixed": 3,
+          "min": 1,
+          "max": 10
+         },
+         "path": "straight",
+         "direction": {
+          "fixed": "forward"
+         },
+         "radius": {
+          "fixed": 10
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "RACK_n",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "c_rack",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 38,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 494,
+        "top": 102,
+        "width": 150,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "ASB",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "크레인 B"
+        },
+        "color": {
+         "fixed": "#c3c8d1"
+        },
+        "size": 18,
+        "align": "center",
+        "valign": "top"
+       },
+       "background": {
+        "color": {
+         "field": "hl_asb",
+         "fixed": "#20242b"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "#3a404a"
+        },
+        "width": 2,
+        "radius": 16
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 733,
+        "top": 68,
+        "width": 150,
+        "height": 84,
+        "rotation": 0
+       },
+       "connections": [
+        {
+         "source": {
+          "x": 1,
+          "y": 0
+         },
+         "target": {
+          "x": -1,
+          "y": 0
+         },
+         "targetName": "INSP",
+         "color": {
+          "fixed": "#4a515c"
+         },
+         "size": {
+          "fixed": 3,
+          "min": 1,
+          "max": 10
+         },
+         "path": "straight",
+         "direction": {
+          "fixed": "forward"
+         },
+         "radius": {
+          "fixed": 10
+         }
+        },
+        {
+         "source": {
+          "x": 0,
+          "y": -1
+         },
+         "target": {
+          "x": 0,
+          "y": 1
+         },
+         "targetName": "ISO",
+         "color": {
+          "fixed": "#4a515c"
+         },
+         "size": {
+          "fixed": 3,
+          "min": 1,
+          "max": 10
+         },
+         "path": "straight",
+         "direction": {
+          "fixed": "forward"
+         },
+         "radius": {
+          "fixed": 10
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "ASB_n",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "c_asb",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 38,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 733,
+        "top": 102,
+        "width": 150,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "INSP",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "메인 검사"
+        },
+        "color": {
+         "fixed": "#c3c8d1"
+        },
+        "size": 18,
+        "align": "center",
+        "valign": "top"
+       },
+       "background": {
+        "color": {
+         "field": "hl_insp",
+         "fixed": "#20242b"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "#3a404a"
+        },
+        "width": 2,
+        "radius": 16
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 971,
+        "top": 68,
+        "width": 150,
+        "height": 84,
+        "rotation": 0
+       },
+       "connections": [
+        {
+         "source": {
+          "x": 1,
+          "y": 0
+         },
+         "target": {
+          "x": -1,
+          "y": 0
+         },
+         "targetName": "E1",
+         "color": {
+          "fixed": "#4a515c"
+         },
+         "size": {
+          "fixed": 3,
+          "min": 1,
+          "max": 10
+         },
+         "path": "straight",
+         "direction": {
+          "fixed": "forward"
+         },
+         "radius": {
+          "fixed": 10
+         }
+        },
+        {
+         "source": {
+          "x": 0,
+          "y": -1
+         },
+         "target": {
+          "x": 0,
+          "y": 1
+         },
+         "targetName": "RT",
+         "color": {
+          "fixed": "#4a515c"
+         },
+         "size": {
+          "fixed": 3,
+          "min": 1,
+          "max": 10
+         },
+         "path": "straight",
+         "direction": {
+          "fixed": "forward"
+         },
+         "radius": {
+          "fixed": 10
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "INSP_n",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "c_insp",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 38,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 971,
+        "top": 102,
+        "width": 150,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "E1",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "엘리베이터"
+        },
+        "color": {
+         "fixed": "#c3c8d1"
+        },
+        "size": 18,
+        "align": "center",
+        "valign": "top"
+       },
+       "background": {
+        "color": {
+         "fixed": "#20242b"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "#3a404a"
+        },
+        "width": 2,
+        "radius": 16
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1210,
+        "top": 68,
+        "width": 150,
+        "height": 84,
+        "rotation": 0
+       },
+       "connections": [
+        {
+         "source": {
+          "x": 1,
+          "y": 0
+         },
+         "target": {
+          "x": -1,
+          "y": 0
+         },
+         "targetName": "SORT",
+         "color": {
+          "fixed": "#4a515c"
+         },
+         "size": {
+          "fixed": 3,
+          "min": 1,
+          "max": 10
+         },
+         "path": "straight",
+         "direction": {
+          "fixed": "forward"
+         },
+         "radius": {
+          "fixed": 10
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "E1_n",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "c_e1",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 38,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1210,
+        "top": 102,
+        "width": 150,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "SORT",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "2층 분류"
+        },
+        "color": {
+         "fixed": "#c3c8d1"
+        },
+        "size": 18,
+        "align": "center",
+        "valign": "top"
+       },
+       "background": {
+        "color": {
+         "field": "hl_sort",
+         "fixed": "#20242b"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "#3a404a"
+        },
+        "width": 2,
+        "radius": 16
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1449,
+        "top": 68,
+        "width": 150,
+        "height": 84,
+        "rotation": 0
+       },
+       "connections": [
+        {
+         "source": {
+          "x": 1,
+          "y": 0
+         },
+         "target": {
+          "x": -1,
+          "y": 0
+         },
+         "targetName": "PAL",
+         "color": {
+          "fixed": "#4a515c"
+         },
+         "size": {
+          "fixed": 3,
+          "min": 1,
+          "max": 10
+         },
+         "path": "straight",
+         "direction": {
+          "fixed": "forward"
+         },
+         "radius": {
+          "fixed": 10
+         }
+        },
+        {
+         "source": {
+          "x": 1,
+          "y": 0
+         },
+         "target": {
+          "x": -1,
+          "y": 0
+         },
+         "targetName": "NG",
+         "color": {
+          "fixed": "#4a515c"
+         },
+         "size": {
+          "fixed": 3,
+          "min": 1,
+          "max": 10
+         },
+         "path": "straight",
+         "direction": {
+          "fixed": "forward"
+         },
+         "radius": {
+          "fixed": 10
+         },
+         "vertices": [
+          {
+           "x": 0.45,
+           "y": 0
+          },
+          {
+           "x": 0.45,
+           "y": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "SORT_n",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "c_sort",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 38,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1449,
+        "top": 102,
+        "width": 150,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "PAL",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "GOOD 출하"
+        },
+        "color": {
+         "fixed": "#c3c8d1"
+        },
+        "size": 18,
+        "align": "center",
+        "valign": "top"
+       },
+       "background": {
+        "color": {
+         "fixed": "#20242b"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "#3a404a"
+        },
+        "width": 2,
+        "radius": 16
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1688,
+        "top": 68,
+        "width": 150,
+        "height": 84,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "PAL_n",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "c_pal",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 38,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1688,
+        "top": 102,
+        "width": 150,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "ISO",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "발열 격리"
+        },
+        "color": {
+         "fixed": "#c3c8d1"
+        },
+        "size": 18,
+        "align": "center",
+        "valign": "top"
+       },
+       "background": {
+        "color": {
+         "field": "hl_iso",
+         "fixed": "#20242b"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "#3a404a"
+        },
+        "width": 2,
+        "radius": 16
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 733,
+        "top": 192,
+        "width": 150,
+        "height": 84,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "ISO_n",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "c_iso",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 38,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 733,
+        "top": 226,
+        "width": 150,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "RT",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "재검사"
+        },
+        "color": {
+         "fixed": "#c3c8d1"
+        },
+        "size": 18,
+        "align": "center",
+        "valign": "top"
+       },
+       "background": {
+        "color": {
+         "field": "hl_rt",
+         "fixed": "#20242b"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "#3a404a"
+        },
+        "width": 2,
+        "radius": 16
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 971,
+        "top": 192,
+        "width": 150,
+        "height": 84,
+        "rotation": 0
+       },
+       "connections": [
+        {
+         "source": {
+          "x": 1,
+          "y": 0
+         },
+         "target": {
+          "x": 0,
+          "y": -1
+         },
+         "targetName": "E1",
+         "color": {
+          "fixed": "#4a515c"
+         },
+         "size": {
+          "fixed": 3,
+          "min": 1,
+          "max": 10
+         },
+         "path": "straight",
+         "direction": {
+          "fixed": "forward"
+         },
+         "radius": {
+          "fixed": 10
+         },
+         "vertices": [
+          {
+           "x": 1,
+           "y": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "RT_n",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "c_rt",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 38,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 971,
+        "top": 226,
+        "width": 150,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "NG",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "NG 배출"
+        },
+        "color": {
+         "fixed": "#c3c8d1"
+        },
+        "size": 18,
+        "align": "center",
+        "valign": "top"
+       },
+       "background": {
+        "color": {
+         "fixed": "#20242b"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "#3a404a"
+        },
+        "width": 2,
+        "radius": 16
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1688,
+        "top": 192,
+        "width": 150,
+        "height": 84,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "NG_n",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "c_ng",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 38,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1688,
+        "top": 226,
+        "width": 150,
+        "height": 46,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "dim",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#eef0f4"
+        },
+        "size": 20,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "dim_line",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 12
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 0,
+        "top": 36,
+        "width": 1854,
+        "height": 244,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "chip_IN",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "now_in",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#0f1115"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "now_in",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 13
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 21,
+        "top": 38,
+        "width": 140,
+        "height": 26,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "chip_RACK",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "now_rack",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#0f1115"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "now_rack",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 13
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 499,
+        "top": 38,
+        "width": 140,
+        "height": 26,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "chip_INSP",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "now_insp",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#0f1115"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "now_insp",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 13
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 976,
+        "top": 38,
+        "width": 140,
+        "height": 26,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "chip_SORT",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "now_sort",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#0f1115"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "now_sort",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 13
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 1454,
+        "top": 38,
+        "width": 140,
+        "height": 26,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "chip_ISO",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "now_iso",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#0f1115"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "now_iso",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 13
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 738,
+        "top": 162,
+        "width": 140,
+        "height": 26,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "chip_RT",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "now_rt",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#0f1115"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "now_rt",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 13
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 976,
+        "top": 162,
+        "width": 140,
+        "height": 26,
+        "rotation": 0
+       }
+      }
+     ],
+     "background": {
+      "color": {
+       "fixed": "transparent"
+      }
+     },
+     "border": {
+      "color": {
+       "fixed": "transparent"
+      }
+     },
+     "constraint": {
+      "horizontal": "left",
+      "vertical": "top"
+     },
+     "placement": {}
+    }
+   }
+  },
+  {
+   "id": 6,
+   "type": "canvas",
+   "title": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "transparent": false,
+   "gridPos": {
+    "x": 0,
+    "y": 19,
+    "w": 7,
+    "h": 7
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "WITH u AS (SELECT rack_slot AS slot, max(storage_temp_c) AS t, bool_or(hot) AS hot FROM v_2b_rack WHERE run_id = $run_id GROUP BY 1), o AS (SELECT s.rack_slot AS slot, string_agg(p.plc_no::text, ',') AS packs FROM post_storage s JOIN v_2b_pack_now p USING (pack_id) WHERE p.run_id = $run_id AND p.loc = '2B-RACK' AND s.retrieved_at IS NULL GROUP BY 1), g AS (SELECT n AS slot, CASE WHEN o.packs IS NOT NULL THEN 3 WHEN u.hot THEN 2 WHEN u.t IS NOT NULL THEN 1 ELSE 0 END AS st, coalesce(o.packs, to_char(u.t, 'FM90.0') || '°') AS txt FROM generate_series(1, 24) n LEFT JOIN u ON u.slot = n LEFT JOIN o ON o.slot = n) SELECT max(CASE WHEN slot = 1 THEN st END) AS s1, max(CASE WHEN slot = 1 THEN txt END) AS r1, max(CASE WHEN slot = 1 AND st = 3 THEN 1 ELSE 0 END) AS o1, max(CASE WHEN slot = 2 THEN st END) AS s2, max(CASE WHEN slot = 2 THEN txt END) AS r2, max(CASE WHEN slot = 2 AND st = 3 THEN 1 ELSE 0 END) AS o2, max(CASE WHEN slot = 3 THEN st END) AS s3, max(CASE WHEN slot = 3 THEN txt END) AS r3, max(CASE WHEN slot = 3 AND st = 3 THEN 1 ELSE 0 END) AS o3, max(CASE WHEN slot = 4 THEN st END) AS s4, max(CASE WHEN slot = 4 THEN txt END) AS r4, max(CASE WHEN slot = 4 AND st = 3 THEN 1 ELSE 0 END) AS o4, max(CASE WHEN slot = 5 THEN st END) AS s5, max(CASE WHEN slot = 5 THEN txt END) AS r5, max(CASE WHEN slot = 5 AND st = 3 THEN 1 ELSE 0 END) AS o5, max(CASE WHEN slot = 6 THEN st END) AS s6, max(CASE WHEN slot = 6 THEN txt END) AS r6, max(CASE WHEN slot = 6 AND st = 3 THEN 1 ELSE 0 END) AS o6, max(CASE WHEN slot = 7 THEN st END) AS s7, max(CASE WHEN slot = 7 THEN txt END) AS r7, max(CASE WHEN slot = 7 AND st = 3 THEN 1 ELSE 0 END) AS o7, max(CASE WHEN slot = 8 THEN st END) AS s8, max(CASE WHEN slot = 8 THEN txt END) AS r8, max(CASE WHEN slot = 8 AND st = 3 THEN 1 ELSE 0 END) AS o8, max(CASE WHEN slot = 9 THEN st END) AS s9, max(CASE WHEN slot = 9 THEN txt END) AS r9, max(CASE WHEN slot = 9 AND st = 3 THEN 1 ELSE 0 END) AS o9, max(CASE WHEN slot = 10 THEN st END) AS s10, max(CASE WHEN slot = 10 THEN txt END) AS r10, max(CASE WHEN slot = 10 AND st = 3 THEN 1 ELSE 0 END) AS o10, max(CASE WHEN slot = 11 THEN st END) AS s11, max(CASE WHEN slot = 11 THEN txt END) AS r11, max(CASE WHEN slot = 11 AND st = 3 THEN 1 ELSE 0 END) AS o11, max(CASE WHEN slot = 12 THEN st END) AS s12, max(CASE WHEN slot = 12 THEN txt END) AS r12, max(CASE WHEN slot = 12 AND st = 3 THEN 1 ELSE 0 END) AS o12, max(CASE WHEN slot = 13 THEN st END) AS s13, max(CASE WHEN slot = 13 THEN txt END) AS r13, max(CASE WHEN slot = 13 AND st = 3 THEN 1 ELSE 0 END) AS o13, max(CASE WHEN slot = 14 THEN st END) AS s14, max(CASE WHEN slot = 14 THEN txt END) AS r14, max(CASE WHEN slot = 14 AND st = 3 THEN 1 ELSE 0 END) AS o14, max(CASE WHEN slot = 15 THEN st END) AS s15, max(CASE WHEN slot = 15 THEN txt END) AS r15, max(CASE WHEN slot = 15 AND st = 3 THEN 1 ELSE 0 END) AS o15, max(CASE WHEN slot = 16 THEN st END) AS s16, max(CASE WHEN slot = 16 THEN txt END) AS r16, max(CASE WHEN slot = 16 AND st = 3 THEN 1 ELSE 0 END) AS o16, max(CASE WHEN slot = 17 THEN st END) AS s17, max(CASE WHEN slot = 17 THEN txt END) AS r17, max(CASE WHEN slot = 17 AND st = 3 THEN 1 ELSE 0 END) AS o17, max(CASE WHEN slot = 18 THEN st END) AS s18, max(CASE WHEN slot = 18 THEN txt END) AS r18, max(CASE WHEN slot = 18 AND st = 3 THEN 1 ELSE 0 END) AS o18, max(CASE WHEN slot = 19 THEN st END) AS s19, max(CASE WHEN slot = 19 THEN txt END) AS r19, max(CASE WHEN slot = 19 AND st = 3 THEN 1 ELSE 0 END) AS o19, max(CASE WHEN slot = 20 THEN st END) AS s20, max(CASE WHEN slot = 20 THEN txt END) AS r20, max(CASE WHEN slot = 20 AND st = 3 THEN 1 ELSE 0 END) AS o20, max(CASE WHEN slot = 21 THEN st END) AS s21, max(CASE WHEN slot = 21 THEN txt END) AS r21, max(CASE WHEN slot = 21 AND st = 3 THEN 1 ELSE 0 END) AS o21, max(CASE WHEN slot = 22 THEN st END) AS s22, max(CASE WHEN slot = 22 THEN txt END) AS r22, max(CASE WHEN slot = 22 AND st = 3 THEN 1 ELSE 0 END) AS o22, max(CASE WHEN slot = 23 THEN st END) AS s23, max(CASE WHEN slot = 23 THEN txt END) AS r23, max(CASE WHEN slot = 23 AND st = 3 THEN 1 ELSE 0 END) AS o23, max(CASE WHEN slot = 24 THEN st END) AS s24, max(CASE WHEN slot = 24 THEN txt END) AS r24, max(CASE WHEN slot = 24 AND st = 3 THEN 1 ELSE 0 END) AS o24 FROM g"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#eef0f4"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "s([1-9]|1[0-9]|2[0-4])"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#2f343d",
+           "value": null
+          },
+          {
+           "color": "#8f96a3",
+           "value": 1
+          },
+          {
+           "color": "#c9a25a",
+           "value": 2
+          },
+          {
+           "color": "#eef0f4",
+           "value": 3
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "o([1-9]|1[0-9]|2[0-4])"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "transparent",
+           "value": null
+          },
+          {
+           "color": "#2f343d",
+           "value": 1
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "inlineEditing": false,
+    "showAdvancedTypes": true,
+    "panZoom": false,
+    "infinitePan": false,
+    "root": {
+     "type": "frame",
+     "name": "root",
+     "elements": [
+      {
+       "type": "text",
+       "name": "rt",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "AS/RS 랙"
+        },
+        "color": {
+         "fixed": "#c3c8d1"
+        },
+        "size": 20,
+        "align": "left",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 8,
+        "top": 0,
+        "width": 200,
+        "height": 32,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "rl",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "칸 = 최고 °C · 흰 칸 = 지금 보관"
+        },
+        "color": {
+         "fixed": "#aab0ba"
+        },
+        "size": 14,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 209,
+        "top": 0,
+        "width": 300,
+        "height": 32,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c1",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r1",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s1",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o1",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s1",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 28,
+        "top": 156,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c2",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r2",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s2",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o2",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s2",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 104,
+        "top": 156,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c3",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r3",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s3",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o3",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s3",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 180,
+        "top": 156,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c4",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r4",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s4",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o4",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s4",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 270,
+        "top": 156,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c5",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r5",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s5",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o5",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s5",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 346,
+        "top": 156,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c6",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r6",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s6",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o6",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s6",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 422,
+        "top": 156,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c7",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r7",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s7",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o7",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s7",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 28,
+        "top": 118,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c8",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r8",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s8",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o8",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s8",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 104,
+        "top": 118,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c9",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r9",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s9",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o9",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s9",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 180,
+        "top": 118,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c10",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r10",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s10",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o10",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s10",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 270,
+        "top": 118,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c11",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r11",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s11",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o11",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s11",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 346,
+        "top": 118,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c12",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r12",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s12",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o12",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s12",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 422,
+        "top": 118,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c13",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r13",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s13",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o13",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s13",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 28,
+        "top": 80,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c14",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r14",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s14",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o14",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s14",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 104,
+        "top": 80,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c15",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r15",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s15",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o15",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s15",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 180,
+        "top": 80,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c16",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r16",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s16",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o16",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s16",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 270,
+        "top": 80,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c17",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r17",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s17",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o17",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s17",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 346,
+        "top": 80,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c18",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r18",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s18",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o18",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s18",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 422,
+        "top": 80,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c19",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r19",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s19",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o19",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s19",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 28,
+        "top": 42,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c20",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r20",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s20",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o20",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s20",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 104,
+        "top": 42,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c21",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r21",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s21",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o21",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s21",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 180,
+        "top": 42,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c22",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r22",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s22",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o22",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s22",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 270,
+        "top": 42,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c23",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r23",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s23",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o23",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s23",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 346,
+        "top": 42,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "rectangle",
+       "name": "c24",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "r24",
+         "fixed": ""
+        },
+        "color": {
+         "field": "s24",
+         "fixed": "#eef0f4"
+        },
+        "size": 15,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "field": "o24",
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "field": "s24",
+         "fixed": "transparent"
+        },
+        "width": 2,
+        "radius": 8
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 422,
+        "top": 42,
+        "width": 68,
+        "height": 30,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "4s",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "4S"
+        },
+        "color": {
+         "fixed": "#aab0ba"
+        },
+        "size": 14,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 28,
+        "top": 194,
+        "width": 220,
+        "height": 22,
+        "rotation": 0
+       }
+      },
+      {
+       "type": "text",
+       "name": "6s",
+       "config": {
+        "text": {
+         "mode": "fixed",
+         "fixed": "6S"
+        },
+        "color": {
+         "fixed": "#aab0ba"
+        },
+        "size": 14,
+        "align": "center",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 270,
+        "top": 194,
+        "width": 220,
+        "height": 22,
+        "rotation": 0
+       }
+      }
+     ],
+     "background": {
+      "color": {
+       "fixed": "transparent"
+      }
+     },
+     "border": {
+      "color": {
+       "fixed": "transparent"
+      }
+     },
+     "constraint": {
+      "horizontal": "left",
+      "vertical": "top"
+     },
+     "placement": {}
+    }
+   }
+  },
+  {
+   "id": 7,
+   "type": "xychart",
+   "title": "판정 기준 대비 · 점 = 검사 1건 · 위 ΔV · 가운데 IR · 아래 온도 · 100% = NG 경계",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 7,
+    "y": 19,
+    "w": 9,
+    "h": 7
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT x, y, x AS c FROM ( SELECT 100 * dv_ratio AS x, 3 + 0.14 * (row_number() OVER (ORDER BY dv_ratio) % 3 - 1) AS y FROM v_2b_test WHERE run_id = $run_id UNION ALL SELECT 100 * ir_ratio, 2 + 0.14 * (row_number() OVER (ORDER BY ir_ratio) % 3 - 1) FROM v_2b_test WHERE run_id = $run_id UNION ALL SELECT 100 * temp_ratio, 1 + 0.14 * (row_number() OVER (ORDER BY temp_ratio) % 3 - 1) FROM v_2b_test WHERE run_id = $run_id) z"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "show": "points",
+      "pointSize": {
+       "fixed": 14
+      },
+      "pointShape": "circle",
+      "fillOpacity": 95,
+      "axisBorderShow": false,
+      "lineWidth": 0
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#cfd3da"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "x"
+      },
+      "properties": [
+       {
+        "id": "min",
+        "value": 0
+       },
+       {
+        "id": "max",
+        "value": 120
+       },
+       {
+        "id": "unit",
+        "value": "percent"
+       },
+       {
+        "id": "displayName",
+        "value": " "
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "transparent",
+           "value": null
+          },
+          {
+           "color": "#c98b8b",
+           "value": 100
+          }
+         ]
+        }
+       },
+       {
+        "id": "custom.thresholdsStyle",
+        "value": {
+         "mode": "dashed"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "y"
+      },
+      "properties": [
+       {
+        "id": "min",
+        "value": 0.5
+       },
+       {
+        "id": "max",
+        "value": 3.5
+       },
+       {
+        "id": "custom.axisPlacement",
+        "value": "hidden"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "c"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#cfd3da",
+           "value": null
+          },
+          {
+           "color": "#c98b8b",
+           "value": 100
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "mapping": "manual",
+    "series": [
+     {
+      "frame": {
+       "matcher": {
+        "id": "byIndex",
+        "options": 0
+       }
+      },
+      "x": {
+       "matcher": {
+        "id": "byName",
+        "options": "x"
+       }
+      },
+      "y": {
+       "matcher": {
+        "id": "byName",
+        "options": "y"
+       }
+      },
+      "color": {
+       "matcher": {
+        "id": "byName",
+        "options": "c"
+       }
+      }
+     }
+    ],
+    "legend": {
+     "showLegend": false,
+     "displayMode": "list",
+     "placement": "bottom",
+     "calcs": []
+    },
+    "tooltip": {
+     "mode": "none",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "type": "table",
+   "title": "알람 · 미확인 먼저 · 최신순 · ◆ 비상 ▲ 경고",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 19,
+    "w": 8,
+    "h": 7
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT shape AS \" \", at_kst AS \"시각\", text AS \"내용\", state AS \"상태\", ack AS \"확인\" FROM v_2b_alarm_list WHERE run_id = $run_id ORDER BY unacked DESC, raised_at DESC LIMIT 4"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "left",
+      "cellOptions": {
+       "type": "color-text"
+      },
+      "inspect": false
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#aab0ba"
+     },
+     "noValue": "알람 없음"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "확인"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "custom.width",
+        "value": 92
+       },
+       {
+        "id": "custom.align",
+        "value": "center"
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "미확인": {
+            "color": "#eef0f4",
+            "index": 0
+           },
+           "확인": {
+            "color": "transparent",
+            "index": 1
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": " "
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 34
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "시각"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 96
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "상태"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 62
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "lg",
+    "footer": {
+     "show": false
+    }
+   }
+  },
+  {
+   "id": 9,
+   "type": "canvas",
+   "title": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "transparent": true,
+   "gridPos": {
+    "x": 0,
+    "y": 26,
+    "w": 24,
+    "h": 1
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT '운전 #' || run_id || ' · ' || to_char(started_at AT TIME ZONE 'Asia/Seoul', 'MM-DD HH24:MI') || ' 시작 · 씬 ' || coalesce(scene_version, '') || ' · 래더 ' || coalesce(ladder_version, '') AS info FROM sim_run WHERE run_id = $run_id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#eef0f4"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "inlineEditing": false,
+    "showAdvancedTypes": true,
+    "panZoom": false,
+    "infinitePan": false,
+    "root": {
+     "type": "frame",
+     "name": "root",
+     "elements": [
+      {
+       "type": "text",
+       "name": "info",
+       "config": {
+        "text": {
+         "mode": "field",
+         "field": "info",
+         "fixed": ""
+        },
+        "color": {
+         "fixed": "#8f96a3"
+        },
+        "size": 14,
+        "align": "right",
+        "valign": "middle"
+       },
+       "background": {
+        "color": {
+         "fixed": "transparent"
+        }
+       },
+       "border": {
+        "color": {
+         "fixed": "transparent"
+        },
+        "width": 0,
+        "radius": 0
+       },
+       "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+       },
+       "placement": {
+        "left": 0,
+        "top": -8,
+        "width": 1854,
+        "height": 30,
+        "rotation": 0
+       }
+      }
+     ],
+     "background": {
+      "color": {
+       "fixed": "transparent"
+      }
+     },
+     "border": {
+      "color": {
+       "fixed": "transparent"
+      }
+     },
+     "constraint": {
+      "horizontal": "left",
+      "vertical": "top"
+     },
+     "placement": {}
+    }
+   }
+  }
+ ],
+ "links": []
+}

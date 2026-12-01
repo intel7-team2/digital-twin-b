@@ -1,0 +1,507 @@
+{
+ "uid": "cellect-2b-quality",
+ "title": "Cellect 2B · 02 품질 · 추적",
+ "tags": [
+  "2B",
+  "시안"
+ ],
+ "timezone": "Asia/Seoul",
+ "editable": true,
+ "graphTooltip": 1,
+ "refresh": "",
+ "schemaVersion": 41,
+ "time": {
+  "from": "now-7d",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "run_id",
+    "label": "운전",
+    "type": "query",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "battery-db"
+    },
+    "refresh": 1,
+    "sort": 0,
+    "includeAll": false,
+    "multi": false,
+    "query": "SELECT run_id AS __value, '#' || run_id || ' · ' || to_char(started_at AT TIME ZONE 'Asia/Seoul', 'MM-DD HH24:MI') || ' · ' || coalesce(scene_version, '') || CASE WHEN purpose = 'fake' THEN ' · 시험 기록' ELSE '' END AS __text FROM sim_run WHERE line = '2B' ORDER BY run_id DESC",
+    "definition": "2B 운전 목록",
+    "current": {},
+    "options": [],
+    "hide": 0
+   },
+   {
+    "name": "pack_id",
+    "label": "팩",
+    "type": "query",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "battery-db"
+    },
+    "refresh": 2,
+    "sort": 0,
+    "includeAll": false,
+    "multi": false,
+    "query": "SELECT pack_id AS __value, 'PACK ' || plc_no || ' · ' || pack_type || 'S' || coalesce(' · ' || r.result, '') AS __text FROM post_pack p LEFT JOIN post_result r USING (pack_id) WHERE run_id = $run_id ORDER BY plc_no",
+    "definition": "선택 운전의 팩",
+    "current": {},
+    "options": [],
+    "hide": 0
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 101,
+   "type": "barchart",
+   "title": "ΔV (자기방전) · NG 기준 대비",
+   "description": "4S 320 / 600 mV, 6S 480 / 900 mV → 둘 다 53.3 % 넘으면 RETEST, 100 % 넘으면 NG. 4S · 6S를 같은 눈금으로",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 8,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT 'PACK ' || plc_no || ' ' || pack_kind || CASE WHEN attempt > 1 THEN ' 재검' ELSE '' END AS \"팩\", round(100 * dv_ratio, 1) AS \"NG 기준 대비 %\" FROM v_2b_test WHERE run_id = $run_id ORDER BY measured_at"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 130,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#159A6C",
+        "value": null
+       },
+       {
+        "color": "#F2B705",
+        "value": 53.3
+       },
+       {
+        "color": "#D9480F",
+        "value": 100
+       }
+      ]
+     },
+     "custom": {
+      "thresholdsStyle": {
+       "mode": "dashed+area"
+      },
+      "fillOpacity": 85,
+      "lineWidth": 0
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "vertical",
+    "xTickLabelRotation": -45,
+    "showValue": "auto",
+    "barWidth": 0.8,
+    "colorByField": "NG 기준 대비 %",
+    "legend": {
+     "showLegend": false
+    },
+    "tooltip": {
+     "mode": "single"
+    }
+   }
+  },
+  {
+   "id": 102,
+   "type": "barchart",
+   "title": "AC-IR (내부저항) · NG 기준 대비",
+   "description": "4S 10.00 / 12.80 mΩ, 6S 16.50 / 21.12 mΩ → 둘 다 78.1 % 넘으면 RETEST, 100 % 넘으면 NG",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 0,
+    "w": 8,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT 'PACK ' || plc_no || ' ' || pack_kind || CASE WHEN attempt > 1 THEN ' 재검' ELSE '' END AS \"팩\", round(100 * ir_ratio, 1) AS \"NG 기준 대비 %\" FROM v_2b_test WHERE run_id = $run_id ORDER BY measured_at"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 130,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#159A6C",
+        "value": null
+       },
+       {
+        "color": "#F2B705",
+        "value": 78.1
+       },
+       {
+        "color": "#D9480F",
+        "value": 100
+       }
+      ]
+     },
+     "custom": {
+      "thresholdsStyle": {
+       "mode": "dashed+area"
+      },
+      "fillOpacity": 85,
+      "lineWidth": 0
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "vertical",
+    "xTickLabelRotation": -45,
+    "showValue": "auto",
+    "barWidth": 0.8,
+    "colorByField": "NG 기준 대비 %",
+    "legend": {
+     "showLegend": false
+    },
+    "tooltip": {
+     "mode": "single"
+    }
+   }
+  },
+  {
+   "id": 103,
+   "type": "barchart",
+   "title": "검사 온도 · NG 기준 대비",
+   "description": "4S · 6S 공통 38.0 °C 넘으면 NG (판정 순서: 온도 → ΔV → IR)",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 0,
+    "w": 8,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT 'PACK ' || plc_no || ' ' || pack_kind || CASE WHEN attempt > 1 THEN ' 재검' ELSE '' END AS \"팩\", round(100 * temp_ratio, 1) AS \"NG 기준 대비 %\" FROM v_2b_test WHERE run_id = $run_id ORDER BY measured_at"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 130,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#159A6C",
+        "value": null
+       },
+       {
+        "color": "#D9480F",
+        "value": 100
+       }
+      ]
+     },
+     "custom": {
+      "thresholdsStyle": {
+       "mode": "dashed+area"
+      },
+      "fillOpacity": 85,
+      "lineWidth": 0
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "vertical",
+    "xTickLabelRotation": -45,
+    "showValue": "auto",
+    "barWidth": 0.8,
+    "colorByField": "NG 기준 대비 %",
+    "legend": {
+     "showLegend": false
+    },
+    "tooltip": {
+     "mode": "single"
+    }
+   }
+  },
+  {
+   "id": 104,
+   "type": "table",
+   "title": "검사 원본 (선택 운전)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 8,
+    "w": 14,
+    "h": 10
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT measured_at AS \"시각\", 'PACK ' || plc_no AS \"팩\", pack_kind AS \"종류\", station_code AS \"검사기\", attempt AS \"회\", dv_mv AS \"ΔV mV\", ir_mohm AS \"IR mΩ\", temp_c AS \"온도 °C\", verdict_name AS \"판정\" FROM v_2b_test WHERE run_id = $run_id ORDER BY measured_at"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "center",
+      "cellOptions": {
+       "type": "auto"
+      },
+      "inspect": false,
+      "minWidth": 50
+     },
+     "noValue": "기록 없음"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "판정"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "PASS": {
+            "color": "#159A6C",
+            "index": 0
+           },
+           "RETEST": {
+            "color": "#F2B705",
+            "index": 1
+           },
+           "NG-DV": {
+            "color": "#D9480F",
+            "index": 2
+           },
+           "NG-IR": {
+            "color": "#D9480F",
+            "index": 3
+           },
+           "NG-TEMP": {
+            "color": "#D9480F",
+            "index": 4
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   }
+  },
+  {
+   "id": 105,
+   "type": "table",
+   "title": "팩 추적 · $pack_id",
+   "description": "입고(RFID①) → AS/RS 보관 → 출고 → 메인 검사 → (재검사) → 판정 → 출하 · NG 배출 · 격리 수거",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 14,
+    "y": 8,
+    "w": 10,
+    "h": 10
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT at AS \"시각\", stage AS \"단계\", station_code AS \"위치\", detail AS \"내용\" FROM v_2b_pack_timeline WHERE pack_id = '$pack_id' ORDER BY at, step"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "center",
+      "cellOptions": {
+       "type": "auto"
+      },
+      "inspect": false,
+      "minWidth": 50
+     },
+     "noValue": ""
+    },
+    "overrides": []
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   }
+  },
+  {
+   "id": 106,
+   "type": "table",
+   "title": "셀까지 거슬러 올라가기 · $pack_id (생산 공정 · 전공정)",
+   "description": "post_pack.src_pack_id(안건 A14)가 연결되면 생산 공정 팩 → 셀 → 2A 검사값이 이어진다. 지금은 연결 전이라 비어 있는 것이 정상",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 18,
+    "w": 24,
+    "h": 6
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT src_pack_id AS \"생산 공정 팩\", slot_no AS \"슬롯\", cell_id AS \"셀\", lot_code AS \"LOT\", grade AS \"등급\", ocv_mv AS \"OCV mV\", ir_mohm AS \"IR mΩ\", tester AS \"2A 검사기\" FROM v_2b_cell_trace WHERE post_pack_id = '$pack_id' ORDER BY slot_no"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "center",
+      "cellOptions": {
+       "type": "auto"
+      },
+      "inspect": false,
+      "minWidth": 50
+     },
+     "noValue": "기록 없음"
+    },
+    "overrides": []
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "title": "01 메인",
+   "type": "link",
+   "url": "/d/cellect-2b-main?${run_id:queryparam}",
+   "icon": "dashboard"
+  },
+  {
+   "title": "02 품질 · 추적",
+   "type": "link",
+   "url": "/d/cellect-2b-quality?${run_id:queryparam}",
+   "icon": "dashboard"
+  },
+  {
+   "title": "03 보관 · 격리",
+   "type": "link",
+   "url": "/d/cellect-2b-storage?${run_id:queryparam}",
+   "icon": "dashboard"
+  },
+  {
+   "title": "04 흐름 · 리드타임",
+   "type": "link",
+   "url": "/d/cellect-2b-flow?${run_id:queryparam}",
+   "icon": "dashboard"
+  }
+ ]
+}

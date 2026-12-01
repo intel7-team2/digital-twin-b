@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>parse</title></head><body><pre id="o"></pre><script>
+(async function () {
+  // base.jpg를 data URI로 바꿔 20번 붙인 크기(약 2 ~ 3 MB)의 코드 문자열을 만들고, Business Text처럼 new Function으로 매번 해석
+  const b = await (await fetch('base.jpg')).blob();
+  const d = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); });
+  const assets = {}; for (let i = 0; i < 14; i++) assets['a' + i] = d;
+  const code = 'var A = ' + JSON.stringify(assets) + ';\nif (!window.__cache) { window.__cache = {}; for (var k in A) window.__cache[k] = A[k].length; }\nreturn Object.keys(window.__cache).length;';
+  const res = {};
+  for (const [label, src] of [['코드 + 그림 문자열(' + Math.round(code.length / 1048576 * 10) / 10 + ' MB)', code], ['코드만(그림 없음)', 'return 1;']]) {
+    const ts = []; for (let i = 0; i < 12; i++) { const a = performance.now(); const fn = new Function('context', src); fn({}); ts.push(performance.now() - a); }
+    res[label] = '평균 ' + (ts.reduce((x, y) => x + y, 0) / ts.length).toFixed(1) + ' ms · 최대 ' + Math.max(...ts).toFixed(1) + ' ms';
+  }
+  window.__res = JSON.stringify(res); document.getElementById('o').textContent = window.__res;
+})();
+</script></body></html>

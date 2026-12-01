@@ -1,0 +1,120 @@
+# 2B 번역기 설정 — 로컬 시험용(이 PC의 PostgreSQL 5434, 팀 합의 전)
+#
+# 공용 DB 규칙이 정해지거나 바뀌면 이 파일만 고친다. 라인 프로그램(래더 · 중계 · 계측 엔진)과 사건 일지는 그대로.
+#   보낼 곳이 바뀜(로컬 → 공용 DB)        → [dest]
+#   팩 번호 규칙이 바뀜(안건 A14)           → [ids] pack
+#   IR 단위가 바뀜                          → [units] ir · ir_column
+#   스테이션 · 사건 이름이 바뀜              → [stations] · [station_names] · [event_types]
+#   운전 목적 말(시험 → test 등)이 바뀜      → [purpose]
+#   PLC 알람 코드 · 우선순위가 정해짐         → [plc_alarms] · 설비 상태 말 → [line_states]
+# 고친 뒤에는 check.py로 확인(지난 시험 기록을 다시 보내 팩별 값 · 시각 · 알람이 원본과 같은지).
+#
+# 12-01 2A에 맞춤(팀 확인 필요): 팩 ID P<run>-<6자리> · IR µΩ(ir_uohm) · 알람은 event_log만(08 트리거가 alarm 행을 만듦)
+#   · 수신 상태는 collector_health(06) 30초마다 1행 · event_log.seq = 운전 안 순번
+
+name = "local"                      # 보낼 곳 이름. '보냄' 표시를 이 이름으로 따로 센다(로컬 · 공용을 따로)
+
+[dest]
+kind = "postgres"                   # 지금은 DB 직접(psql). 팀이 API로 정하면(미정) kind = "api" 한 종류를 번역기에 추가
+psql = 'D:\seojung\tools\pg16\pgsql\bin\psql.exe'
+dsn  = "host=127.0.0.1 port=5434 dbname=battery user=postgres"
+# 공용 DB로 바꿀 때: 비밀번호가 든 접속 정보는 이 파일에 쓰지 말고 환경 변수 이름만 적는다(battery-db는 공개 저장소)
+# dsn_env = "BATTERY_DB_DSN"
+set_role = "writer_2b"              # 로컬 시험: 공용 DB에서 쓸 권한(writer_2b)으로만 넣어 봄 → 권한이 모자라면 여기서 먼저 드러남
+allow_test_writes = true            # check.py가 지난 시험 기록을 넣어도 되는 곳인가(로컬 · battery_test만 true — 운영 DB 쓰기 시험 금지)
+
+[run]
+line = "2B"
+api_client = ""                     # 직접 SQL로 쓰면 비움(battery-db 05_api.sql: API로 들어온 행만 채움). API로 보내게 되면 API 키 이름
+collector = "2b-adapter-local"      # 수신 상태(collector_health.detail.collector)에서 이 번역기를 부르는 이름
+
+[purpose]                           # 우리 말(일지) → 공용 DB sim_run.purpose
+"시험" = "test"
+"시연" = "demo"
+
+[ids]
+# 공용 DB 팩 번호. {run} = 공용 DB 운전 번호(sim_run.run_id), {pack} = 우리 PLC 팩 번호(101 ...)
+# 2A 셀 ID 'R<run 4자리>-<PLC 번호 6자리>'와 같은 모양(12-01). 2A 상자 ID 제안 'B<run>-<등급><3자리>'와 겹치지 않게 P
+pack = "P{run:04d}-{pack:06d}"
+
+[units]
+ir = "uohm"                         # 우리 기록(0.01 mΩ 정수) → uohm = µΩ 정수(×10, 12-01 2A식 이름) · x100 = 그대로 · mohm = mΩ 정수로 반올림
+ir_column = "ir_uohm"               # post_test의 IR 칸 이름(event_log payload에도 같은 이름으로)
+source_offset = "+09:00"            # 우리 기록 시각 = 한국 시각. 보낼 때는 UTC로(공용 규칙)
+
+[stations]                          # 우리 번호 → 공용 DB 스테이션
+handoff  = "2B-IN"                  # C 인계 · RFID ①
+rack_in  = "2B-ASA"                 # 랙 보관(크레인 A)
+rack_out = "2B-ASB"                 # 랙 출고(크레인 B)
+station0 = "2B-ISO"                 # 계측 station 0 = 보관 중 발열 격리
+station1 = "2B-INSP"                # 계측 station 1 = 메인 검사
+station2 = "2B-RT"                  # 계측 station 2 = 재검사
+good_out = "2B-PAL"                 # GOOD 출하(팔레타이저)
+ng_out   = "2B-NG"                  # NG 벨트
+iso_out  = "2B-ISO"                 # 격리 수거
+line     = "2B-LINE"                # 라인 전체(운전 시작 · 끝 · 회차)
+
+[station_names]                     # 알람 payload의 station(사람이 읽는 이름) → 08 트리거가 alarm.message = '<station> · <what>'으로 만듦
+"2B-IN"   = "입고"
+"2B-ASA"  = "크레인 A"
+"2B-ASB"  = "크레인 B"
+"2B-ISO"  = "발열 격리"
+"2B-INSP" = "메인 검사"
+"2B-RT"   = "재검사"
+"2B-LINE" = "라인 전체"
+
+[event_types]                       # 우리 사건 종류 → 공용 DB event_log.event_type
+"run.start"     = "run.started"
+"run.end"       = "run.ended"
+"line.state"    = "line.state"
+# 알람 4종은 2A 08 트리거의 이름 그대로여야 alarm 행이 생긴다(바꾸면 check.py 알람 수에서 걸림)
+"plc.alarm"     = "alarm.raised"
+"plc.alarm_off" = "alarm.acked"     # 해제 1건 = alarm.acked 다음 alarm.cleared(파생 사건) 2행
+"heat.alarm"    = "alarm.raised"    # 보관 중 발열(HEAT_ISO)
+"heat.alarm_off"= "alarm.acked"     # 격리 팩 수거(HMI) 또는 운전 끝 → alarm.acked + alarm.cleared
+"alarm.clear"   = "alarm.cleared"   # 파생: 해제의 두 번째 행
+"line.count_extra" = "count.unmatched"   # PLC 카운터는 올랐는데 짝지을 판정 팩이 없음(RFID 판독 실패 상자 등)
+"pack.handoff"  = "pack.registered"
+"pack.stored"   = "pack.stored"
+"pack.retrieved"= "pack.retrieved"
+"pack.measured" = "pack.tested"
+"pack.heat"     = "pack.heat_measured"   # 계측 station 0(검사가 아님 — 11-30 대시보드에서 검사로 잘못 센 원인)
+"pack.result"   = "pack.result"
+"pack.out"      = "pack.out"
+"batch.end"     = "batch.closed"
+"rfid.fail"     = "rfid.read_failed"
+
+[codes]
+iso_cause = "HEAT"                  # 격리 팩의 원인(우리 기록은 TEMP) → 공용 DB post_result.ng_cause
+test_stations = [1, 2]              # post_test에 넣는 계측 station(0은 검사가 아니라 넣지 않음)
+
+[alarm]                             # 보관 중 발열 → 알람(발생: 랙 보관, 확인 · 해제: HMI 격리 수거)
+code = "HEAT_ISO"
+priority = "MEDIUM"                 # 08 트리거: EMERGENCY · HIGH → 심각도 3, MEDIUM → 2, 그 밖 → 1
+station = "랙 보관"                  # payload station(알람 message 앞부분). 스테이션 코드는 [stations] rack_in(2B-ASA)
+message = "발열 {temp:.1f} °C · PACK {pack} 격리"   # payload what → message '랙 보관 · 발열 43.8 °C · PACK 104 격리'
+acked_by = "HMI"
+acked_by_run_end = "HMI (수거 시각 기록 없음 → 운전 끝)"
+
+[line_states]                       # 우리 라인 상태(일지) → 공용 DB equipment_state.state
+"운전" = "busy"
+"정지" = "stopped"
+"비상정지" = "stopped"
+
+[plc_alarms]                        # PLC 알람 비트 → 공용 DB alarm (코드 · 우선순위 · 스테이션은 [stations] 이름)
+# 우선순위 → 08 트리거 심각도: EMERGENCY · HIGH = 3(정지) · MEDIUM = 2(경고) · LOW = 1(정보)
+M1500 = { code = "ESTOP",          priority = "EMERGENCY", station = "line" }
+M1951 = { code = "BOX_SIZE",       priority = "MEDIUM",    station = "handoff" }
+M1952 = { code = "RFID_ERR",       priority = "MEDIUM",    station = "handoff" }
+M1953 = { code = "RFID_ERR",       priority = "MEDIUM",    station = "station1" }
+M1954 = { code = "RFID_ERR",       priority = "MEDIUM",    station = "station2" }
+M1955 = { code = "ENGINE_TIMEOUT", priority = "MEDIUM",    station = "station1" }
+M1956 = { code = "ENGINE_TIMEOUT", priority = "MEDIUM",    station = "station2" }
+M1957 = { code = "ENGINE_TIMEOUT", priority = "MEDIUM",    station = "station0" }
+M1958 = { code = "BOX_JAM",        priority = "MEDIUM",    station = "line" }
+
+[send]
+batch = 100                         # 한 번에 묶어 보내는 사건 수(1건씩이면 공용 서버 초당 약 22행이 한계)
+poll_s = 2                          # --follow: 몇 초마다 일지를 볼지
+retry_s = [2, 5, 10, 30, 60]        # 연결이 안 되면 기다렸다 다시(라인은 계속 돌고 일지에 쌓임)
+status_s = 30                       # 수신 상태 1행(collector_health) 보내는 간격(초) — 2A 수집기와 같음(90초 넘게 없으면 끊김)
