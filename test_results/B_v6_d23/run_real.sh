@@ -3,13 +3,13 @@
 #
 # 사용(Git Bash): bash run_real.sh <이름> [비상정지 계획] [팩 계획]
 #   예) bash run_real.sh v9a "X1500@Y1914=1|X1500@X1600=1|X1500@X1608=1|X1502@Y1664=1" 1,1L,1,H,1,1
-#   환경 변수: MODE=random(시연: 계측 · 보관 발열 매번 다르게, 기본 id = 재현) · OUT(기록 폴더, 기본 D:/seojung/fio_shots) · LIMIT(초, 기본 1000) · SCENE(기본 V7_plc_2.factoryio)
+#   환경 변수: MODE=random(시연: 계측 · 보관 발열 매번 다르게, 기본 id = 재현) · OUT(기록 폴더, 기본 D:/seojung/fio_shots) · LIMIT(초, 기본 1000) · SCENE(기본 V7_plc_3.factoryio — 12-01부터 보강판이 메인)
 #             HOLD=1(팩이 다 나와도 LIMIT까지 중계 유지 — 시연용) · KEEPUNTIL=Y1929(그 비트가 켜질 때까지 계속)
 #             PRESS="M1963@D1902=1:5"(HMI 비트 셋 버튼 흉내) · WATCHX="D1740,X1730"(더 기록할 번지) · SHOTS=1(화면 · 신호 기록)
 #             BATCHES="12,6"(연속 운전: 회차를 나눠 정지 없이 투입) · SKIPCHECK=1(점검 건너뜀, 권하지 않음)
 set -u
 N=${1:?이름}; ESTOP=${2:-}; PLAN=${3:-1,2L,3,H,1L,2}
-OUT=${OUT:-D:/seojung/fio_shots}; LIMIT=${LIMIT:-1000}; SCENE=${SCENE:-V7_plc_2.factoryio}
+OUT=${OUT:-D:/seojung/fio_shots}; LIMIT=${LIMIT:-1000}; SCENE=${SCENE:-V7_plc_3.factoryio}
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$HERE/../.." && pwd)
 export PYTHONIOENCODING=utf-8
 mkdir -p "$OUT"; rm -f "$OUT/$N.log"

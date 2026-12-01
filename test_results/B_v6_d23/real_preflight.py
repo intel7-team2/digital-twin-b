@@ -18,7 +18,7 @@ import fio_scene as F
 import mxopc_db as M
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--scene", default="V7_plc_2.factoryio")
+ap.add_argument("--scene", default="V7_plc_3.factoryio")
 ap.add_argument("--mdb", default="MXOPC_B_v7g.mdb", help="MX OPC가 실행 중이어야 하는 프로젝트 파일 이름")
 ap.add_argument("--serve", type=int, default=1, help="떠 있어야 하는 measurement_engine serve 수(0이면 검사 안 함)")
 ap.add_argument("--hmi", action="store_true", help="HMI(WinGP · 중계 서버)도 검사")

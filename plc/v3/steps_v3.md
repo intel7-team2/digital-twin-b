@@ -232,7 +232,7 @@
 | DRIVE | U02 | 13 | 15 |
 | DRIVE | U03 | 8 | 12 |
 | DRIVE | U04 | 6 | 9 |
-| DRIVE | U05 | 12 | 18 |
+| DRIVE | U05 | 13 | 21 |
 | DRIVE | U06 | 5 | 7 |
 | DRIVE | U07 | 7 | 10 |
 | DRIVE | U08 | 14 | 20 |
@@ -271,7 +271,7 @@
 | DRIVE | U93 | 2 | 2 |
 | DRIVE | U94 | 5 | 5 |
 | DRIVE | U95 | 2 | 5 |
-| DRIVE | U96 | 38 | 48 |
+| DRIVE | U96 | 39 | 50 |
 | DRIVE | Y91 | 4 | 4 |
 | DRIVE | Y92 | 5 | 5 |
 | DRIVE | O90 | 4 | 4 |
@@ -311,7 +311,7 @@
 | SORT1 | 23 | 195 |
 | INSPECT | 34 | 396 |
 | RETEST | 44 | 455 |
-| DRIVE | 68 | 587 |
+| DRIVE | 68 | 592 |
 | COUNTER | 7 | 51 |
 | LAMP | 10 | 33 |
-| **합계** | 297 | 2961 |
+| **합계** | 297 | 2966 |

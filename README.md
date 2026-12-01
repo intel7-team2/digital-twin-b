@@ -22,7 +22,7 @@
 
 ## 2. 공정 요약
 
-**현재 Factory I/O 씬은 V7**(`factoryio_test/V7_plc_2.factoryio` = `V7_plc_1` + 격리 레일 리무버, 생성 `test_results/a28_1123/build_v7_2f.py` → `add_iso_remover.py`) — 1층 검사 라인 위에 2층 분류 라인을 겹친 ㄷ자:
+**현재 Factory I/O 씬은 V7 보강판**(`factoryio_test/V7_plc_3.factoryio` = `V7_plc_2`(`V7_plc_1` + 격리 레일 리무버) + 센서 · 구조물 보강 · NG 벨트 이동, 12-01 메인 · 래더 `B_v7.gxw`도 NG 놓기 X 854로 함께 바뀜, 생성 `test_results/a28_1123/build_v7_2f.py` → `add_iso_remover.py`) — 1층 검사 라인 위에 2층 분류 라인을 겹친 ㄷ자:
 
 ```
 [1층] 입고 · RFID ① · 크레인 A → AS/RS 24칸 → 크레인 B
