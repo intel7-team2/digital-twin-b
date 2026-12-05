@@ -14,7 +14,7 @@ from script_scenes import SCENES, TITLE
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 W, H, FPS = 1920, 1080, 30
 SR = 44100
-VOICE = "ko-KR-SunHiNeural"
+VOICE = "ko-KR-HyunsuMultilingualNeural"
 RATE = "+4%"
 GAP = 0.35            # 문장 사이 쉼
 LEAD, TAIL = 0.5, 0.7  # 컷 앞뒤 여백
