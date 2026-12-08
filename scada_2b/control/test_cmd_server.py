@@ -8,7 +8,9 @@ import hashlib, json, os, secrets, subprocess, sys, tempfile, time, urllib.reque
 sys.stdout.reconfigure(encoding="utf-8")
 H = os.path.dirname(os.path.abspath(__file__))
 SERVER = os.path.join(H, "cmd_server.py")
-PSQL = r"D:\seojung\tools\pg16\pgsql\bin\psql.exe"
+import shutil
+PSQL = next((c for c in (os.environ.get("SCADA2B_PSQL"), r"D:\seojung\tools\pg16\pgsql\bin\psql.exe")
+             if c and os.path.isfile(c)), None) or shutil.which("psql") or "psql"   # cmd_server.py와 같은 순서
 TEST_DSN = "host=127.0.0.1 port=5434 dbname=battery_test user=postgres"
 G = "http://127.0.0.1:3301"
 R = []

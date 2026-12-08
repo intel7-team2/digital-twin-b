@@ -26,7 +26,7 @@ HMI(WinGP)와 자동 실행 스크립트(`test_results/B_v6_d23/opc_outside.py`)
 ## 지키는 것
 
 - **현장/원격 모드**: 서버는 현장 모드로 켜집니다. 로그인한 사람이 원격으로 바꿔야 명령이 들어갑니다.
-- **로그인 · 권한**: 계정 파일은 저장소 밖 `~/.scada_2b/operators.json`(환경 변수 `SCADA2B_OPERATORS`, PIN은 해시만). 예시는 `operators.example.json`. 5번 틀리면 1분 막힘. 조작(POST)이 30분 없으면 로그아웃(화면을 열어 두기만 해서는 연장 안 됨), 로그인한 사람이 없으면 자동으로 현장 모드.
+- **로그인 · 권한**: 계정 파일은 저장소 밖 `~/.scada_2b/operators.json`(환경 변수 `SCADA2B_OPERATORS`, PIN은 해시만). 예시는 `operators.example.json`. 계정 만들기 · 바꾸기: `py -3.12 scada_2b/control/make_operator.py <ID> operator|engineer [--name 이름]`(PIN은 물어서 받음, `--list` · `--delete <ID>`). 5번 틀리면 1분 막힘. 조작(POST)이 30분 없으면 로그아웃(화면을 열어 두기만 해서는 연장 안 됨), 로그인한 사람이 없으면 자동으로 현장 모드.
 - **명령마다**: PLC 값을 장치에서 바로 읽어 조건 확인 → 쓰기 → 래더가 처리했는지 다시 읽어 확인(시작 · 정지는 1초 유지까지).
 - **화면**: 두 번 눌러야 실행(3초 안). 막힌 버튼에는 이유(현장 모드 · 운전 중 · 관리자 권한 등)를 적음.
 - **기록**: 로그인 · 모드 · 명령(거부 포함) · 알람 확인을 SQLite `scada_commands.db`(먼저)와 공유 DB `event_log`(`hmi.command` · `alarm.acked`)에 남김. 알람 확인은 누른 알람을 만든 사건의 entity_id(팩 · 셀)를 같이 보내고, battery-db 08(12/1 판 이상 필요)이 같은 entity 알람을 골라 `acked_at/acked_by`로 옮김. 같은 entity의 더 새 알람이 있으면 그것부터.

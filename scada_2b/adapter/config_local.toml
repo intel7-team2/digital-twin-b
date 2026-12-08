@@ -16,7 +16,7 @@ name = "local"                      # 보낼 곳 이름. '보냄' 표시를 이 
 
 [dest]
 kind = "postgres"                   # 지금은 DB 직접(psql). 팀이 API로 정하면(미정) kind = "api" 한 종류를 번역기에 추가
-psql = 'D:\seojung\tools\pg16\pgsql\bin\psql.exe'
+psql = 'D:\seojung\tools\pg16\pgsql\bin\psql.exe'   # 이 PC 위치. 없으면 환경 변수 SCADA2B_PSQL → PATH의 psql 순서로 찾음
 dsn  = "host=127.0.0.1 port=5434 dbname=battery user=postgres"
 # 공용 DB로 바꿀 때: 비밀번호가 든 접속 정보는 이 파일에 쓰지 말고 환경 변수 이름만 적는다(battery-db는 공개 저장소)
 # dsn_env = "BATTERY_DB_DSN"

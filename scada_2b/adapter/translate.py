@@ -71,9 +71,18 @@ def split_password(dsn):
 
 
 # ── 보낼 곳: psql 하나를 띄워 두고 계속 씀 ───────────────────────────────────
+def find_psql(configured=None):
+    """psql 위치: 환경 변수 SCADA2B_PSQL → 설정 파일 [dest] psql(그 파일이 있을 때) → PATH의 psql (12-08: 다른 PC에서도 받아서 쓰게)"""
+    import shutil
+    for c in (os.environ.get("SCADA2B_PSQL"), configured, shutil.which("psql")):
+        if c and (os.path.isfile(c) or shutil.which(c)):
+            return c
+    sys.exit("[번역기] psql을 찾지 못함 — PostgreSQL bin 폴더를 PATH에 넣거나 환경 변수 SCADA2B_PSQL에 psql.exe 위치를 주세요")
+
+
 class PsqlSession:
     def __init__(self, d):
-        self.psql = d["psql"]
+        self.psql = find_psql(d.get("psql"))
         dsn = os.environ.get(d["dsn_env"], "") if d.get("dsn_env") else d["dsn"]
         if not dsn:
             sys.exit(f"[번역기] 환경 변수 {d.get('dsn_env')}에 접속 정보가 없음")

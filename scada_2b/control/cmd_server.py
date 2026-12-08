@@ -29,7 +29,10 @@ import plc_link as P                                                   # noqa: E
 PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8792
 USE_DB = "--no-db" not in sys.argv
 ORIGINS = {"http://127.0.0.1:3301", "http://localhost:3301"}
-PSQL = r"D:\seojung\tools\pg16\pgsql\bin\psql.exe"
+import shutil                                                         # noqa: E402
+# psql: 환경 변수 SCADA2B_PSQL → 이 PC 경로 → PATH의 psql (12-08: 다른 PC에서도)
+PSQL = next((c for c in (os.environ.get("SCADA2B_PSQL"), r"D:\seojung\tools\pg16\pgsql\bin\psql.exe")
+             if c and os.path.isfile(c)), None) or shutil.which("psql") or "psql"
 DSN = os.environ.get("SCADA2B_DSN", "host=127.0.0.1 port=5434 dbname=battery user=postgres")   # 로컬 시험 DB(운영 DB 아님)
 ROLE = "writer_2b"
 RELAY = ("127.0.0.1", 5000)                                            # HMI 중계 서버(hmi_mc_relay.py)

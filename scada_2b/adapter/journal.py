@@ -279,7 +279,8 @@ def file_t0(path, smax):
 def main():
     ap = argparse.ArgumentParser(description="2B 사건 일지 기록기 — 라인 기록을 읽어 우리 말로 일지에 적음(라인은 건드리지 않음)")
     ap.add_argument("name", help="운전 이름(run_real.sh에 준 이름)")
-    ap.add_argument("--folder", default=r"D:\seojung\fio_shots", help="운전 기록 폴더(run_real.sh OUT)")
+    ap.add_argument("--folder", default=os.environ.get("SCADA2B_RUN_DIR", r"D:\seojung\fio_shots"),
+                    help="운전 기록 폴더(run_real.sh OUT). 다른 PC는 환경 변수 SCADA2B_RUN_DIR")
     ap.add_argument("--outbox", default=OUTBOX)
     ap.add_argument("--scene", default=None)
     ap.add_argument("--ladder", default=None)

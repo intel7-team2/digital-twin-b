@@ -10,7 +10,7 @@ name = "shared"                     # 공용 DB로 보낸 표시는 로컬과 �
 
 [dest]
 kind = "postgres"                   # 지금은 DB 직접(psql). 팀이 API로 정하면(미정) kind = "api" 한 종류를 번역기에 추가
-psql = 'D:\seojung\tools\pg16\pgsql\bin\psql.exe'
+psql = 'D:\seojung\tools\pg16\pgsql\bin\psql.exe'   # 이 PC 위치. 없으면 환경 변수 SCADA2B_PSQL → PATH의 psql 순서로 찾음
 dsn_env = "BATTERY_DB_DSN"           # 접속 정보는 환경 변수에서(파일에 쓰지 않음)
 allow_test_writes = false           # 운영 DB — check.py가 지난 시험 기록을 넣지 못하게(battery-db AGENTS.md: 운영 DB 쓰기 시험 금지)
 

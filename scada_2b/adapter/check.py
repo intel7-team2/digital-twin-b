@@ -24,7 +24,7 @@ from outbox import open_outbox, event_id, OUTBOX
 from translate import PsqlSession, lit, Rules
 from journal import read_relay, read_slots
 
-FOLDER = r"D:\seojung\fio_shots"
+FOLDER = os.environ.get("SCADA2B_RUN_DIR", r"D:\seojung\fio_shots")   # 다른 PC는 환경 변수 SCADA2B_RUN_DIR
 PAST = [  # (이름, 씬, 래더, 메모) — 지난 실제 PLC 시험
     ("v9e", "V7_plc_2", "B_v7 (v3 297회로)", "11-28 연속 운전 18팩 · 운전 기록 2건"),
     ("demo1", "V7_plc_2", "B_v7 (v3 297회로)", "11-28 시연 리허설 · 비상정지 1회 · HMI 수거"),

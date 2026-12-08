@@ -48,7 +48,28 @@
 4. 온도 단위(0.1 °C 정수 `temp_x10`)를 공용 규칙에 넣을지
 5. 올리는 곳: battery-db `schema/` + `grafana/2b/` (문서 §3 · §4 제안대로)
 
-## 로컬에서 다시 띄우기
+## 다른 PC에서 받아서 띄우기 (12-08)
+
+가짜 운전 5회(52팩)로 대시보드 5장과 트윈 3판을 보는 데까지. 라인(Factory I/O · GX Simulator2 · MX OPC)은 없어도 됨.
+
+**준비물:** Python 3.12 · PostgreSQL 16(Windows zip의 `pgsql\bin`) · Grafana 13.x(Windows zip) · battery-db 저장소(intel7-team2/battery-db, `schema/01~10`). 이 저장소(digital-twin-b)와 battery-db를 같은 폴더 아래에 받으면 battery-db 위치를 따로 안 줘도 됨.
+
+```powershell
+# 1) DB: 새 폴더에 PostgreSQL을 127.0.0.1:5434로 띄우고 battery-db 표 → 2B 표 · 뷰 → 가짜 운전까지 넣음(6초쯤, 여러 번 해도 됨)
+powershell -ExecutionPolicy Bypass -File scada_2b\tools\Setup-LocalDB-2B.ps1 -PgBin C:\work\pgsql\bin -BatteryDb C:\work\battery-db -DataDir C:\work\pgdata_2b
+# 2) Grafana: 처음 한 번 Business Text 플러그인을 받아 설치(트윈 3판이 씀) → http://127.0.0.1:3301/d/cellect-2b-main
+powershell -ExecutionPolicy Bypass -File scada_2b\grafana\Start-Grafana-2B.ps1 -GrafanaHome C:\work\grafana-13.3.1
+#    점검만: 위 줄 끝에 -CheckOnly (Grafana · 플러그인 · 대시보드 폴더만 보고 띄우지 않음)
+```
+
+- PC를 다시 켠 뒤 DB만 다시 띄울 때: `C:\work\pgsql\bin\pg_ctl.exe -D C:\work\pgdata_2b -o "-p 5434 -c listen_addresses=127.0.0.1" -l C:\work\pgdata_2b\pg.log start`
+- 위치를 매번 안 주려면 환경 변수: `PG_BIN`(PostgreSQL bin) · `BATTERY_DB_REPO` · `GRAFANA_HOME`
+- 인터넷이 막힌 PC: 플러그인 폴더 `marcusolsson-dynamictext-panel`을 다른 PC에서 받아 `scada_2b\grafana\.local\plugins\` 안에 넣음
+- **번역기 · 사건 일지(`adapter/`):** psql은 설정 파일 경로 → 없으면 환경 변수 `SCADA2B_PSQL` → PATH의 psql 순서로 찾음. 운전 기록 폴더는 `SCADA2B_RUN_DIR`(기본 D:\seojung\fio_shots). 실시간으로 받으려면 라인이 도는 PC에서(`adapter/run_live.sh`)
+- **원격 조작 서버(`control/`):** 라인이 도는 PC에서만 의미가 있음(MX OPC로 PLC에 씀). 계정은 `py -3.12 scada_2b/control/make_operator.py <ID> operator|engineer` (PIN은 물어서 받고 해시만 저장, 계정 파일은 저장소 밖 `~/.scada_2b/operators.json`)
+- 가짜 운전을 다시 만드는 `tools/make_fake_2b.py`는 이 PC의 시험 기록(D:\seojung\fio_shots)을 읽으므로 다른 PC에서는 쓰지 않음 — `test/fake_2b_runs.sql`이 결과물
+
+## 로컬에서 다시 띄우기 (이 PC)
 
 ```powershell
 # PostgreSQL (D:\seojung\tools\pg16, 데이터 D:\seojung\tools\pgdata, 포트 5434 — 팀 터널 5433과 겹치지 않게)
