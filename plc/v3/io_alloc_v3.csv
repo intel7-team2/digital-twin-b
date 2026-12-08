@@ -2,7 +2,7 @@
 입력,X1500,조작반 비상정지 (NC: ON = 정상) → PLC가 M1500 = NOT X1500 [Factory I/O: Emergency stop],번지 안(신규(안)),COMMON,O
 입력,X1501,조작반 시작 [Factory I/O: Start],번지 안(신규(안)),COMMON,O
 입력,X1502,조작반 정지 [Factory I/O: Stop],번지 안(신규(안)),COMMON,O
-입력,X1503,조작반 리셋: 누르면 알람 확인(M1960과 같음 · RFID① 다시 읽기) · 2초 누르면 카운터 리셋(M1920과 같음) — 11-26 v3 [Factory I/O: Reset],번지 안(신규(안)),COMMON · INFEED · COUNTER,O
+입력,X1503,"조작반 리셋: 누르면 알람 확인(M1960과 같음 · RFID① 다시 읽기) · 5초 누르면 카운터 리셋(M1920과 같음, 11-28 2초→5초) [Factory I/O: Reset]",v3 추가,COMMON · INFEED · COUNTER,O
 입력,X1510,RFID① 정위치 [Factory I/O: Detect],번지 안(신규(안)),INFEED,O
 입력,X1511,박스 높이 센서: Large box만 가림 → PLC가 D1519 = 2(Large) / 1(Small) [Factory I/O: Detect],번지 안(신규(안)),INFEED,O
 입력,X1512,크레인 A 입고점 도착 [Factory I/O: Detect],번지 안(신규(안)),CRANE,O
@@ -324,7 +324,7 @@
 내부 비트,M1893,스텝 릴레이 K41 (TT2 분기),v3 스텝,INSPECT,
 내부 비트,M1894,스텝 릴레이 K42 (TT2 분기),v3 스텝,INSPECT,
 내부 비트,M1895,스텝 릴레이 K50 (TT2 분기),v3 스텝,INSPECT,
-내부 비트,M1920,"카운터 리셋(HMI 2초 · 비트 셋, 조작반 리셋 X1503 2초). LAMP W05가 끔",v3 추가,COUNTER · LAMP,O
+내부 비트,M1920,"카운터 리셋(HMI 2초 · 비트 셋, 조작반 리셋 X1503 5초 — 11-28 2초→5초). LAMP W05가 끔",v3 추가,COUNTER · LAMP,O
 내부 비트,M1950,운전 중 (A24 임시 배정 11-23),배정 초안 M#60,COMMON · RFID · INFEED · CRANE · SORT1 · INSPECT · RETEST · DRIVE · LAMP,
 내부 비트,M1951,알람: 박스 크기 불일치 (A24 임시 배정 11-23),배정 초안 M#61,COMMON · INFEED,
 내부 비트,M1952,알람: RFID① · ② · ③ 오류 (A24 임시 배정 11-23),배정 초안 M#62,INFEED,
@@ -550,9 +550,9 @@
 타이머,T1576,O16 렁 타이머 2초,v3 렁,DRIVE,
 타이머,T1577,픽앤플레이스 L 높이 도착 뒤 상자 감지 확인 1.5초,v3 추가,DRIVE,
 타이머,T1578,O10 렁 타이머 3초,v3 렁,DRIVE,
-타이머,T1579,조작반 리셋 X1503 2초 누름(카운터 리셋),v3 추가,COUNTER,
+타이머,T1579,"조작반 리셋 X1503 5초 누름(카운터 리셋, 11-28 2초→5초)",v3 추가,COUNTER,
 타이머,T1580,픽앤플레이스 M 높이 도착 뒤 1.5초,v3 추가,DRIVE,
-타이머,T1581,"배치 끝: 상자 1개인 채 2층이 6분 쉬면 배출(O17, 11-27)",v3 추가,DRIVE,
+타이머,T1581,"배치 끝: 상자 1개인 채 2층이 6분 쉬면 배출(O17, 11-27). 11-28부터 엔진의 배치 끝 요청 M1965가 오면 바로 배출",v3 추가,DRIVE,
 타이머,T1582,"박스 벨트 상자 걸림 30초(Y06 → M1958, 11-27)",v3 추가,DRIVE,
 타이머,T1583,"재검사 전 정치: RETEST 팩을 재검사기 스토퍼에서 20초(N10, 11-27 A22)",v3 추가,RETEST,
 타이머,T1584,V02 렁 타이머 3초,v3 렁,DRIVE,
