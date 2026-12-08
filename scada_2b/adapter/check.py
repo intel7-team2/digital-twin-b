@@ -145,16 +145,27 @@ def compare(db, ob, cfg, name):
     sent_kinds = [k for (k,) in ob.execute("SELECT e.kind FROM events e JOIN sent s ON s.dest = ? AND s.event_id = e.event_id "
                                            "WHERE e.run_key = ? AND s.note IS NULL", (cfg["name"], rk))]
     n_sent = sum(Rules.rows(k) for k in sent_kinds)          # 해제는 event_log 2행(acked + cleared)
-    n_db = int(db.rows(f"SELECT count(*) FROM event_log WHERE run_id = {rid} AND source = {lit(cfg['run']['line'])}")[0][0])
+    # 12-07: 원격 조작 서버(control/cmd_server.py)가 남긴 행(payload via = scada: hmi.command · 먼저 확인한 alarm.acked)은
+    #        사건 일지에서 온 것이 아니고 순번(seq)도 없으므로 일지 대조에서 빼고 따로 셈
+    NOT_SCADA = "AND coalesce(payload->>'via', '') <> 'scada'"
+    n_db = int(db.rows(f"SELECT count(*) FROM event_log WHERE run_id = {rid} AND source = {lit(cfg['run']['line'])} {NOT_SCADA}")[0][0])
     chk("일지 → DB 사건 행 수", n_sent, n_db)
+    n_scada = int(db.rows(f"SELECT count(*) FROM event_log WHERE run_id = {rid} AND source = {lit(cfg['run']['line'])} "
+                          f"AND payload->>'via' = 'scada'")[0][0])
+    if n_scada:
+        print(f"            · 원격 조작 서버 기록 {n_scada}건(일지 대조에서 뺌)")
     # 운전 안 순번: 1부터 빈틈 없음 · 같은 번호 없음 · 06 v_event_gaps 0건
     sq = db.rows(f"SELECT count(*), count(DISTINCT seq), min(seq), max(seq), count(*) FILTER (WHERE seq IS NULL) "
-                 f"FROM event_log WHERE run_id = {rid} AND source = {lit(cfg['run']['line'])}")[0]
+                 f"FROM event_log WHERE run_id = {rid} AND source = {lit(cfg['run']['line'])} {NOT_SCADA}")[0]
     chk("순번 1부터 빈틈 · 겹침 없음", (str(n_db), str(n_db), "1", str(n_db), "0"), tuple(sq))
     chk("v_event_gaps 2B 빈칸", "0", db.rows(f"SELECT count(*) FROM v_event_gaps WHERE run_id = {rid}")[0][0])
     # 08 트리거: 알람 행 옮기기 실패 0 · 알람 사건은 모두 alarm으로 옮겨짐
     chk("v_projection_errors", "0", db.rows(f"SELECT count(*) FROM v_projection_errors WHERE run_id = {rid}")[0][0])
-    pj = db.rows(f"SELECT count(*), count(*) FILTER (WHERE p.target = 'alarm') FROM event_log l LEFT JOIN event_projection p USING (event_id) "
+    # (12-07 운전 #57) 조작 화면이 먼저 '확인'한 알람이면 08(12/1판)이 라인 쪽 acked를 건너뜀('skip: no open alarm') — 그 경우는 옮김으로 셈
+    pj = db.rows(f"SELECT count(*), count(*) FILTER (WHERE p.target = 'alarm' OR (l.event_type = 'alarm.acked' AND p.target = 'skip: no open alarm' "
+                 f"AND EXISTS (SELECT 1 FROM event_log s WHERE s.run_id = l.run_id AND s.event_type = 'alarm.acked' AND s.payload->>'via' = 'scada' "
+                 f"AND s.payload->>'code' = l.payload->>'code' AND s.occurred_at <= l.occurred_at))) "
+                 f"FROM event_log l LEFT JOIN event_projection p USING (event_id) "
                  f"WHERE l.run_id = {rid} AND l.source = {lit(cfg['run']['line'])} AND l.event_type LIKE 'alarm.%'")[0]
     chk("알람 사건 → alarm 표로 옮김", pj[0], pj[1])
     if fk:

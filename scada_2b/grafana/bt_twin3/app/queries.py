@@ -6,7 +6,20 @@ KST = "AT TIME ZONE 'Asia/Seoul'"
 
 def queries(run="$run_id", view="${view:sqlstring}"):
     data = f"{view} = 'data'"
+    ctl = f"{view} = 'ctl'"                     # (12-07) 조작 화면을 볼 때만
     return {
+        # 조작 화면: 열린 2B 알람(모든 운전, 확인 버튼용 id · 알람을 만든 사건의 대상) · 원격 조작 기록(event_log, via = scada)
+        "CA": f"""SELECT a.id, a.run_id, a.code, a.severity, a.message, a.station_code, coalesce(re.entity_id, '') AS ent,
+                         to_char(a.raised_at {KST}, 'MM-DD HH24:MI:SS') AS at, extract(epoch FROM now() - a.raised_at)::int AS age_s,
+                         a.acked_at IS NOT NULL AS acked, a.acked_by
+                  FROM alarm a JOIN sim_run r USING (run_id) LEFT JOIN event_log re ON re.event_id = a.event_id
+                  WHERE r.line = '2B' AND a.cleared_at IS NULL AND {ctl}
+                  ORDER BY (a.acked_at IS NULL) DESC, a.severity DESC, a.raised_at DESC LIMIT 8""",
+        "CL": f"""SELECT to_char(occurred_at {KST}, 'MM-DD HH24:MI:SS') AS at, payload->>'by' AS who, payload->>'kind' AS kind,
+                         CASE WHEN event_type = 'alarm.acked' THEN '알람 확인 · ' || (payload->>'code') ELSE payload->>'label' END AS label,
+                         CASE WHEN event_type = 'alarm.acked' THEN '완료' ELSE payload->>'result' END AS result, payload->>'detail' AS detail
+                  FROM event_log WHERE source = '2B' AND payload->>'via' = 'scada' AND event_type IN ('hmi.command', 'alarm.acked') AND {ctl}
+                  ORDER BY occurred_at DESC LIMIT 12""",
         "N": f"SELECT n.*, f.status AS feed_status, f.age_s AS feed_age FROM v_2b_now n LEFT JOIN v_2b_feed f ON true WHERE n.run_id = {run}",
         "B": f"SELECT kind, loc, what, who, step1, step2, step3, note, meta FROM v_2b_banner WHERE run_id = {run}",
         "L": f"SELECT * FROM v_2b_line_now WHERE run_id = {run}",

@@ -92,7 +92,13 @@ var IC = {
   out: '<path d="M3 12h12"/><path d="M11 7l5 5-5 5"/><path d="M20 4v16"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   list: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5"/><circle cx="5" cy="18" r="1.2"/>',
-  next: '<path d="M4 12h14"/><path d="M13 6l6 6-6 6"/>' };
+  next: '<path d="M4 12h14"/><path d="M13 6l6 6-6 6"/>',
+  ctl: '<path d="M5 4v6M5 14v6M12 4v2M12 10v10M19 4v10M19 18v2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="16" r="2"/>',
+  play: '<path d="M7 4.5v15l12-7.5z"/>', stop: '<rect x="5.5" y="5.5" width="13" height="13" rx="1.5"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>', reset: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', hand: '<path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V11M10 10V4a1.5 1.5 0 0 1 3 0v6M13 10V5a1.5 1.5 0 0 1 3 0v7M16 11V8.5a1.5 1.5 0 0 1 3 0V14c0 4-3 7-7 7s-6-2.5-7-5l-1.5-3.5a1.5 1.5 0 0 1 2.6-1.4L7 13"/>',
+  remote: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 6.5h4M12 17.5h.01"/><circle cx="12" cy="11.5" r="2"/>',
+  check: '<path d="M4.5 12.5l5 5 10-11"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>' };
 function ic(n, sz, cls) { sz = sz || 24; return '<svg class="ic' + (cls ? ' ' + cls : '') + '" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || '') + '</svg>'; }
 
 // ── 구역 ── (공정 순서 1 ~ 6)
@@ -224,15 +230,17 @@ function svgOpen(w, h) { return '<svg width="' + w + '" height="' + h + '" viewB
 function T(x, y, s, sz, col, anc, w) { return '<text x="' + x + '" y="' + y + '" font-size="' + sz + '" fill="' + col + '" text-anchor="' + (anc || 'start') + '" font-weight="' + (w || 400) + '">' + esc(s) + '</text>'; }
 function no(z) { return '<span class="no">' + z.no + '</span>'; }
 
-// ── 위 막대(모든 화면 같음): 로고 · 이름 | 라인 · 데이터 · 관제↗ | ‹ 뒤로 + 경로 … 구역 요약(첫 화면) · 알람 알약 · 라인/수신 · 운전 ──
-function tNav() {
-  var d = PAGE === 'data';
-  return '<a class="tn' + (d ? '' : ' on') + '" data-go="home">' + ic('line', 22) + '라인</a><a class="tn' + (d ? ' on' : '') + '" data-go="view:data">' + ic('db', 22) + '데이터</a>' +
-    '<a class="tn" data-go="link:/d/cellect-2b-main-bt" title="관제 대시보드(다른 화면)로 나감">' + ic('mon', 22) + '관제<span class="ext">↗</span></a>';
+// ── 위 막대(모든 화면 같음): 로고 · 이름 | 라인 · 데이터 | ‹ 뒤로 + 경로 … 구역 요약(첫 화면) · 알람 알약 · 라인/수신 · 운전 ──
+// (12-06) 예전 '관제'(cellect-2b-main-bt)는 트윈 안으로 합침: 랙 24칸 → AS/RS 상세, 판정 기준 점그림 → 메인 검사 · 재검사 상세
+function tNav() {   // (12-07) 라인 · 데이터 · 조작 — 같은 프로그램 안의 세 화면
+  var d = PAGE === 'data', c = PAGE === 'ctl', l = !d && !c;
+  return '<a class="tn' + (l ? ' on' : '') + '" data-go="home">' + ic('line', 22) + '라인</a><a class="tn' + (d ? ' on' : '') + '" data-go="view:data">' + ic('db', 22) + '데이터</a>' +
+    '<a class="tn' + (c ? ' on' : '') + '" data-go="view:ctl">' + ic('ctl', 22) + '조작</a>';
 }
 function tCrumb() {
   var it = [];
-  if (PAGE === 'data') { var th = THB[S.theme]; it = [['데이터', ''], [esc(th.grp), ''], [esc(th.name), '']]; }
+  if (PAGE === 'ctl') { it = [['조작', ''], [S.zone && ZB[S.zone] ? no(ZB[S.zone]) + esc(ZB[S.zone].sn) : '라인 전체', '']]; }
+  else if (PAGE === 'data') { var th = THB[S.theme]; it = [['데이터', ''], [esc(th.grp), ''], [esc(th.name), '']]; }
   else {
     it.push(['라인 전체', PAGE === 'imm' ? '' : 'home']);
     var z = PAGE === 'pack' ? packZone(S.pack) : S.zone;
@@ -258,6 +266,240 @@ function tSt() {
     '<div><span>수신</span><b class="' + (stale ? 'lost' : '') + '">' + (stale ? '○ ' : '') + esc(FEEDW[N.feed_status] || '—') + ' · ' + ago(N.feed_age) + '</b></div>';
 }
 function tRun() { return '<span>운전</span><b>#' + esc(N.run_id) + '</b>'; }
+
+// ━━ (12-07) 조작 화면 — 조작 서버(control/cmd_server.py · 127.0.0.1:8792) + 공유 DB(CA 열린 알람 · CL 조작 기록) ━━
+// 산업 HMI 관행(ISA-101 · select-before-operate): 고르기 → 실행 확인(대상 · 지금 → 바뀔 상태 · 조건) → 보냄 → PLC 확인 → 결과.
+// 막힌 명령도 숨기지 않고 이유를 적음. 조작 권한(현장/원격)은 위 막대에 늘 보임(원격일 때). 서버가 같은 조건을 한 번 더 막음.
+var CTAPI = 'http://127.0.0.1:8792', CAR = rows('CA'), CLR = rows('CL'), MOCK = window.SC2B_MOCK || null;
+var RANK = { viewer: 0, operator: 1, engineer: 2 };
+var CT = TW3.ct || (TW3.ct = { st: null, up: null, token: null, me: null, arm: null, job: null, toast: null, timer: 0, acked: {}, key: '' });
+TW3.ctEl = el;
+if (MOCK && MOCK.preset && !CT.mocked) { CT.mocked = 1; CT.arm = MOCK.preset.arm ? { cmd: MOCK.preset.arm, t: Date.now() - 1000 } : null; CT.job = MOCK.preset.job || null; }
+if (CT.token == null) { try { CT.token = sessionStorage.getItem('sc2b_token') || ''; } catch (e) { CT.token = ''; } }
+function ctOn(v) { return v === true || v === 1 || v === -1 || (typeof v === 'number' && v !== 0); }
+function ctApi(path, body) {
+  if (MOCK) return new Promise(function (ok, bad) { try { var j = MOCK.api(path, body); j._code = 200; ok(j); } catch (e) { bad(e); } });
+  var o = { method: body ? 'POST' : 'GET', headers: {}, cache: 'no-store' };
+  if (CT.token) o.headers['X-Token'] = CT.token;
+  if (body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
+  return fetch(CTAPI + path, o).then(function (r) { return r.json().then(function (j) { j._code = r.status; return j; }); });
+}
+function ctKey() { var s = CT.st || {}; return [CT.up, s.remote, s.remote_by, CT.me ? CT.me.user : ''].join('|'); }
+function ctRedraw(force) {   // 조작 화면이면 늘, 다른 화면은 위 막대 '원격 조작' 표시가 바뀔 때만 다시 그림
+  var e = TW3.ctEl; if (!e || !document.body.contains(e) || !e._twRender) return;
+  var k = ctKey(); if (force || e._twPage === 'ctl' || k !== CT.key) { CT.key = k; e._twRender(); }
+}
+function ctPoll() {
+  var sent = CT.token;
+  ctApi('/api/status').then(function (st) {
+    CT.st = st; CT.up = true;
+    if (CT.token === sent) { CT.me = st.me || null; if (!st.me && sent) { CT.token = ''; try { sessionStorage.removeItem('sc2b_token'); } catch (e) { } } }
+    ctRedraw();
+  }, function () { CT.up = false; ctRedraw(); });
+}
+if (!CT.timer) { CT.timer = setInterval(function () { var e = TW3.ctEl; if (e && document.body.contains(e)) ctPoll(); }, 2000); setTimeout(ctPoll, 30); }
+function ctToast(msg, kind) { CT.toast = { msg: msg, kind: kind || 'info', t: Date.now() }; ctRedraw(true); setTimeout(function () { ctRedraw(true); }, 5200); }
+
+// 명령: 이름 · 아이콘 · 권한 · 대상 · 바뀔 상태 · 무엇을 하는지(실행 확인 시트에 그대로)
+var CCMD = {
+  start: { t: '운전 시작', ic: 'play', role: 'operator', tgt: '라인 전체', bit: 'M1950 → 1', to: '운전 중',
+           note: 'PLC에 운전 비트 M1950 = 1을 쓰고, 래더가 1초 동안 유지하는지 확인합니다(조작반 시작 버튼과 같은 결과).' },
+  stop: { t: '운전 정지', ic: 'stop', role: 'operator', tgt: '라인 전체', bit: 'M1950 → 0', to: '정지',
+          note: 'M1950 = 0(조작반 정지 버튼과 같음). 정지는 PLC 값을 못 읽어도 막지 않습니다. 비상정지는 조작반 버튼으로만.' },
+  iso_pickup: { t: '격리 팩 수거 완료', ic: 'hand', role: 'operator', zone: 'ISO', tgt: '③ 발열 격리 레일 · 리무버', bit: 'M1963', to: '레일 끝 팔레트 치움',
+                note: '격리 팩을 사람이 가져갔다고 알립니다. 래더가 리무버로 레일 끝 팔레트를 치우고 M1963을 끕니다(3~6초). 열린 발열 알람은 누른 사람 이름으로 먼저 확인됩니다.' },
+  alarm_reset: { t: '알람 리셋', ic: 'reset', role: 'operator', tgt: 'PLC 알람 M1951 ~ M1958', bit: 'M1960', to: '알람 비트 해제',
+                 note: '원인이 없어진 PLC 알람을 끕니다(조작반 리셋을 짧게 누른 것과 같음). 원인이 남아 있으면 다시 켜집니다. 열린 알람은 먼저 확인됩니다.' },
+  lock_release: { t: '랙 LOCK 해제', ic: 'lock', role: 'engineer', zone: 'ASRS', tgt: '② AS/RS 랙 24칸', bit: 'M1961', to: 'LOCK 칸 모두 풀림',
+                  note: '발열 등으로 잠긴 랙 칸을 모두 풉니다. 정지 중에만, 관리자만.' },
+  counter_reset: { t: '카운터 리셋', ic: 'reset', role: 'engineer', tgt: '라인 카운터 D1900 ~ D1904', bit: 'M1920', to: '카운터 0',
+                   note: 'PLC 카운터(GOOD · NG · 격리 · 합계 · 수율)를 0으로. DB 기록은 지워지지 않습니다. 정지 중에만, 관리자만.' } };
+function ctP() { return (CT.st && CT.st.plc) || {}; }
+function ctPerm(k) {   // [조건 이름, 통과, 안 될 때 버튼에 적을 이유]
+  var st = CT.st || {}, p = ctP(), me = CT.me, c = CCMD[k], run = ctOn(p.M1950), runKnown = p.M1950 != null;
+  var a = [['조작 서버 연결', CT.up === true, '조작 서버 꺼짐'],
+           [c.role === 'engineer' ? '관리자 로그인' : '로그인', !!me && (RANK[me.role] || 0) >= RANK[c.role], me ? '관리자만' : '로그인 필요'],
+           ['원격 모드', !!st.remote, '현장 모드'], ['PLC 연결', !!st.opc, 'PLC 연결 없음']];
+  if (k === 'start') a = a.concat([['정지 상태', runKnown && !run, run ? '이미 운전 중' : 'PLC 값 읽기 실패'],
+    ['조작반 비상정지 풀림', ctOn(p.X1500) && !ctOn(p.M1500), '비상정지'], ['조작반 정지 버튼 풀림', ctOn(p.X1502), '정지 버튼 눌림'], ['초기화 중 아님', !ctOn(p.M1962), '초기화 중']]);
+  if (k === 'lock_release' || k === 'counter_reset') a.push(['정지 상태', runKnown && !run, '운전 중에는 안 됨']);
+  return a;
+}
+function ctWhy(k) { var f = ctPerm(k).filter(function (x) { return !x[1]; })[0]; return f ? f[2] : ''; }
+function ctFrom(k) {   // 실행 확인 시트의 '지금'
+  var p = ctP();
+  if (k === 'start' || k === 'stop') return p.M1950 == null ? '알 수 없음' : ctOn(p.M1950) ? '운전 중' : '정지';
+  if (k === 'iso_pickup') return L.now_iso ? chip(L.now_iso) + ' 레일 대기' : '레일 끝 팔레트 ' + (ctOn(p.M1963) ? '치우는 중' : '확인 필요');
+  if (k === 'alarm_reset') { var n = ((CT.st || {}).alarms || []).length; return n ? 'PLC 알람 ' + n + '건' : 'PLC 알람 없음'; }
+  if (k === 'counter_reset') return '합계 ' + (p.D1903 == null ? '—' : p.D1903);
+  return '잠긴 칸 있을 수 있음';
+}
+function ctBtn(k, cls) {   // 막힌 명령도 숨기지 않음: 누르면 실행 대신 '무엇이 막고 있는지' 조건 목록(실행 확인 시트)
+  var c = CCMD[k], why = ctWhy(k), busy = CT.job && CT.job.st === 'run';
+  return '<a class="cbtn ' + (cls || '') + (why || busy ? ' dis' : '') + '"' + (busy ? ' aria-disabled="true"' : ' data-go="ct:arm:' + k + '"') + (why ? ' title="누르면 조건 목록"' : '') + '>' + ic(c.ic, 22) +
+    '<span><b>' + c.t + '</b><small>' + (why ? '<i>' + why + '</i>' : esc(c.bit)) + '</small></span>' + (busy ? '' : '<em>' + (why ? '?' : '›') + '</em>') + '</a>';
+}
+function tAuth() {   // 위 막대(모든 화면): 조작 권한(현장/원격) + 로그인한 사람. 누르면 조작 화면
+  var st = CT.st || {}, me = CT.me;
+  if (CT.up === false) return PAGE === 'ctl' ? '<span class="cap off">' + ic('remote', 20) + '조작 서버 꺼짐</span>' : '';
+  if (!CT.up) return '';
+  if (st.remote) return '<a class="cap rem" data-go="view:ctl" title="조작 화면">' + ic('remote', 20) + '원격 조작 · ' + esc(st.remote_by || '') + '<em>›</em></a>';
+  return '<a class="cap loc"' + (PAGE === 'ctl' ? '' : ' data-go="view:ctl" title="조작 화면"') + '>' + ic('hand', 20) + '현장' + (me ? ' · ' + esc(me.user) : '') + (PAGE === 'ctl' ? '' : '<em>›</em>') + '</a>';
+}
+function ctMap() {   // 라인 그림(첫 화면과 같은 렌더) — 구역을 누르면 그 설비 명령이 오른쪽 위로
+  var s = 0.58, W = 1392, ox = Math.round((W - 1920 * s) / 2), oy = Math.round(44 - 110 * s);   // 위 크레인 끝 ~ 바닥 끝이 544 px 안에
+  var hl = HL.map(function (x) { var sh = SHAPES[x.g]; return sh ? '<img class="hl ' + x.lv + (x.un ? ' blink' : '') + '" src="' + A_('hl_' + x.g + '.png') + '" style="left:' + sh.bbox[0] + 'px;top:' + sh.bbox[1] + 'px">' : ''; }).join('');
+  var lb = ZONES.map(function (z) {
+    var sh = SHAPES[z.id]; if (!sh) return '';
+    var v = ZST[z.id], cmds = Object.keys(CCMD).filter(function (k) { return CCMD[k].zone === z.id; }).length;
+    var x = Math.round(ox + (sh.bbox[0] + sh.bbox[2]) / 2 * s), y = Math.max(50, Math.round(oy + (sh.bbox[1] - 10) * s));   // 이름표 위끝이 패널 안에
+    return '<a class="clbl ' + v + (S.zone === z.id ? ' sel' : '') + '" data-go="ct:sel:' + z.id + '" style="left:' + x + 'px;top:' + y + 'px">' + no(z) + esc(z.sn) +
+      (v === 'idle' ? '' : '<i class="' + v + '">' + SN[v][0] + ' ' + (v === 'run' ? '진행' : SN[v][1]) + '</i>') + (cmds ? '<u>명령 ' + cmds + '</u>' : '') + '<em>›</em></a>';
+  }).join('');
+  return '<div class="cmw' + (estop || ctOn(ctP().M1500) ? ' dim' : '') + '" style="left:' + ox + 'px;top:' + oy + 'px;transform:scale(' + s + ')"><img class="base" src="' + A_('base.jpg') + '">' + hl + '</div>' + lb;
+}
+function ctLineParts() {   // 라인 운전 페이스플레이트: [머리, 상태 · 숫자 · 조건, 버튼] — 버튼 칸은 운전 시간이 바뀌어도 그대로(누르는 중 클릭이 사라지지 않게)
+  var p = ctP(), up = CT.up === true && (CT.st || {}).opc, run = ctOn(p.M1950), es = ctOn(p.M1500) || p.X1500 === 0 || p.X1500 === false;
+  var stt = !up ? ['off', '알 수 없음'] : es ? ['bad', '비상정지'] : run ? ['run', '운전 중'] : ['stop', '정지'];
+  var t = +p.D1540 || 0, rt = Math.floor(t / 60) + ':' + pad2(t % 60);
+  var perm = [['조작반 비상정지', p.X1500 == null ? null : ctOn(p.X1500) && !ctOn(p.M1500), '풀림', '눌림'], ['조작반 정지 버튼', p.X1502 == null ? null : ctOn(p.X1502), '풀림', '눌림'],
+              ['초기화', p.M1962 == null ? null : !ctOn(p.M1962), '아님', '진행 중']];
+  return [ '<span class="ib k-eq">' + ic('line', 22) + '</span><b>라인 운전</b><span class="sub">라인 전체 · M1950</span><span class="sp"></span>' + sc(stt[0]),
+    '<div class="cbig ' + stt[0] + '"><b>' + stt[1] + '</b><span>운전 시간 ' + (up ? rt : '—') + '</span></div>' +
+    '<div class="ccnt">' + [['GOOD', p.D1900], ['NG', p.D1901], ['격리', p.D1902], ['합계', p.D1903]].map(function (c) { return '<div><span>' + c[0] + '</span><b>' + (c[1] == null || !up ? '—' : c[1]) + '</b></div>'; }).join('') + '</div>' +
+    '<div class="cperm">' + perm.map(function (x) { var ok = x[1]; return '<span class="' + (ok == null ? 'p-unk' : ok ? 'p-ok' : 'p-no') + '">' + ic(ok == null ? 'x' : ok ? 'check' : 'x', 18) + x[0] + ' <b>' + (ok == null ? '?' : ok ? x[2] : x[3]) + '</b></span>'; }).join('') + '</div>',
+    ctBtn('start', 'go') + ctBtn('stop', 'halt') ];
+}
+function ctEqRows() {   // 설비 명령: 고른 구역 것이 맨 위
+  var p = ctP(), up = CT.up === true, al = (CT.st || {}).alarms || [];
+  var rackN = RK.filter(function (r) { return r.packs; }).length;
+  var R = [
+    { k: 'iso_pickup', z: 'ISO', name: '발열 격리 레일 · 리무버', state: L.now_iso ? '지금 ' + esc(chip(L.now_iso)) + ' 레일 대기' : ctOn(p.M1690) ? '발열 격리 진행 중' : '레일 대기 팩 없음', hot: !!L.now_iso || ctOn(p.M1690) },
+    { k: 'alarm_reset', z: '', name: 'PLC 알람', state: !up ? '—' : al.length ? al.length + '건 · ' + esc(al[0].text) : '켜진 알람 없음', hot: al.length > 0 },
+    { k: 'lock_release', z: 'ASRS', name: 'AS/RS 랙 24칸', state: '지금 보관 ' + rackN + '칸', hot: false },
+    { k: 'counter_reset', z: '', name: '라인 카운터', state: !up || p.D1903 == null ? '—' : '합계 ' + p.D1903 + ' · GOOD ' + p.D1900 + ' · NG ' + p.D1901, hot: false }];
+  R.sort(function (a, b) { return (b.z && b.z === S.zone) - (a.z && a.z === S.zone); });
+  return R;
+}
+function ctEqFrame(R) {   // 틀은 순서 · 고른 줄이 바뀔 때만, 글 · 버튼은 줄마다 따로 칸
+  return '<div class="ph"><span class="ib k-eq">' + ic('ctl', 22) + '</span><b>설비 명령</b><span class="sub">구역을 누르면 그 설비가 위로</span></div><div class="ceq">' +
+    R.map(function (r) { var z = r.z ? ZB[r.z] : null; return '<div class="crow' + (r.z && r.z === S.zone ? ' sel' : '') + '">' + (z ? no(z) : '<span class="no gl">' + (r.k === 'alarm_reset' ? '!' : '#') + '</span>') +
+      '<div class="cnm" data-s="cqn-' + r.k + '"></div><div data-s="cqb-' + r.k + '"></div></div>'; }).join('') + '</div>';
+}
+function ctAuthHead() { return '<div class="ph"><span class="ib k-in">' + ic('user', 22) + '</span><b>조작 권한</b><span class="sub">원격 명령을 받을지 · 누가 조작하는지</span></div>'; }
+function ctMode() {
+  var st = CT.st || {}, me = CT.me, rem = !!st.remote, can = !!me && CT.up === true;
+  return '<div class="cseg"><a class="' + (rem ? '' : 'on') + (can ? '' : ' dis') + '"' + (can && rem ? ' data-go="ct:mode:0"' : '') + '>' + ic('hand', 22) + '현장</a>' +
+    '<a class="' + (rem ? 'on rem' : '') + (can ? '' : ' dis') + '"' + (can && !rem ? ' data-go="ct:mode:1"' : '') + '>' + ic('remote', 22) + '원격</a></div>' +
+    '<p class="cmn">' + (CT.up === false ? '조작 서버가 꺼져 있어 보기만 됩니다' : rem ? '<b>원격 조작 중</b> · ' + esc(st.remote_by || '') + ' ' + esc(st.remote_at || '') + '부터 · 로그인한 사람이 없으면 현장으로'
+      : '현장 모드: 원격 명령은 모두 막힘' + (me ? '' : ' · 바꾸려면 로그인')) + '</p>';
+}
+function ctLogin() {   // 입력 중인 글자가 지워지지 않게 로그인 상태가 바뀔 때만 다시 그림(put이 같은 내용이면 안 건드림)
+  var me = CT.me;
+  if (CT.up === false) return '';
+  if (me) return '<div class="cme">' + ic('user', 22) + '<b>' + esc(me.name) + '</b><span class="rl">' + esc(me.role_ko) + '</span><span class="sp"></span><a class="btn sm" data-go="ct:logout">로그아웃</a></div>';
+  return '<div class="clg"><input class="ct-id" placeholder="ID" autocomplete="username" maxlength="20"><input class="ct-pin" type="password" placeholder="PIN" inputmode="numeric" autocomplete="current-password" maxlength="12">' +
+    '<a class="btn" data-go="ct:login">로그인 <em>›</em></a></div>';
+}
+function ctAlarms() {
+  var pr = { 3: ['◆', 'bad'], 2: ['▲', 'warn'], 1: ['●', 'info'] }, newest = {};
+  CAR.forEach(function (a) { if (!a.acked) { var k = a.run_id + '/' + a.code + '/' + (a.ent || ''); if (!newest[k] || +a.id > +newest[k]) newest[k] = a.id; } });
+  var me = CT.me && CT.up === true;
+  var body = CAR.length ? CAR.map(function (a) {
+    var s = pr[a.severity] || pr[1], acked = !!a.acked || CT.acked[a.id], top = newest[a.run_id + '/' + a.code + '/' + (a.ent || '')] === a.id;
+    return '<div class="car' + (acked ? '' : ' un') + '"><span class="sh ' + (acked ? 'past' : s[1]) + '">' + s[0] + '</span><div class="am2"><div class="l1"><b>' + esc(a.at) + '</b><span>운전 #' + esc(a.run_id) + '</span><span>' + (a.age_s < 60 ? '1분 안' : ago(Math.floor(a.age_s / 60) * 60).replace(' 전', '')) + ' 지속</span></div>' +
+      '<div class="tx">' + esc(a.message || a.code) + '</div></div>' +
+      (acked ? '<span class="ck">' + (CT.acked[a.id] && !a.acked ? '확인 중…' : '✓ ' + esc(a.acked_by || '')) + '</span>'
+        : me && top ? '<a class="btn sm" data-go="ct:ack:' + a.id + '">확인</a>' : '<span class="ck u">' + (top ? '미확인' : '새 알람 먼저') + '</span>') + '</div>';
+  }).join('') : '<div class="empty">열린 알람 없음</div>';
+  return '<div class="ph">' + ic('bell', 22, 'phi') + '<b>열린 알람</b><span class="sub">미확인 먼저 · 확인 = 봤다는 기록 · 끄기 = 알람 리셋</span></div><div class="tb scr">' + body + '</div>';
+}
+function ctLog() {
+  var body = CLR.length ? '<div class="tr hd" style="grid-template-columns:150px 64px minmax(0,1fr) 72px">' + '<span>시각</span><span>누가</span><span>무엇</span><span>결과</span></div>' +
+    CLR.map(function (c) {
+      var r = String(c.result || ''), cls = r === '완료' ? 'ok' : r === '거부' ? 'warn' : r ? 'bad' : '';
+      return '<div class="tr" title="' + esc(c.detail || '') + '" style="grid-template-columns:150px 64px minmax(0,1fr) 72px"><b>' + esc(c.at) + '</b><span>' + esc(c.who || '') + '</span><span>' + esc(c.label || '') +
+        (c.detail ? ' <i class="dim">' + esc(c.detail) + '</i>' : '') + '</span><span class="cr ' + cls + '">' + esc(r) + '</span></div>';
+    }).join('') : '<div class="empty">조작 기록 없음</div>';
+  return '<div class="ph">' + ic('list', 22, 'phi') + '<b>조작 기록</b><span class="sub">공유 DB event_log · 누가 · 언제 · 무엇(거부 포함)</span></div><div class="tb scr">' + body + '</div>';
+}
+function ctSheet() {   // 실행 확인(고른 명령) → 진행 → 결과
+  var A = CT.arm; if (!A || !CCMD[A.cmd]) return '';
+  var c = CCMD[A.cmd], J = CT.job && CT.job.cmd === A.cmd ? CT.job : null, perm = ctPerm(A.cmd), ok = perm.every(function (x) { return x[1]; });
+  var h = '<div class="cscrim"' + (J && J.st === 'run' ? '' : ' data-go="ct:cancel"') + '></div><div class="csheet' + (J ? ' j-' + J.st : '') + '">' +
+    '<div class="csh">' + ic(c.ic, 26) + '<b>' + c.t + '</b><span class="sp"></span>' + (J && J.st === 'run' ? '' : '<a class="x" data-go="ct:cancel" title="닫기">×</a>') + '</div>' +
+    '<div class="ctg"><span>대상</span><b>' + esc(c.tgt) + '</b><small>' + esc(c.bit) + '</small></div>' +
+    '<div class="cft"><div><span>' + (J ? '실행 전' : '지금') + '</span><b>' + esc(J && A.from ? A.from : ctFrom(A.cmd)) + '</b></div><i>' + ic('next', 28) + '</i><div><span>바뀔 상태</span><b>' + esc(c.to) + '</b></div></div>';
+  if (!J) {
+    h += '<div class="cpl">' + perm.map(function (x) { return '<span class="' + (x[1] ? 'p-ok' : 'p-no') + '">' + ic(x[1] ? 'check' : 'x', 18) + esc(x[0]) + '</span>'; }).join('') + '</div>' +
+      '<p class="cnote">' + esc(c.note) + '</p><div class="cact"><a class="btn ghost" data-go="ct:cancel">취소</a>' +
+      (ok ? '<a class="cbtn pri" data-go="ct:exec">' + ic(c.ic, 22) + '<span><b>' + c.t + ' 실행</b><small data-s="csct"></small></span></a>'
+        : '<a class="cbtn dis" aria-disabled="true">' + ic('x', 22) + '<span><b>실행할 수 없음</b><small>' + esc(ctWhy(A.cmd)) + '</small></span></a>') + '</div>';
+  } else {
+    var el2 = ((J.ms != null ? J.ms : Date.now() - J.t0) / 1000).toFixed(1);
+    var st3 = J.st === 'run' ? ['run', 'PLC 처리 확인 중…'] : J.st === 'ok' ? ['ok', '완료'] : ['bad', J.code === 409 ? '거부됨' : '실패'];
+    h += '<div class="cprog">' +
+      '<div class="ok">' + ic('check', 20) + '<b>보냄</b><span>' + esc(CT.me ? CT.me.name : '') + ' · ' + esc(c.bit) + '</span></div>' +
+      '<div class="' + (J.st === 'run' ? 'run' : J.st === 'ok' ? 'ok' : 'bad') + '">' + ic(J.st === 'run' ? 'clock' : J.st === 'ok' ? 'check' : 'x', 20) + '<b>PLC 확인</b><span>' + (J.st === 'run' ? '래더 처리 기다리는 중 · ' + el2 + '초' : esc(J.detail || J.msg || '')) + '</span></div>' +
+      '<div class="res ' + st3[0] + '"><b>' + st3[1] + '</b>' + (J.st === 'run' ? '' : '<span>' + el2 + '초 · ' + esc(J.msg || '') + '</span>') + '</div></div>' +
+      (J.st === 'run' ? '' : '<div class="cact"><a class="btn" data-go="ct:cancel">닫기</a></div>');
+  }
+  return h + '</div>';
+}
+function ctToastHtml() { var t = CT.toast; return t && Date.now() - t.t < 5000 ? '<div class="ctst ' + t.kind + '">' + esc(t.msg) + '</div>' : ''; }
+function renderCtl() {
+  if (CT.arm && !CT.job && Date.now() - CT.arm.t > 20000) CT.arm = null;   // 20초 안에 실행하지 않으면 취소(SBO 선택 해제)
+  put('cmh', ic('line', 24, 'phi') + '<b>라인</b><span class="sub">첫 화면과 같은 장면 · 구역을 누르면 그 설비 명령이 오른쪽 위로</span><span class="sp"></span>' +
+    (estop ? '<span class="sc bad">◆ 비상정지</span>' : '') + (S.zone ? '<a class="btn sm" data-go="ct:sel:">고른 구역 풀기</a>' : ''));
+  put('cmap', ctMap()); put('cah', ctAuthHead()); put('cam', ctMode()); put('caf', ctLogin());
+  var lp = ctLineParts(); put('clh', lp[0]); put('clb', lp[1]); put('clbt', lp[2]);
+  var R = ctEqRows(); put('ceq', ctEqFrame(R)); R.forEach(function (r) { put('cqn-' + r.k, '<b>' + r.name + '</b><small' + (r.hot ? ' class="hot"' : '') + '>' + r.state + '</small>'); put('cqb-' + r.k, ctBtn(r.k, 'sm')); });
+  put('calm', ctAlarms()); put('clog', ctLog()); put('csheet', ctSheet()); put('ctoast', ctToastHtml());
+  if (CT.arm && !CT.job) put('csct', Math.max(0, 20 - Math.floor((Date.now() - CT.arm.t) / 1000)) + '초 안에 누르지 않으면 취소');
+}
+function ctAction(g, a) {
+  var p = g.split(':'), k = p[0], v = p.slice(1).join(':');
+  if (k === 'sel') { el._twGo(v, '', 'ctl'); return el._twRender(); }
+  if (k === 'arm') {
+    if (!CCMD[v]) return;
+    if (v === 'alarm_reset' && !ctWhy(v)) { CT.arm = { cmd: v, t: Date.now() - 1000, from: ctFrom(v) }; CT.job = null; return ctAction('exec'); }   // 되돌릴 수 있는 명령(원인이 남으면 다시 켜짐)은 확인 단계 없이 바로 · 결과만
+    CT.arm = { cmd: v, t: Date.now(), from: ctFrom(v) }; CT.job = null; return el._twRender();
+  }
+  if (k === 'cancel') { if (CT.job && CT.job.st === 'run') return; CT.arm = null; CT.job = null; return el._twRender(); }
+  if (k === 'exec') {
+    var A = CT.arm; if (!A || (CT.job && CT.job.st === 'run')) return;
+    if (Date.now() - A.t < 400) return;   // 빠른 더블클릭 한 번으로 고르기 · 실행이 같이 되지 않게
+    var J = CT.job = { cmd: A.cmd, st: 'run', t0: Date.now() }; el._twRender();
+    var tick = setInterval(function () { if (CT.job !== J || J.st !== 'run') return clearInterval(tick); ctRedraw(true); }, 250);
+    ctApi('/api/cmd', { cmd: A.cmd }).then(function (j) {
+      J.st = j.ok ? 'ok' : 'bad'; J.msg = j.msg || ''; J.detail = j.detail || ''; J.code = j._code; J.ms = Date.now() - J.t0; ctPoll(); ctRedraw(true);
+      if (j.ok) setTimeout(function () { if (CT.job === J) { CT.arm = null; CT.job = null; ctRedraw(true); } }, 4000);
+    }, function () { J.st = 'bad'; J.msg = '조작 서버에 연결되지 않습니다'; J.ms = Date.now() - J.t0; ctRedraw(true); });
+    return;
+  }
+  if (k === 'login') {
+    var id = (el.querySelector('.ct-id') || {}).value, pin = (el.querySelector('.ct-pin') || {}).value;
+    if (!id || !pin) return ctToast('ID와 PIN을 넣으세요', 'warn');
+    ctApi('/api/login', { user: id, pin: pin }).then(function (j) {
+      if (!j.ok) { var pi = el.querySelector('.ct-pin'); if (pi) pi.value = ''; return ctToast(j.msg || '로그인 실패', 'bad'); }
+      CT.token = j.token; CT.me = { user: j.user, name: j.name, role: j.role, role_ko: j.role_ko };
+      try { sessionStorage.setItem('sc2b_token', j.token); } catch (e) { }
+      ctToast(j.name + ' 로그인', 'ok'); ctPoll();
+    }, function () { ctToast('조작 서버에 연결되지 않습니다', 'bad'); });
+    return;
+  }
+  if (k === 'logout') { ctApi('/api/logout', {}).then(null, function () { }).then(function () { CT.token = ''; CT.me = null; try { sessionStorage.removeItem('sc2b_token'); } catch (e) { } ctPoll(); ctRedraw(true); }); return; }
+  if (k === 'mode') { ctApi('/api/mode', { remote: v === '1' }).then(function (j) { ctToast(j.ok ? (j.remote ? '원격 모드' : '현장 모드') : (j.msg || '실패'), j.ok ? 'ok' : 'bad'); ctPoll(); }, function () { ctToast('조작 서버에 연결되지 않습니다', 'bad'); }); return; }
+  if (k === 'ack') {
+    CT.acked[v] = 1; el._twRender();
+    ctApi('/api/ack', { alarm_id: +v }).then(function (j) { if (!j.ok) delete CT.acked[v]; ctToast(j.msg || (j.ok ? '확인' : '실패'), j.ok ? 'ok' : j._code === 409 ? 'warn' : 'bad'); },
+      function () { delete CT.acked[v]; ctToast('조작 서버에 연결되지 않습니다', 'bad'); });
+  }
+}
+function ctKeyDown(ev) {
+  if (ev.key === 'Escape' && CT.arm && !(CT.job && CT.job.st === 'run')) { CT.arm = null; CT.job = null; el._twRender(); }
+  else if (ev.key === 'Enter' && ev.target && ev.target.classList && (ev.target.classList.contains('ct-pin') || ev.target.classList.contains('ct-id'))) ctAction('login');
+}
 
 // ── 첫 화면(몰입형): 장면 층은 그대로 두고 위에 얹은 것만 바꿈 ──
 function stageKey() { return HL.map(function (x) { return x.g + ':' + x.lv + ':' + (x.un ? 1 : 0); }).join(','); }
@@ -386,7 +628,8 @@ function zoneSummary(id) {
   var h = '<div class="ih ok">' + no(z) + '<span class="tt">' + esc(z.name) + '</span>' + sc(s) + '<a class="x" data-go="iclose" title="접기">×</a></div><div class="scr">';
   h += ir('지나간 팩', num(L[z.c]) + '팩') + ir('지금 팩', now || '—') + ir('상태', SN[s][1] + (stale ? ' (' + LASTRX + ' 기준)' : ''));
   if (rec.length) h += '<div class="isec">최근 기록<small>이 구역 · 최신순</small></div>' + rec.map(function (t) { return '<div class="itl"><i></i><b>' + esc(t.at) + '</b> ' + esc(t.stage) + '<em>PACK ' + esc((PKB[t.pack_id] || {}).plc_no || '') + (t.detail ? ' · ' + escU(t.detail) : '') + '</em></div>'; }).join('');
-  return h + '</div><div class="ibtn"><a class="btn" data-go="zone:' + id + '">' + no(z) + esc(z.sn) + ' 상세 <em>›</em></a></div>';
+  return h + '</div><div class="ibtn"><a class="btn" data-go="zone:' + id + '">' + no(z) + esc(z.sn) + ' 상세 <em>›</em></a>' +
+    (Object.keys(CCMD).some(function (k) { return CCMD[k].zone === id; }) ? '<a class="btn" data-go="ctlz:' + id + '">' + ic('ctl', 20) + '이 구역 조작 <em>›</em></a>' : '') + '</div>';   // (12-07) 같은 조작 창으로
 }
 function incHtml(mode) {
   if (!mode) return '<div class="glass iopen">' + (ACT.length || stale ? '사건 패널 접힘 · 위 알람 알약으로 다시 열기' : '구역 이름표를 누르면 그 구역 요약') + '</div>';
@@ -589,14 +832,51 @@ function zoneRecent(id) {   // 이 구역에서 일어난 일(단계 단위, 최
   return '<div class="ph">' + ic('clock', 22, 'phi') + '<b>이 구역 최근 기록</b><span class="sub">최신순 · 누르면 그 팩</span>' + (stale ? '<span class="sp"></span><span class="otag">' + LASTRX + ' 기준</span>' : '') + '</div><div class="tb scr">' +
     (rec.length ? rec.map(function (t) { var p = PKB[t.pack_id] || {}; return '<a class="rr" data-go="pack:' + esc(t.pack_id) + '"><b>' + esc(t.at) + '</b><span>' + esc(t.stage) + '</span><span class="pk">PACK ' + esc(p.plc_no || '') + '</span><em>›</em>' + (t.detail ? '<small>' + escU(t.detail) + '</small>' : '') + '</a>'; }).join('') : '<div class="empty">이 구역 기록 없음</div>') + '</div>';
 }
+function rackGrid() {   // 랙 24칸(6열 × 4단, 칸 = (단-1)*6 + 열): 이 운전 최고 보관 온도 · 지금 보관 중인 팩 — 예전 관제 화면에서 옮겨 옴
+  var R = {}; RK.forEach(function (r) { R[num(r.slot)] = r; });
+  var now = zAlarms('ASRS').length > 0, used = 0, hotN = 0, h = '<span></span>';
+  for (var c = 1; c <= 6; c++) h += '<span class="ch">' + c + '열</span>';
+  for (var lv = 4; lv >= 1; lv--) {
+    h += '<span class="rl">' + lv + '단</span>';
+    for (var c2 = 1; c2 <= 6; c2++) {
+      var s = (lv - 1) * 6 + c2, r = R[s] || {}, pk = r.packs ? String(r.packs).split(',') : [], has = r.t != null, hot = has && !!r.hot;
+      if (has) used++; if (hot) hotN++;
+      var first = pk.length ? pkByNo(pk[0]) : null, cls = 'cell' + (has ? ' used' : '') + (hot ? ' hot' + (now && pk.length ? ' now' : '') : '') + (pk.length ? ' pk' : '') + (stale ? ' old' : '');
+      h += '<' + (first ? 'a data-go="pack:' + esc(first.pack_id) + '"' : 'span') + ' class="' + cls + '" title="' + s + '번 칸">' +
+        (pk.length ? '<b>' + esc(pk.join('·')) + '</b>' : '') + '<i>' + (has ? f1(r.t, 1) + '°' : '') + '</i></' + (first ? 'a' : 'span') + '>';
+    }
+  }
+  h += '<span></span><span class="grp">4S</span><span class="grp">6S</span>';
+  return '<div class="ph">' + ic('shelf', 22, 'phi') + '<b>랙 24칸 · 보관 온도</b><span class="sub">' + used + '칸 씀 · 발열 ' + hotN + '칸</span><span class="sp"></span>' + (stale ? '<span class="otag">' + LASTRX + ' 기준</span>' : '') + '</div>' +
+    '<div class="rk">' + h + '</div><div class="rkl"><span><b>101</b> 지금 보관 중</span><span><i class="sw"></i>숫자 = 이 운전 최고 보관 온도</span><span><i class="sw hot"></i>발열 &gt; ' + HOT.toFixed(1) + ' °C</span></div>';
+}
+function critPlot(id) {   // 판정 기준 대비 점그림: 이 운전의 검사 값을 NG 경계(1.0)에 나눠 한 줄에 — 예전 관제 화면에서 옮겨 옴
+  var stc = id === 'INSP' ? '2B-INSP' : '2B-RT', ts = TS.slice(), W = 430, x0 = 70, x1 = 410, sx = function (v) { return x0 + (x1 - x0) * clamp(+v || 0, 0, 1.3) / 1.3; };
+  var rowsDef = [['ΔV', 'dv_ratio'], ['IR', 'ir_ratio'], ['온도', 'temp_ratio']], top = 34, gap = 46, Hs = top + gap * 3 + 26;
+  var s = svgOpen(W, Hs) + T(x0, 20, '0', 13, '#95A1B8', 'middle') + T(sx(0.5), 20, '0.5', 13, '#95A1B8', 'middle') + T(sx(1), 20, '1.0 NG 경계', 13, '#F2A3A7', 'middle', 600);
+  s += '<path d="M' + sx(1).toFixed(1) + ' 28V' + (top + gap * 3 - 6) + '" stroke="#E0868B" stroke-width="2" stroke-dasharray="6 5"/>';
+  rowsDef.forEach(function (rw, i) {
+    var y = top + 10 + i * gap;
+    s += T(16, y + 6, rw[0], 16, '#F2F5FA', 'start', 600) + '<rect x="' + x0 + '" y="' + (y - 9) + '" width="' + (x1 - x0) + '" height="18" rx="9" fill="#26324B"/>';
+    ts.forEach(function (r) {
+      var v = num(r[rw[1]]), mine = r.station_code === stc, ng = v > 1, cx = sx(v).toFixed(1), col = ng ? '#E0868B' : mine ? '#C9D2E3' : '#95A1B8';
+      s += mine ? '<circle cx="' + cx + '" cy="' + y + '" r="7" fill="' + col + '" stroke="#1A2438" stroke-width="2"/>' : '<circle cx="' + cx + '" cy="' + y + '" r="6" fill="none" stroke="' + col + '" stroke-width="2.5"/>';
+    });
+  });
+  var mineN = ts.filter(function (r) { return r.station_code === stc; }).length, ngN = ts.filter(function (r) { return r.station_code === stc && (num(r.dv_ratio) > 1 || num(r.ir_ratio) > 1 || num(r.temp_ratio) > 1); }).length;
+  s += T(16, Hs - 6, (id === 'INSP' ? '● 메인 검사 ○ 재검사' : '● 재검사 ○ 메인 검사') + ' · 점 = 검사 1회', 13, '#A9B4C8') + '</svg>';
+  return '<div class="ph">' + ic('ruler', 22, 'phi') + '<b>판정 기준 대비</b><span class="sub">' + (id === 'INSP' ? '메인 검사' : '재검사') + ' ' + mineN + '회 · 경계 넘음 ' + ngN + '회</span><span class="sp"></span>' + (stale ? '<span class="otag">' + LASTRX + ' 기준</span>' : '') + '</div>' +
+    '<div class="cp">' + (ts.length ? s : '<div class="empty">이 운전 검사 기록 없음</div>') + '</div>';
+}
 function renderZone() {
   var id = S.zone, z = ZB[id], g = zgeo(id);
   put('zband', zbandHtml());
-  put('zh', no(z) + ic(z.ic, 24, 'phi') + '<b>' + esc(z.name) + ' · 설비 상세</b><span class="sub">카드 왼쪽 띠 <i class="kk k-eq"></i>설비 <i class="kk k-ms"></i>측정 <i class="kk k-in"></i>기준 · 정보 · 빨간 선 = 지금 알람 설비로</span><span class="sp"></span>' + (stale ? '<span class="otag">' + LASTRX + ' 기준</span>' : ''));
+  put('zh', no(z) + ic(z.ic, 24, 'phi') + '<b>' + esc(z.name) + ' · 설비 상세</b><span class="sub">카드 왼쪽 띠 <i class="kk k-eq"></i>설비 <i class="kk k-ms"></i>측정 <i class="kk k-in"></i>기준 · 정보 · 빨간 선 = 지금 알람 설비로</span><span class="sp"></span>' + (stale ? '<span class="otag">' + LASTRX + ' 기준</span>' : '') +
+    (Object.keys(CCMD).some(function (k) { return CCMD[k].zone === z.id; }) ? '<a class="btn sm" data-go="view:ctl">' + ic('ctl', 18) + '이 구역 조작 <em>›</em></a>' : ''));   // (12-07) 그 구역 명령으로
   put('zimg', zimgHtml(id, g)); put('zov', zovHtml(id, g));
   var xs = ACT.filter(function (x) { return x.zone === id || x.zone === 'LINE'; });
   put('zbox', stale ? feedBox() : xs.length ? alertBox(xs[0]) : '');
-  put('zal', alarmPanel('zone', id)); put('zrec', zoneRecent(id));
+  put('zal', alarmPanel('zone', id)); put('zx', id === 'ASRS' ? rackGrid() : id === 'INSP' || id === 'RT' ? critPlot(id) : ''); put('zrec', zoneRecent(id));
   var through = {}; TL.forEach(function (t) { if (z.st.indexOf(t.station_code) >= 0) through[t.pack_id] = 1; });
   put('zt', packTable(PK.filter(function (p) { return through[p.pack_id]; })));
 }
@@ -769,14 +1049,18 @@ function fit() {
 function frame() {
   if (el._tw && el.contains(el._tw)) return;
   el.innerHTML = '<div class="tw-fit"><div class="tw" style="view-transition-name:tw3"><div class="tbar"><div class="brand"><span class="logo">2B</span><span>후공정 디지털 트윈</span></div>' +
-    '<nav class="tnav" data-s="nav"></nav><div class="crumb" data-s="crumb"></div><div class="tsp"></div><div class="tzs" data-s="zs"></div><div class="tpill" data-s="pill"></div><div class="tst" data-s="st"></div><div class="trun" data-s="run"></div></div><div class="pg"></div></div></div>';
+    '<nav class="tnav" data-s="nav"></nav><div class="crumb" data-s="crumb"></div><div class="tsp"></div><div class="tzs" data-s="zs"></div><div class="tauth" data-s="auth"></div><div class="tpill" data-s="pill"></div><div class="tst" data-s="st"></div><div class="trun" data-s="run"></div></div><div class="pg"></div></div></div>';
   el._tw = el.querySelector('.tw'); el._pgEl = el.querySelector('.pg'); el._pg = '';
 }
 function skel(p) {
   if (p === 'imm') return '<div class="imm"><div class="world"><div class="stage"></div>' + hitSvg() + '<div class="ov" data-s="ov"></div></div><div data-s="band"></div><div data-s="kpi"></div><div data-s="al"></div><div data-s="inc"></div><div data-s="lg"></div></div>';
   if (p === 'zone') return '<div class="zband" data-s="zband"></div><div class="grid gz"><div class="pnl zsc"><div class="ph" data-s="zh"></div><div class="pb"><div data-s="zimg"></div><div class="zov" data-s="zov"></div></div></div>' +
-    '<div class="col"><div data-s="zbox"></div><div class="pnl fl" data-s="zal"></div><div class="pnl fl" data-s="zrec"></div></div><div class="pnl" data-s="zt"></div></div>';
+    '<div class="col"><div data-s="zbox"></div><div class="pnl fl" data-s="zal"></div><div class="pnl zx" data-s="zx"></div><div class="pnl fl" data-s="zrec"></div></div><div class="pnl" data-s="zt"></div></div>';
   if (p === 'pack') return '<div class="grid gp"><div class="pnl" data-s="pr"></div><div class="col" data-s="pi"></div><div class="pnl" data-s="pe"></div><div class="pnl" data-s="pa"></div></div>';
+  if (p === 'ctl') return '<div class="grid gc"><div class="pnl cmap"><div class="ph" data-s="cmh"></div><div class="pb" data-s="cmap"></div></div>' +
+    '<div class="pnl calm" data-s="calm"></div><div class="pnl clog" data-s="clog"></div>' +
+    '<div class="col cside"><div class="pnl cauth"><div data-s="cah"></div><div class="cab"><div data-s="cam"></div><div data-s="caf"></div></div></div><div class="pnl cline"><div class="ph" data-s="clh"></div><div class="cfb"><div data-s="clb"></div><div class="cbts" data-s="clbt"></div></div></div><div class="pnl fl" data-s="ceq"></div></div></div>' +
+    '<div data-s="csheet"></div><div data-s="ctoast"></div>';
   return '<div class="grid gd"><div class="pnl" data-s="tl"></div><div class="pnl" data-s="tv"></div></div>';
 }
 function put(name, html) {   // 같은 내용이면 손대지 않음(애니메이션 · 스크롤 유지), 바뀌면 그 칸만
@@ -805,18 +1089,18 @@ function render() {
   if (S.izone && !ZB[S.izone]) S.izone = '';
   if (!THB[S.theme]) S.theme = 'pack';
   frame();
-  PAGE = S.view === 'data' ? 'data' : S.pack ? 'pack' : S.zone ? 'zone' : 'imm';
+  PAGE = S.view === 'ctl' ? 'ctl' : S.view === 'data' ? 'data' : S.pack ? 'pack' : S.zone ? 'zone' : 'imm';
   el._twAkey = AKEY; el._twPage = PAGE;
   var cls = 'tw p-' + PAGE + (stale ? ' stale' : '');
   if (el._tw.className !== cls) el._tw.className = cls;
   if (el._pg !== PAGE) { el._pgEl.innerHTML = skel(PAGE); el._pg = PAGE; }
-  put('nav', tNav()); put('crumb', tCrumb()); put('zs', tZs()); put('pill', tPill()); put('st', tSt()); put('run', tRun());
+  put('nav', tNav()); put('crumb', tCrumb()); put('zs', tZs()); put('auth', tAuth()); put('pill', tPill()); put('st', tSt()); put('run', tRun());
   var rn = el._tw.querySelector('.trun'); if (rn && rn.title !== (FO.info || '')) rn.title = FO.info || '';
-  if (PAGE === 'imm') renderImm(); else if (PAGE === 'zone') renderZone(); else if (PAGE === 'pack') renderPack(); else renderData();
+  if (PAGE === 'imm') renderImm(); else if (PAGE === 'zone') renderZone(); else if (PAGE === 'pack') renderPack(); else if (PAGE === 'ctl') renderCtl(); else renderData();
   if (el._restore) { var r = el._restore; el._restore = null; el._pgEl.querySelectorAll('.scr').forEach(function (t, i) { if (r[i]) t.scrollTop = r[i]; }); }
   hints(); fit();
 }
-el._twRender = render; el._twHints = hints; el._twGo = go; el._twBack = back; el._twSync = syncFromUrl;
+el._twRender = render; el._twHints = hints; el._twGo = go; el._twBack = back; el._twSync = syncFromUrl; el._twCt = ctAction; el._twCtKey = ctKeyDown;
 el._twNav = function () {   // 화면이 바뀌는 이동만: 짧은 확대 + 서서히(View Transition, 없으면 0.25초 페이드)
   if (document.startViewTransition && !el._vtOn) {
     el._vtOn = 1;
@@ -840,6 +1124,9 @@ if (!el._twBound) {
       if (g.indexOf('zone:') === 0) { el._twGo(g.slice(5), ''); return el._twNav(); }
       if (g.indexOf('pack:') === 0) { if (!g.slice(5)) return; el._twGo('', g.slice(5)); return el._twNav(); }
       if (g === 'view:data') { el._twGo('', '', 'data', d.theme || 'pack'); return el._twNav(); }
+      if (g === 'view:ctl') { el._twGo(el._twPage === 'zone' ? d.zone : '', '', 'ctl'); return el._twNav(); }   // (12-07) 조작 — 구역 상세에서 오면 그 구역을 고른 채로
+      if (g.indexOf('ctlz:') === 0) { el._twGo(g.slice(5), '', 'ctl'); return el._twNav(); }
+      if (g.indexOf('ct:') === 0) { if (el._twCt) el._twCt(g.slice(3), a); return; }
       if (g.indexOf('theme:') === 0) { el._twGo('', '', 'data', g.slice(6)); return el._twNav(); }
       if (g === 'alarm' || g.indexOf('asel:') === 0) {   // 알람 알약 · 알람 줄: 어느 화면에서든 첫 화면 사건 패널로
         var away = el._twPage !== 'imm'; if (away) el._twGo('', '');
@@ -866,6 +1153,8 @@ if (!el._twBound) {
   el.addEventListener('mouseover', function (ev) { hov(ev, true); });
   el.addEventListener('mouseout', function (ev) { hov(ev, false); });
   el.addEventListener('scroll', function (ev) { var t = ev.target; if (t && t.classList && t.classList.contains('scr') && el._twHints) el._twHints(); }, true);
+  el.addEventListener('keydown', function (ev) { if (el._twCtKey) el._twCtKey(ev); });   // (12-07) PIN 칸 Enter = 로그인
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && document.body.contains(el) && el._twCtKey) el._twCtKey(ev); });   // Esc = 실행 확인 취소
 }
 el._twG = G; el._twRun = getVar('run_id');
 if (!el._twPop) {   // 브라우저 뒤로 · 앞으로: 주소가 바뀌면 바로(새 데이터를 기다리지 않음)

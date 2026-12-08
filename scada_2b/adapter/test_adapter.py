@@ -162,6 +162,16 @@ class Translator(unittest.TestCase):
         self.assertIn(", 10, NULL)", sql)                                 # cleared 순번 10
         self.assertNotIn("UPDATE alarm", sql)
 
+    def test_alarm_off_after_scada_ack(self):
+        # 12-07 운전 #57: 조작 화면에서 먼저 '확인'한 알람은 08이 우리 acked를 건너뜀 → 실패로 두지 않고 cleared까지 감
+        ev = self.ev("heat.alarm_off", {"how": "hmi", "by": "HMI M1963"}, 104)
+        sql = X.Rules(CFG).event(ev, 7, 9)
+        a, c = sql.index("'alarm.acked'"), sql.index("'alarm.cleared'")
+        skip = sql.index("'skip: no open alarm'")
+        self.assertLess(a, skip); self.assertLess(skip, c)                # 건너뜀 허용은 acked 확인에만
+        self.assertIn("acked_at IS NOT NULL", sql)                        # 이미 확인된 채 열린 알람이 있을 때만
+        self.assertEqual(sql.count("'skip: no open alarm'"), 1)           # cleared 확인은 그대로 엄격
+
     def test_seq_per_run_without_gaps(self):
         f = tempfile.NamedTemporaryFile(suffix=".db", delete=False); f.close()
         try:

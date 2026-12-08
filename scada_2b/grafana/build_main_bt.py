@@ -7,7 +7,7 @@
 
 고치는 곳 — 화면을 손으로 끌어 고치지 않는다(이 파일이 원본, 대시보드 편집 꺼 둠):
   모양 · 색 · 배치   → bt_main/main.js (시안 원본 fio_shots/scada_style_1130/최종시안_원본.html과 같은 함수 · 같은 값)
-  숫자 · 상태 · 문구 → schema/10_2b_views.sql의 v_2b_* 뷰 · post_alarm_guide 표 (화면은 SELECT만)
+  숫자 · 상태 · 문구 → schema/12_2b_views.sql의 v_2b_* 뷰 · post_alarm_guide 표 (화면은 SELECT만)
   쿼리             → 아래 Q (refId N · B · L · R · T · A · F)
 HTML 정리(sanitize)는 템플릿에만 걸리고 afterRender 코드가 만든 화면에는 안 걸림 → Grafana 보안 설정은 바꾸지 않음.
 """
@@ -67,6 +67,6 @@ RUN_VAR = {"name": "run_id", "label": "운전", "type": "query", "datasource": D
 dash = {"uid": "cellect-2b-main-bt", "title": "Cellect 2B · 01 메인 (Business Text 판)", "tags": ["2B", "검토용", "business-text"],
         "timezone": "Asia/Seoul", "editable": False, "graphTooltip": 0, "refresh": "5s", "schemaVersion": 41,
         "time": {"from": "now-6h", "to": "now"}, "templating": {"list": [RUN_VAR]}, "panels": [panel], "links": []}
-out = os.path.join(H, "dashboards", "2b", "cellect-2b-main-bt.json")
+out = os.path.join(H, "dashboards", "archive_2b", "cellect-2b-main-bt.json")
 io.open(out, "w", encoding="utf-8", newline="\n").write(json.dumps(dash, ensure_ascii=False, indent=1))
 print("저장", out)

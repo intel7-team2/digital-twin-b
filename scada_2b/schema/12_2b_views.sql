@@ -1,4 +1,4 @@
--- 2B(후공정) SCADA · 분석 뷰 — 시안 (11-30, 12-01 2A 방식에 맞춤). 09_2b.sql 다음에 실행. 여러 번 실행해도 된다.
+-- 2B(후공정) SCADA · 분석 뷰 — 시안 (11-30, 12-01 2A 방식에 맞춤). 11_2b.sql 다음에 실행. 여러 번 실행해도 된다.
 -- (12-01 파일 번호: 예전 09_2b_views.sql. IR은 µΩ 정수 ir_uohm → 화면에는 mΩ로, 수신 상태는 06의 v_collector_status)
 -- battery-db 규칙: 지표 계산은 뷰 한 곳에서, Grafana 패널은 SELECT 몇 줄로 (07_scada_views.sql과 같은 방식)
 --
@@ -245,7 +245,7 @@ GRANT SELECT ON v_2b_feed TO reader, writer_2a, writer_pack, writer_2b;
 
 
 -- ════ 12-01 다음 판 메인 화면(최종 시안 · 9_최종시안_4가지상태.png)용 '지금 상태' 뷰 ════════════════════
--- 화면 패널은 아래 뷰를 SELECT만 한다. 문구(무엇이 · 할 일)는 09_2b.sql의 post_alarm_guide.
+-- 화면 패널은 아래 뷰를 SELECT만 한다. 문구(무엇이 · 할 일)는 11_2b.sql의 post_alarm_guide.
 
 -- 스테이션 짧은 이름(화면용). 2B-RACK은 랙 보관 자리(스테이션 표에는 없음)
 CREATE OR REPLACE VIEW v_2b_station_label AS

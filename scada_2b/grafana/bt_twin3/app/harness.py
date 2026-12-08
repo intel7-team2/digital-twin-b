@@ -11,7 +11,9 @@ PSQL = r"D:\seojung\tools\pg16\pgsql\bin\psql.exe"
 run = sys.argv[1] if len(sys.argv) > 1 else "43"
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(H, f"_harness_run{run}.html")
 series = []
-for ref, sql in queries(run, "'data'").items():
+QS = queries(run, "'data'")
+QS.update({k: v for k, v in queries(run, "'ctl'").items() if k in ("CA", "CL")})   # (12-07) 조작 화면 쿼리도 채움
+for ref, sql in QS.items():
     f = tempfile.NamedTemporaryFile("w", suffix=".sql", delete=False, encoding="utf-8")
     f.write(f"SELECT coalesce(json_agg(_q), '[]') FROM ({sql}) _q;"); f.close()
     r = subprocess.run([PSQL, "-h", "127.0.0.1", "-p", "5434", "-U", "postgres", "-d", "battery", "-At", "-f", f.name],
@@ -24,8 +26,10 @@ for ref, sql in queries(run, "'data'").items():
     series.append({"refId": ref, "length": len(rows), "fields": [{"name": c, "values": [x[c] for x in rows]} for c in cols]})
 css = io.open(os.path.join(H, "style.css"), encoding="utf-8").read().replace("& {", "#root {", 1)
 js = embed(io.open(os.path.join(H, "main.js"), encoding="utf-8").read())
+mockp = os.path.join(H, "mock_ctl.js")   # (12-07) 조작 화면 확인용: ?mock=상태 이름이면 조작 서버 대신 가짜 응답(실제 서버 · PLC 안 건드림)
+mock = io.open(mockp, encoding="utf-8").read() if os.path.exists(mockp) else ""
 html = f"""<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;background:#0B1222}} section{{width:1920px;height:1080px;position:relative}} {css}</style></head>
-<body><section><div id="root"></div></section><script>
+<body><section><div id="root"></div></section><script>{mock}</script><script>
 var SER = {json.dumps(series, ensure_ascii=False)};
 var Q = new URLSearchParams(location.search);
 var ctx = {{ element: document.getElementById('root'), panelData: {{ series: SER }},

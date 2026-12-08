@@ -7,7 +7,7 @@
 주소: http://127.0.0.1:3301/d/cellect-2b-twin2?kiosk&_dash.hideVariables&_dash.hideTimePicker&_dash.hideLinks
       단계: var-zone(IN · ASRS · ISO · INSP · RT · F2) · var-pack(팩 ID) · var-view=data & var-theme(pack · move · store · test · crit · alarm · event · coll)
 
-고치는 곳: 모양 · 동작 → bt_twin2/main.js · style.css, 쿼리 → bt_twin2/queries.py, 숫자 · 문구 → schema/10_2b_views.sql
+고치는 곳: 모양 · 동작 → bt_twin2/main.js · style.css, 쿼리 → bt_twin2/queries.py, 숫자 · 문구 → schema/12_2b_views.sql
 로컬 확인(Grafana 없이): bt_twin2/harness.py <운전> → _harness_run<운전>.html, 캡처 bt_twin2/shot.py
 """
 import io, json, os, sys
@@ -41,6 +41,6 @@ dash = {"uid": "cellect-2b-twin2", "title": "Cellect 2B · 디지털 트윈 (시
         "time": {"from": "now-6h", "to": "now"},
         "templating": {"list": [RUN_VAR, tbox("zone", "구역"), tbox("pack", "팩"), tbox("view", "화면"), tbox("theme", "데이터 주제")]},
         "panels": [panel], "links": []}
-out = os.path.join(H, "dashboards", "2b", "cellect-2b-twin2.json")
+out = os.path.join(H, "dashboards", "archive_2b", "cellect-2b-twin2.json")
 io.open(out, "w", encoding="utf-8", newline="\n").write(json.dumps(dash, ensure_ascii=False))
 print("저장", out, round(os.path.getsize(out) / 1024), "KB")

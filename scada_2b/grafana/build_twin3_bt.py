@@ -6,7 +6,7 @@
 주소: http://127.0.0.1:3301/d/cellect-2b-twin3?kiosk&_dash.hideVariables&_dash.hideTimePicker&_dash.hideLinks
       단계: var-zone(IN · ASRS · ISO · INSP · RT · F2) · var-pack(팩 ID) · var-view=data & var-theme(pack · move · store · test · crit · alarm · event · coll)
 
-고치는 곳: 모양 · 동작 → bt_twin3/app/main.js · style.css, 쿼리 → bt_twin3/app/queries.py, 숫자 · 문구 → schema/10_2b_views.sql
+고치는 곳: 모양 · 동작 → bt_twin3/app/main.js · style.css, 쿼리 → bt_twin3/app/queries.py, 숫자 · 문구 → schema/12_2b_views.sql
 그림: bt_twin3/blender_fio.py(Blender) → masks_post.py · zones_post.py → render_imm/web → bt_twin3/app/assets.py가 코드에 넣음
 로컬 확인(Grafana 없이): bt_twin3/app/harness.py <운전> → _harness_run<운전>.html, 캡처 bt_twin3/app/shot.py
 """

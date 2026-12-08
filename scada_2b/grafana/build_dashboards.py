@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""2B Grafana 대시보드 JSON 만들기 (시안). 패널은 10_2b_views.sql의 뷰만 읽는다(12-01 번호 바뀜, 예전 09_2b_views).
+"""2B Grafana 대시보드 JSON 만들기 (시안). 패널은 12_2b_views.sql의 뷰만 읽는다(12-01 번호 바뀜, 예전 09_2b_views).
 사용: py -3.12 grafana/build_dashboards.py  → grafana/dashboards/2b/*.json
 데이터 소스는 2A와 같은 이름 · UID 'battery-db' (대시보드 JSON을 팀끼리 가져다 쓸 수 있게)."""
 import io, json, os
@@ -73,7 +73,8 @@ def dashboard(uid, title, panels, variables, refresh="30s", tags=("2B", "시안"
             "links": [{"title": "01 메인", "type": "link", "url": "/d/cellect-2b-main?${run_id:queryparam}", "icon": "dashboard"},
                       {"title": "02 품질 · 추적", "type": "link", "url": "/d/cellect-2b-quality?${run_id:queryparam}", "icon": "dashboard"},
                       {"title": "03 보관 · 격리", "type": "link", "url": "/d/cellect-2b-storage?${run_id:queryparam}", "icon": "dashboard"},
-                      {"title": "04 흐름 · 리드타임", "type": "link", "url": "/d/cellect-2b-flow?${run_id:queryparam}", "icon": "dashboard"}]}
+                      {"title": "04 흐름 · 리드타임", "type": "link", "url": "/d/cellect-2b-flow?${run_id:queryparam}", "icon": "dashboard"},
+                      {"title": "트윈 · 조작", "type": "link", "url": "/d/cellect-2b-twin3?var-view=ctl", "icon": "dashboard"}]}
 
 
 def feed_stat():

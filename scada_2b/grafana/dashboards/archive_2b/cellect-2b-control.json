@@ -1,0 +1,142 @@
+{
+ "uid": "cellect-2b-control",
+ "title": "Cellect 2B · 05 원격 조작",
+ "tags": [
+  "2B",
+  "SCADA",
+  "조작",
+  "business-text"
+ ],
+ "timezone": "Asia/Seoul",
+ "editable": false,
+ "graphTooltip": 0,
+ "refresh": "5s",
+ "schemaVersion": 41,
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "templating": {
+  "list": []
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "marcusolsson-dynamictext-panel",
+   "title": "",
+   "transparent": true,
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "battery-db"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 31
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "F",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT status, age_s FROM v_2b_feed"
+    },
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "A",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT a.id, a.run_id, a.code, a.severity, a.message, a.station_code, coalesce(re.entity_id, '') AS ent, to_char(a.raised_at AT TIME ZONE 'Asia/Seoul', 'MM-DD HH24:MI:SS') AS at_kst, extract(epoch FROM now() - a.raised_at)::int AS age_s, a.acked_at, a.acked_by FROM alarm a JOIN sim_run r USING (run_id) LEFT JOIN event_log re ON re.event_id = a.event_id WHERE r.line = '2B' AND a.cleared_at IS NULL ORDER BY (a.acked_at IS NULL) DESC, a.severity DESC, a.raised_at DESC LIMIT 6"
+    },
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "battery-db"
+     },
+     "refId": "C",
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "SELECT to_char(occurred_at AT TIME ZONE 'Asia/Seoul', 'MM-DD HH24:MI:SS') AS at, payload->>'by' AS who, CASE WHEN event_type = 'alarm.acked' THEN '알람 확인 · ' || (payload->>'code') ELSE payload->>'label' END AS label, CASE WHEN event_type = 'alarm.acked' THEN '완료' ELSE payload->>'result' END AS result, payload->>'detail' AS detail FROM event_log WHERE source = '2B' AND payload->>'via' = 'scada' AND event_type IN ('hmi.command', 'alarm.acked') ORDER BY occurred_at DESC LIMIT 8"
+    }
+   ],
+   "options": {
+    "renderMode": "data",
+    "content": "<div></div>",
+    "defaultContent": "<div></div>",
+    "editor": {
+     "format": "none",
+     "language": "html"
+    },
+    "editors": [
+     "afterRender",
+     "styles"
+    ],
+    "helpers": "",
+    "afterRender": "// 2B 원격 조작 — Business Text 판 afterRender (12-07). SCADA의 조작 · 감시 화면.\n// 조작 서버 control/cmd_server.py(127.0.0.1:8792): 로그인 · 원격/현장 모드 · 인터록 · PLC 쓰기 · 기록\n// 공유 DB 쿼리(build_control_bt.py): F 기록 수신 상태 · A 열린 알람 · C 조작 기록(event_log hmi.command · alarm.acked)\n// 5초마다 Grafana가 다시 그려도 입력칸 · 누름 상태가 지워지지 않게 처음 한 번만 틀을 만들고 칸 내용만 바꿈.\nvar el = context.element;\nvar SER = (context.panelData && context.panelData.series) || [];\nfunction rows(ref) {\n  var f = null;\n  for (var i = 0; i < SER.length; i++) if (SER[i].refId === ref) { f = SER[i]; break; }\n  if (!f || !f.fields || !f.fields.length) return [];\n  var n = f.length != null ? f.length : f.fields[0].values.length, out = [];\n  for (var r = 0; r < n; r++) {\n    var o = {};\n    f.fields.forEach(function (fd) { o[fd.name] = fd.values.get ? fd.values.get(r) : fd.values[r]; });\n    out.push(o);\n  }\n  return out;\n}\nvar API = 'http://127.0.0.1:8792';\nvar W = window.__sc2b || (window.__sc2b = { token: null, me: null, st: null, up: false, arm: null, armT: 0, toast: null, busy: false });\ntry { if (!W.token) W.token = sessionStorage.getItem('sc2b_token'); } catch (e) { }\nW.db = { F: rows('F')[0] || {}, A: rows('A'), C: rows('C') };\n\nfunction esc(s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]; }); }\nfunction $(id) { return document.getElementById(id); }\nfunction on(v) { return v === true || v === 1 || v === -1 || (typeof v === 'number' && v !== 0); }\nfunction mmss(s) { s = Math.max(0, Math.round(+s || 0)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + ('0' + m).slice(-2) : m) + ':' + ('0' + x).slice(-2); }\nfunction ago(s) { if (s == null) return '—'; s = Math.max(0, Math.round(+s)); if (s < 120) return s + '초'; if (s < 7200) return Math.round(s / 60) + '분'; if (s < 172800) return Math.round(s / 3600) + '시간'; return Math.round(s / 86400) + '일'; }\n\nvar CMDS = [\n  { k: 'start', t: '운전 시작', b: 'M1950 켬', role: 'operator', cls: 'go' },\n  { k: 'stop', t: '운전 정지', b: 'M1950 끔', role: 'operator', cls: 'halt' },\n  { k: 'alarm_reset', t: '알람 리셋', b: 'M1960 · 래더 알람 해제', role: 'operator' },\n  { k: 'iso_pickup', t: '격리 팩 수거 완료', b: 'M1963 · 레일 끝 팔레트 치움', role: 'operator' },\n  { k: 'lock_release', t: '랙 LOCK 해제', b: 'M1961 · 정지 중만', role: 'engineer' },\n  { k: 'counter_reset', t: '카운터 리셋', b: 'M1920 · 정지 중만', role: 'engineer' }\n];\nvar RANK = { viewer: 0, operator: 1, engineer: 2 };\nvar STN = { '2B-IN': '입고', '2B-ASA': '크레인 A', '2B-ASB': '크레인 B', '2B-ISO': '발열 격리', '2B-INSP': '메인 검사', '2B-RT': '재검사', '2B-PAL': '팔레타이저', '2B-NG': 'NG 벨트', '2B-LINE': '라인 전체' };\n\n// ── 틀(처음 한 번) ──\nvar root = $('sc2b');\nif (!root || !el.contains(root)) {\n  el.innerHTML =\n    '<div id=\"sc2b\" class=\"sc\">' +\n    '<div class=\"top\"><div class=\"ttl\"><span class=\"tag\">2B</span>원격 조작<small>SCADA 감시 · 조작 · 기록</small></div>' +\n    '<div class=\"comm\" id=\"sc-comm\"></div><div class=\"login\" id=\"sc-login\"></div></div>' +\n    '<div class=\"g3\"><section class=\"card\" id=\"sc-line\"></section><section class=\"card\" id=\"sc-mode\"></section><section class=\"card\" id=\"sc-cmds\"></section></div>' +\n    '<div class=\"g2\"><section class=\"card\" id=\"sc-alarm\"></section><section class=\"card\" id=\"sc-log\"></section></div>' +\n    '<div class=\"toast\" id=\"sc-toast\"></div></div>';\n  root = $('sc2b');\n  root.addEventListener('click', onClick);\n  root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && /^sc-(id|pin)$/.test(e.target.id)) login(); });\n  W.loginDrawn = null;\n}\n\nfunction api(path, body) {\n  var o = { method: body ? 'POST' : 'GET', headers: {}, cache: 'no-store' };\n  if (W.token) o.headers['X-Token'] = W.token;\n  if (body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }\n  return fetch(API + path, o).then(function (r) { return r.json().then(function (j) { j._code = r.status; return j; }); });\n}\nfunction toast(msg, kind) { W.toast = { msg: msg, kind: kind || 'info', t: Date.now() }; drawToast(); }\nfunction drawToast() {\n  var t = $('sc-toast'); if (!t) return;\n  if (!W.toast || Date.now() - W.toast.t > 6000) { t.className = 'toast'; t.textContent = ''; return; }\n  t.className = 'toast show ' + W.toast.kind; t.textContent = W.toast.msg;\n}\n\nfunction poll() {\n  if (!$('sc2b')) { clearInterval(W.timer); W.timer = null; return; }\n  var sent = W.token;                                               // 로그인 직전에 보낸 요청의 답이 늦게 와서 새 토큰을 지우지 않게\n  api('/api/status').then(function (st) {\n    W.st = st; W.up = true;\n    if (W.token === sent) {\n      W.me = st.me;\n      if (!st.me && sent) { W.token = null; try { sessionStorage.removeItem('sc2b_token'); } catch (e) { } }\n    }\n    drawAll();\n  }).catch(function () { W.up = false; drawAll(); });\n}\n\nfunction drawAll() { drawComm(); drawLogin(); drawLine(); drawMode(); drawCmds(); drawAlarm(); drawLog(); drawToast(); }\n\nfunction chip(name, ok, txt) { return '<span class=\"cc ' + (ok === true ? 'ok' : ok === false ? 'bad' : 'mid') + '\"><i></i>' + name + ' <b>' + esc(txt) + '</b></span>'; }\nfunction drawComm() {\n  var st = W.st || {}, F = W.db.F || {}, fs = String(F.status || '');\n  var feedOk = /^(RUNNING|IDLE)$/.test(fs) ? true : fs ? false : null;\n  var feedTxt = { RUNNING: '정상', IDLE: '대기', OFF: '꺼짐', STALE: '끊김', JOURNAL_STALE: '기록기 멈춤', FAILED: '전송 실패', BACKLOG: '밀림', NO_COLLECTOR: '없음' }[fs] || '—';\n  if (feedOk === false && F.age_s != null) feedTxt += ' · ' + ago(F.age_s) + ' 전';\n  $('sc-comm').innerHTML =\n    chip('PLC(MX OPC)', W.up ? !!st.opc : null, W.up ? (st.opc ? '연결' : '끊김') : '—') +\n    chip('HMI 중계', W.up ? !!st.relay : null, W.up ? (st.relay ? '연결' : '끊김') : '—') +\n    chip('기록 수신', feedOk, feedTxt) +\n    chip('조작 서버', W.up, W.up ? '연결' : '꺼짐');\n}\n\nfunction drawLogin() {\n  var box = $('sc-login'), me = W.me, key = me ? 'in:' + me.user : (W.up ? 'out' : 'down');\n  if (W.loginDrawn === key) return;                                  // 입력 중인 글자가 지워지지 않게 바뀔 때만 다시 그림\n  W.loginDrawn = key;\n  if (!W.up) { box.innerHTML = '<span class=\"muted\">조작 서버가 꺼져 있어 보기만 됩니다</span>'; return; }\n  if (me) { box.innerHTML = '<span class=\"who\"><b>' + esc(me.name) + '</b> · ' + esc(me.role_ko) + '</span><button class=\"btn sm\" data-act=\"logout\">로그아웃</button>'; return; }\n  box.innerHTML = '<input id=\"sc-id\" placeholder=\"ID\" autocomplete=\"username\" maxlength=\"20\">' +\n    '<input id=\"sc-pin\" type=\"password\" placeholder=\"PIN\" inputmode=\"numeric\" autocomplete=\"current-password\" maxlength=\"12\">' +\n    '<button class=\"btn sm pri\" data-act=\"login\">로그인</button>';\n}\n\nfunction row(k, v, cls) { return '<div class=\"kv\"><span>' + k + '</span><b class=\"' + (cls || '') + '\">' + v + '</b></div>'; }\nfunction drawLine() {\n  var st = W.st, box = $('sc-line');\n  if (!W.up || !st || !st.opc) { box.innerHTML = '<h3>라인 상태 <small>PLC</small></h3><div class=\"empty\">' + (W.up ? 'PLC(MX OPC)에 연결되지 않습니다' : '조작 서버가 꺼져 있습니다') + '</div>'; return; }\n  var p = st.plc || {}, run = on(p.M1950), es = on(p.M1500) || p.X1500 === 0 || p.X1500 === false;\n  var big = es ? ['비상정지', 'bad'] : run ? ['운전 중', 'ok'] : ['정지', 'mid'];\n  var al = (st.alarms || []).map(function (a) { return '<span class=\"al\">' + esc(a.text) + ' <em>' + a.dev + '</em></span>'; }).join('');\n  var y = p.D1904 != null ? (p.D1904 / 10).toFixed(1) + '%' : '—';\n  box.innerHTML = '<h3>라인 상태 <small>PLC 실시간 · ' + esc(st.at || '') + '</small></h3>' +\n    '<div class=\"big ' + big[1] + '\">' + big[0] + '<small>운전 시간 ' + mmss(p.D1540) + '</small></div>' +\n    '<div class=\"cnt\"><div><span>GOOD</span><b>' + (p.D1900 == null ? '—' : p.D1900) + '</b></div><div><span>NG</span><b>' + (p.D1901 == null ? '—' : p.D1901) +\n    '</b></div><div><span>격리</span><b>' + (p.D1902 == null ? '—' : p.D1902) + '</b></div><div><span>합계</span><b>' + (p.D1903 == null ? '—' : p.D1903) + '</b></div><div><span>수율</span><b>' + y + '</b></div></div>' +\n    row('조작반 비상정지', p.X1500 == null ? '?' : p.X1500 ? '풀림' : '눌림', p.X1500 == null ? 'warn' : p.X1500 ? '' : 'bad') +\n    row('조작반 정지 버튼', p.X1502 == null ? '?' : p.X1502 ? '풀림' : '눌림', p.X1502 == null || !p.X1502 ? 'warn' : '') +\n    row('초기화', on(p.M1962) ? '진행 중' : '아님', on(p.M1962) ? 'warn' : '') +\n    '<div class=\"als\">' + (al || '<span class=\"muted\">PLC 알람 없음</span>') + '</div>';\n}\n\nfunction drawMode() {\n  var st = W.st || {}, me = W.me, box = $('sc-mode'), rem = !!st.remote;\n  box.innerHTML = '<h3>조작 모드 <small>원격 명령을 받을지</small></h3>' +\n    '<div class=\"seg\"><button class=\"' + (!rem ? 'cur' : '') + '\" data-act=\"mode\" data-v=\"0\"' + (me && W.up ? '' : ' disabled') + '>현장</button>' +\n    '<button class=\"' + (rem ? 'cur rem' : '') + '\" data-act=\"mode\" data-v=\"1\"' + (me && W.up ? '' : ' disabled') + '>원격</button></div>' +\n    '<p class=\"note\">' + (rem ? '<b class=\"warn\">원격 조작 중</b> · ' + esc(st.remote_by || '') + ' ' + esc(st.remote_at || '') + '에 바꿈'\n      : '현장 모드: 원격 명령은 모두 막힙니다') + '</p>' +\n    '<ul class=\"rules\"><li>조작은 로그인한 사람만, 모든 조작은 기록됩니다</li><li>명령마다 PLC 값을 다시 읽어 조건 확인 → 쓰기 → 처리 확인</li>' +\n    '<li>비상정지는 조작반 버튼으로만(원격 명령 없음)</li></ul>';\n}\n\nfunction blockReason(c) {\n  var st = W.st, me = W.me;\n  if (!W.up) return '조작 서버 꺼짐';\n  if (!me) return '로그인 필요';\n  if ((RANK[me.role] || 0) < RANK[c.role]) return '관리자 권한';\n  if (!st || !st.opc) return 'PLC 연결 없음';\n  if (!st.remote) return '현장 모드';\n  var p = st.plc || {}, run = on(p.M1950);\n  if (c.k === 'start') {\n    if (p.M1950 == null || p.X1500 == null || p.X1502 == null) return 'PLC 값 읽기 실패';\n    if (run) return '운전 중'; if (!p.X1500 || on(p.M1500)) return '비상정지'; if (!p.X1502) return '정지 버튼 눌림'; if (on(p.M1962)) return '초기화 중';\n  }\n  if (c.k === 'stop' && p.M1950 != null && !run) return '정지 상태';   // 운전 비트를 못 읽으면 정지는 막지 않음\n  if ((c.k === 'lock_release' || c.k === 'counter_reset') && run) return '운전 중';\n  return '';\n}\nfunction drawCmds() {\n  var box = $('sc-cmds'), now = Date.now();\n  if (W.arm && now - W.armT > 3000) W.arm = null;\n  box.innerHTML = '<h3>명령 <small>두 번 눌러 실행</small></h3><div class=\"cmds\">' + CMDS.map(function (c) {\n    var why = blockReason(c), armed = W.arm === c.k && !why;\n    return '<button class=\"cmd ' + (c.cls || '') + (armed ? ' armed' : '') + '\" data-act=\"cmd\" data-k=\"' + c.k + '\"' + (why || W.busy ? ' disabled' : '') + '>' +\n      '<b>' + (armed ? '한 번 더 눌러 실행' : c.t) + '</b><small>' + (why ? '<em>' + why + '</em>' : esc(c.b)) + '</small></button>';\n  }).join('') + '</div>';\n}\n\nfunction drawAlarm() {\n  var A = W.db.A || [], me = W.me, box = $('sc-alarm');\n  var pr = { 3: ['◆', '긴급', 'p3'], 2: ['▲', '높음', 'p2'], 1: ['●', '보통', 'p1'] };\n  // battery-db 08: 같은 운전 · 코드 · 대상(entity, 팩 · 셀)의 가장 최근 미확인 알람을 확인하므로 확인 버튼은 그 알람에만(서버도 막음)\n  var newest = {};\n  A.forEach(function (a) { if (!a.acked_at) { var k = a.run_id + '/' + a.code + '/' + (a.ent || ''); if (!newest[k] || +a.id > +newest[k]) newest[k] = a.id; } });\n  var body = A.length ? A.map(function (a) {\n    var p = pr[a.severity] || pr[1], acked = !!a.acked_at, top = newest[a.run_id + '/' + a.code + '/' + (a.ent || '')] === a.id;\n    return '<tr class=\"' + (acked ? 'ack' : 'new') + '\"><td class=\"' + p[2] + '\">' + p[0] + ' ' + p[1] + '</td><td>' + esc(a.at_kst) + '</td><td>' + esc(STN[a.station_code] || a.station_code || '') +\n      '</td><td class=\"msg\">' + esc(a.message) + ' <em>#' + a.run_id + '</em></td><td>' + ago(a.age_s) + '</td><td>' +\n      (acked ? '확인 · ' + esc(a.acked_by || '') : (me && W.up && top ? '<button class=\"btn sm\" data-act=\"ack\" data-id=\"' + a.id + '\">확인</button>'\n        : '<span class=\"muted\">' + (top ? '미확인' : '미확인 · 새 알람 먼저') + '</span>')) + '</td></tr>';\n  }).join('') : '<tr><td colspan=\"6\" class=\"empty\">열린 알람 없음</td></tr>';\n  box.innerHTML = '<h3>열린 알람 <small>미확인 먼저 · 확인 = 봤다는 기록, PLC 알람 끄기는 ‘알람 리셋’</small></h3>' +\n    '<table><thead><tr><th>우선순위</th><th>발생</th><th>위치</th><th>내용</th><th>지속</th><th>상태</th></tr></thead><tbody>' + body + '</tbody></table>';\n}\n\nfunction drawLog() {\n  var C = W.db.C || [], box = $('sc-log');\n  var body = C.length ? C.map(function (c) {\n    var r = String(c.result || ''), cls = r === '완료' ? 'ok' : r === '거부' ? 'warn' : r ? 'bad' : '';\n    return '<tr><td>' + esc(c.at) + '</td><td>' + esc(c.who) + '</td><td>' + esc(c.label) + '</td><td class=\"' + cls + '\">' + esc(r) + '</td><td class=\"msg\">' + esc(c.detail) + '</td></tr>';\n  }).join('') : '<tr><td colspan=\"5\" class=\"empty\">조작 기록 없음</td></tr>';\n  box.innerHTML = '<h3>조작 기록 <small>공유 DB event_log · 누가 · 언제 · 무엇</small></h3>' +\n    '<table><thead><tr><th>시각</th><th>누가</th><th>무엇</th><th>결과</th><th>내용</th></tr></thead><tbody>' + body + '</tbody></table>';\n}\n\nfunction login() {\n  var id = ($('sc-id') || {}).value, pin = ($('sc-pin') || {}).value;\n  if (!id || !pin) { toast('ID와 PIN을 넣으세요', 'warn'); return; }\n  api('/api/login', { user: id, pin: pin }).then(function (j) {\n    if (!j.ok) { toast(j.msg || '로그인 실패', 'bad'); var p = $('sc-pin'); if (p) p.value = ''; return; }\n    W.token = j.token; W.me = { user: j.user, name: j.name, role: j.role, role_ko: j.role_ko };\n    try { sessionStorage.setItem('sc2b_token', j.token); } catch (e) { }\n    toast(j.name + ' 로그인', 'ok'); poll();\n  }).catch(function () { toast('조작 서버에 연결되지 않습니다', 'bad'); });\n}\n\nfunction onClick(e) {\n  var t = e.target.closest ? e.target.closest('[data-act]') : null;\n  if (!t || t.disabled) return;\n  var act = t.getAttribute('data-act');\n  if (act === 'login') return login();\n  if (act === 'logout') { api('/api/logout', {}).finally(function () { W.token = null; W.me = null; try { sessionStorage.removeItem('sc2b_token'); } catch (x) { } poll(); }); return; }\n  if (act === 'mode') {\n    api('/api/mode', { remote: t.getAttribute('data-v') === '1' }).then(function (j) { toast(j.ok ? (j.remote ? '원격 모드' : '현장 모드') : (j.msg || '실패'), j.ok ? 'ok' : 'bad'); poll(); })\n      .catch(function () { toast('조작 서버에 연결되지 않습니다', 'bad'); });\n    return;\n  }\n  if (act === 'ack') {\n    t.disabled = true;\n    api('/api/ack', { alarm_id: +t.getAttribute('data-id') }).then(function (j) { toast(j.msg || (j.ok ? '확인' : '실패'), j.ok ? 'ok' : (j._code === 409 ? 'warn' : 'bad')); })\n      .catch(function () { t.disabled = false; toast('조작 서버에 연결되지 않습니다', 'bad'); });\n    return;\n  }\n  if (act === 'cmd') {\n    var k = t.getAttribute('data-k');\n    if (W.arm !== k || Date.now() - W.armT > 3000) { W.arm = k; W.armT = Date.now(); drawCmds(); setTimeout(drawCmds, 3100); return; }\n    if (Date.now() - W.armT < 400) return;                            // 빠른 더블클릭 한 번으로 실행되지 않게(두 번째 누름은 0.4초 뒤부터)\n    W.arm = null; W.busy = true; drawCmds();\n    var c = CMDS.filter(function (x) { return x.k === k; })[0];\n    toast(c.t + ' 보내는 중…', 'info');\n    api('/api/cmd', { cmd: k }).then(function (j) {\n      W.busy = false; toast((j.msg || '') + (j.detail ? ' · ' + j.detail : ''), j.ok ? 'ok' : (j._code === 409 ? 'warn' : 'bad')); poll();\n    }).catch(function () { W.busy = false; toast('조작 서버에 연결되지 않습니다', 'bad'); drawCmds(); });\n  }\n}\n\nif (W.timer) clearInterval(W.timer);\nW.timer = setInterval(poll, 2000);\ndrawAll(); poll();\n",
+    "styles": "\n& { padding: 0 !important; overflow: auto !important; height: 100%; }\n.sc { background: #0f1115; color: #eef0f4; font-family: \"Malgun Gothic\", \"Segoe UI\", sans-serif; font-size: 15px; line-height: 1.35;\n      padding: 14px 18px 18px; box-sizing: border-box; min-height: 100%; position: relative; }\n.sc * { box-sizing: border-box; }\n.sc h3 { margin: 0 0 12px; font-size: 17px; font-weight: 700; display: flex; align-items: baseline; gap: 10px; }\n.sc h3 small, .sc .ttl small { font-size: 13px; font-weight: 400; color: #8f96a3; }\n.sc .muted { color: #8f96a3; } .sc .empty { color: #8f96a3; padding: 14px 4px; text-align: center; }\n.sc .top { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; flex-wrap: wrap; }\n.sc .ttl { font-size: 22px; font-weight: 700; display: flex; align-items: baseline; gap: 10px; }\n.sc .tag { background: #eef0f4; color: #0f1115; border-radius: 8px; padding: 2px 8px; font-size: 17px; margin-right: 2px; }\n.sc .comm { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }\n.sc .cc { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #2a2f37; background: #181b21; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #aab0ba; }\n.sc .cc b { color: #eef0f4; font-weight: 600; } .sc .cc i { width: 9px; height: 9px; border-radius: 50%; background: #6b7280; }\n.sc .cc.ok i { background: #3fb68b; } .sc .cc.bad { border-color: #7a2f2e; } .sc .cc.bad i { background: #E24B4A; } .sc .cc.bad b { color: #ffb4b3; }\n.sc .login { display: flex; gap: 8px; align-items: center; }\n.sc .login input { background: #0f1115; border: 1px solid #3a414c; color: #eef0f4; border-radius: 8px; padding: 7px 10px; width: 110px; font-size: 14px; }\n.sc .who { color: #aab0ba; } .sc .who b { color: #eef0f4; }\n.sc .btn { background: #232833; color: #eef0f4; border: 1px solid #3a414c; border-radius: 8px; padding: 7px 14px; font-size: 14px; cursor: pointer; }\n.sc .btn.sm { padding: 5px 12px; font-size: 13px; } .sc .btn.pri { background: #2f6fed; border-color: #2f6fed; }\n.sc .btn:disabled { opacity: .45; cursor: default; }\n.sc .g3 { display: grid; grid-template-columns: 1.15fr 0.85fr 1.25fr; gap: 14px; margin-bottom: 14px; }\n.sc .g2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px; }\n.sc .card { background: #181b21; border: 1px solid #2a2f37; border-radius: 14px; padding: 16px 18px; min-width: 0; }\n.sc .big { font-size: 30px; font-weight: 800; display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }\n.sc .big small { font-size: 14px; font-weight: 400; color: #aab0ba; }\n.sc .big.ok { color: #3fb68b; } .sc .big.bad { color: #E24B4A; } .sc .big.mid { color: #cfd3da; }\n.sc .cnt { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }\n.sc .cnt div { background: #12151a; border-radius: 10px; padding: 8px 10px; } .sc .cnt span { display: block; font-size: 12px; color: #8f96a3; }\n.sc .cnt b { font-size: 22px; }\n.sc .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #22262e; font-size: 14px; }\n.sc .kv span { color: #aab0ba; } .sc .bad { color: #ff8a88; } .sc .warn { color: #EF9F27; } .sc .ok { color: #3fb68b; }\n.sc .als { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }\n.sc .al { background: #3a1d1d; border: 1px solid #7a2f2e; color: #ffd0cf; border-radius: 8px; padding: 4px 10px; font-size: 13px; } .sc .al em { color: #c98b8b; font-style: normal; }\n.sc .seg { display: grid; grid-template-columns: 1fr 1fr; background: #12151a; border-radius: 12px; padding: 4px; gap: 4px; margin-bottom: 12px; }\n.sc .seg button { background: transparent; color: #aab0ba; border: 0; border-radius: 9px; padding: 14px 0; font-size: 18px; font-weight: 700; cursor: pointer; }\n.sc .seg button.cur { background: #2a3140; color: #eef0f4; } .sc .seg button.cur.rem { background: #8a5a12; color: #fff3dc; }\n.sc .seg button:disabled { cursor: default; }\n.sc .note { margin: 0 0 10px; font-size: 14px; color: #cfd3da; }\n.sc .rules { margin: 0; padding-left: 18px; color: #8f96a3; font-size: 13px; } .sc .rules li { margin: 3px 0; }\n.sc .cmds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }\n.sc .cmd { text-align: left; background: #232833; border: 1px solid #3a414c; color: #eef0f4; border-radius: 12px; padding: 12px 14px; cursor: pointer; min-height: 64px; }\n.sc .cmd b { display: block; font-size: 17px; } .sc .cmd small { display: block; font-size: 12px; color: #8f96a3; margin-top: 4px; }\n.sc .cmd small em { font-style: normal; color: #EF9F27; }\n.sc .cmd.go:not(:disabled) { border-color: #2e9d62; } .sc .cmd.go:not(:disabled) b { color: #6fdca3; }\n.sc .cmd.halt:not(:disabled) { border-color: #c2412f; } .sc .cmd.halt:not(:disabled) b { color: #ff9b8f; }\n.sc .cmd.armed { background: #8a5a12; border-color: #EF9F27; } .sc .cmd.armed b { color: #fff3dc; }\n.sc .cmd:disabled { opacity: .5; cursor: default; }\n.sc table { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: auto; }\n.sc th { text-align: left; color: #8f96a3; font-weight: 400; font-size: 12px; padding: 4px 8px; border-bottom: 1px solid #2a2f37; white-space: nowrap; }\n.sc td { padding: 7px 8px; border-bottom: 1px solid #22262e; white-space: nowrap; vertical-align: middle; }\n.sc td.msg { white-space: normal; } .sc td em { color: #8f96a3; font-style: normal; font-size: 12px; }\n.sc tr.new td { color: #eef0f4; } .sc tr.ack td { color: #8f96a3; }\n.sc .p3 { color: #ff8a88; font-weight: 700; } .sc .p2 { color: #EF9F27; font-weight: 700; } .sc .p1 { color: #cfd3da; }\n.sc .toast { position: absolute; right: 18px; bottom: 16px; max-width: 640px; padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }\n.sc .toast.show { opacity: 1; } .sc .toast.info { background: #22324d; } .sc .toast.ok { background: #1d4031; } .sc .toast.warn { background: #4a3512; } .sc .toast.bad { background: #4a1d1d; }\n",
+    "wrap": false,
+    "contentPartials": [],
+    "externalStyles": [],
+    "status": ""
+   }
+  }
+ ],
+ "links": [
+  {
+   "title": "트윈",
+   "type": "link",
+   "url": "/d/cellect-2b-twin3",
+   "icon": "dashboard",
+   "keepTime": true,
+   "includeVars": false,
+   "targetBlank": false
+  },
+  {
+   "title": "01 메인",
+   "type": "link",
+   "url": "/d/cellect-2b-main",
+   "icon": "dashboard",
+   "keepTime": true,
+   "includeVars": false,
+   "targetBlank": false
+  },
+  {
+   "title": "02 품질 · 추적",
+   "type": "link",
+   "url": "/d/cellect-2b-quality",
+   "icon": "dashboard",
+   "keepTime": true,
+   "includeVars": false,
+   "targetBlank": false
+  },
+  {
+   "title": "03 보관 · 격리",
+   "type": "link",
+   "url": "/d/cellect-2b-storage",
+   "icon": "dashboard",
+   "keepTime": true,
+   "includeVars": false,
+   "targetBlank": false
+  },
+  {
+   "title": "04 흐름 · 리드타임",
+   "type": "link",
+   "url": "/d/cellect-2b-flow",
+   "icon": "dashboard",
+   "keepTime": true,
+   "includeVars": false,
+   "targetBlank": false
+  }
+ ]
+}

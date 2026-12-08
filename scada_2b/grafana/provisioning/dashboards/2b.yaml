@@ -3,7 +3,7 @@ providers:
   - name: Cellect 2B SCADA
     folder: Cellect 2B SCADA
     type: file
-    disableDeletion: true
+    disableDeletion: false   # 12-06: 파일을 내리면(archive_2b로 옮기면) Grafana 목록에서도 내려가게
     allowUiUpdates: false
     updateIntervalSeconds: 30
     options:

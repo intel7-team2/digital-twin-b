@@ -1,6 +1,6 @@
 // 2B 메인 — Business Text 판 (afterRender 코드). 최종 시안(fio_shots/scada_style_1130/최종시안_원본.html)을 그대로 옮기고
 // 시안의 고정 값 대신 DB 뷰 값을 씀. 쿼리 refId: N 요약 · B 상태 띠 · L 라인 · R 랙 · T 검사 · A 알람 · F 꼬리말.
-// 고치는 곳: 모양은 이 파일, 숫자 · 문구는 schema/10_2b_views.sql, 쿼리는 build_main_bt.py. 만든 뒤 build_main_bt.py 실행.
+// 고치는 곳: 모양은 이 파일, 숫자 · 문구는 schema/12_2b_views.sql, 쿼리는 build_main_bt.py. 만든 뒤 build_main_bt.py 실행.
 var el = context.element;
 var SER = (context.panelData && context.panelData.series) || [];
 function rows(ref) {

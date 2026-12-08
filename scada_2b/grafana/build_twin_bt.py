@@ -6,7 +6,7 @@
       단계는 var-zone(IN · ASRS · ISO · INSP · RT · F2) · var-pack(팩 ID)로 바로 열 수 있음(뒤로 가기 · 공유)
 
 고치는 곳: 모양 · 동작 → bt_twin/main.js, 배경 그림 → bt_twin/line_hero.jpg(Factory I/O 보강판 전체, 발표 4쪽과 같은 사진),
-          숫자 · 문구 → schema/10_2b_views.sql(화면은 SELECT만), 쿼리 → 아래 Q
+          숫자 · 문구 → schema/12_2b_views.sql(화면은 SELECT만), 쿼리 → 아래 Q
 """
 import base64, io, json, os
 H = os.path.dirname(os.path.abspath(__file__))
@@ -58,6 +58,6 @@ dash = {"uid": "cellect-2b-twin", "title": "Cellect 2B · 디지털 트윈 (시�
         "timezone": "Asia/Seoul", "editable": False, "graphTooltip": 0, "refresh": "5s", "schemaVersion": 41,
         "time": {"from": "now-6h", "to": "now"}, "templating": {"list": [RUN_VAR, tbox("zone", "구역"), tbox("pack", "팩")]},
         "panels": [panel], "links": []}
-out = os.path.join(H, "dashboards", "2b", "cellect-2b-twin.json")
+out = os.path.join(H, "dashboards", "archive_2b", "cellect-2b-twin.json")
 io.open(out, "w", encoding="utf-8", newline="\n").write(json.dumps(dash, ensure_ascii=False))
 print("저장", out, round(os.path.getsize(out) / 1024), "KB")

@@ -1656,6 +1656,12 @@
    "type": "link",
    "url": "/d/cellect-2b-flow?${run_id:queryparam}",
    "icon": "dashboard"
+  },
+  {
+   "title": "트윈 · 조작",
+   "type": "link",
+   "url": "/d/cellect-2b-twin3?var-view=ctl",
+   "icon": "dashboard"
   }
  ]
 }

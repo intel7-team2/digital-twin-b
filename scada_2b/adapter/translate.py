@@ -222,9 +222,16 @@ class Rules:
                 f"IF v_n = 0 THEN RAISE EXCEPTION '2B 번역기: 고칠 행 없음 — %', {lit(what)} USING ERRCODE = 'P0002'; END IF;"]
 
     @staticmethod
-    def projected(eid):
-        """08 트리거가 이 행을 alarm 표로 옮겼는지. 못 옮겼으면(event_projection.error) 오류(P0003) → 이 사건은 '실패'(조용히 알람이 빠지지 않게)"""
-        return [f"IF NOT EXISTS (SELECT 1 FROM event_projection WHERE event_id = {lit(eid)} AND target = 'alarm' AND error IS NULL) THEN",
+    def projected(eid, already_acked=None):
+        """08 트리거가 이 행을 alarm 표로 옮겼는지. 못 옮겼으면(event_projection.error) 오류(P0003) → 이 사건은 '실패'(조용히 알람이 빠지지 않게).
+        already_acked=(run, code): 해제 앞 행(alarm.acked)용. 조작 화면에서 먼저 '확인'한 알람이면 08(12/1판)이 확인을 건너뜀
+        ('skip: no open alarm') → 같은 운전 · 코드에 확인된 채 열린 알람이 있으면 통과(12-07 운전 #57에서 발견). 뒤 cleared는 그대로 엄격히 봄"""
+        ok = f"SELECT 1 FROM event_projection WHERE event_id = {lit(eid)} AND target = 'alarm' AND error IS NULL"
+        if already_acked:
+            run, code = already_acked
+            ok = (f"{ok}) AND NOT (EXISTS (SELECT 1 FROM event_projection WHERE event_id = {lit(eid)} AND target = 'skip: no open alarm' AND error IS NULL)"
+                  f" AND EXISTS (SELECT 1 FROM alarm WHERE run_id = {run} AND code = {lit(code)} AND cleared_at IS NULL AND acked_at IS NOT NULL)")
+        return [f"IF NOT EXISTS ({ok}) THEN",
                 f"  RAISE EXCEPTION '2B 번역기: 알람이 alarm 표로 옮겨지지 않음(08 트리거) — %', "
                 f"coalesce((SELECT coalesce(error, target) FROM event_projection WHERE event_id = {lit(eid)}), '옮긴 기록 없음') USING ERRCODE = 'P0003';",
                 "END IF;"]
@@ -271,7 +278,7 @@ class Rules:
         return ([f"IF NOT EXISTS (SELECT 1 FROM alarm WHERE run_id = {run} AND code = {lit(code)} AND cleared_at IS NULL) THEN",
                  f"  RAISE EXCEPTION '2B 번역기: 고칠 행 없음 — %', {lit(what)} USING ERRCODE = 'P0002';",
                  "END IF;"]
-                + self.projected(eid)
+                + self.projected(eid, already_acked=(run, code))
                 + [self.log_row(clr, station, self.etype("alarm.clear"), P, run, {"code": code, "by": by, "acked_event": eid}, A, nxt)]
                 + self.projected(clr))
 

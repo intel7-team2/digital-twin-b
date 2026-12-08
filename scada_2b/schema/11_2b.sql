@@ -1,7 +1,8 @@
 -- 2B(후공정 디지털 트윈 · digital-twin-b) 테이블 · 스테이션 · 권한 — 시안 (11-30 처음, 12-01 2A 방식에 맞춤 · 팀 합의 전)
 -- battery-db의 01~08 다음에 실행(06_collector.sql · 08_event_projection.sql 필요). 여러 번 실행해도 된다 (IF NOT EXISTS · ON CONFLICT).
---   psql -d battery -f 09_2b.sql      (권한 부분은 관리자 계정으로)
---   12-01 파일 번호: battery-db에 06(수집기) · 08(이벤트 → 테이블)이 생겨서 2B는 09 · 10 (예전 08_2b · 09_2b_views)
+--   psql -d battery -f 11_2b.sql      (권한 부분은 관리자 계정으로)
+--   12-07 파일 번호: battery-db에 09_pack_binding · 10_2a_lane_box(2A)가 생겨서 2B는 11 · 12.
+--   (이전) 12-01 파일 번호: battery-db에 06(수집기) · 08(이벤트 → 테이블)이 생겨서 2B는 09 · 10 (예전 08_2b · 09_2b_views)
 --
 -- 기준 (battery-db docs/architecture-proposal.md §4 "새 라인 붙이기")
 --   * 2B는 이 파일의 post_* 테이블만 쓴다. 팩 라인(pack, pack_slot, pack_inspection) · 2A 테이블은 읽기만.
@@ -27,7 +28,7 @@
 DO $$
 BEGIN
     IF to_regclass('public.collector_health') IS NULL OR to_regclass('public.event_projection') IS NULL THEN
-        RAISE EXCEPTION '09_2b.sql: battery-db 06_collector.sql · 08_event_projection.sql을 먼저 적용하세요';
+        RAISE EXCEPTION '11_2b.sql: battery-db 06_collector.sql · 08_event_projection.sql을 먼저 적용하세요';
     END IF;
 END $$;
 

@@ -8,8 +8,8 @@
 
 | 파일 | 내용 |
 |---|---|
-| `schema/09_2b.sql` | 2B 테이블 5개(`post_criteria` · `post_pack` · `post_storage` · `post_test` · `post_result`) + 알람 안내표 `post_alarm_guide`, 스테이션 11개, `writer_2b` 권한. battery-db 01~08 다음에 실행(06 · 08 없으면 멈춤). 예전 이름 08_2b.sql |
-| `schema/10_2b_views.sql` | 지표 뷰 10개(`v_2b_run_kpi` · `v_2b_test` · `v_2b_rack` · `v_2b_ng_cause` · `v_2b_pack_timeline` · `v_2b_cell_trace` · `v_2b_pack_leadtime` · `v_2b_flow` · `v_2b_flow_nodes` · `v_2b_flow_edges`) + 수신 상태 `v_2b_feed`(06 `v_collector_status`) + 다음 판 메인 화면용 6개. 예전 이름 09_2b_views.sql |
+| `schema/11_2b.sql` | 2B 테이블 5개(`post_criteria` · `post_pack` · `post_storage` · `post_test` · `post_result`) + 알람 안내표 `post_alarm_guide`, 스테이션 11개, `writer_2b` 권한. battery-db 01~08 다음에 실행(06 · 08 없으면 멈춤). 예전 이름 08_2b.sql |
+| `schema/12_2b_views.sql` | 지표 뷰 10개(`v_2b_run_kpi` · `v_2b_test` · `v_2b_rack` · `v_2b_ng_cause` · `v_2b_pack_timeline` · `v_2b_cell_trace` · `v_2b_pack_leadtime` · `v_2b_flow` · `v_2b_flow_nodes` · `v_2b_flow_edges`) + 수신 상태 `v_2b_feed`(06 `v_collector_status`) + 다음 판 메인 화면용 6개. 예전 이름 09_2b_views.sql |
 | `tools/make_fake_2b.py` → `test/fake_2b_runs.sql` | 화면 개발용 데이터(`purpose = 'fake'`). 우리 실제 PLC 시험 5회(v9e · hmi1 · demo1130 · mount3 · spin1, 52팩)의 계측 엔진 DB + 중계 기록에서 옮김 |
 | `test/fake_2b_cleanup.sql` | 2B 가짜 운전만 지움(2A · 팩 라인 데이터는 그대로) |
 | `test/screen_states*.sql` | 다음 판 메인 화면 시험(메인 검사 응답 없음 · 비상정지 · 수신 끊김). `_feed_ok`(수신 '방금' — 찍기 직전에) · `_feed_lost`(100초 전으로) · `_cleanup` |
@@ -57,7 +57,8 @@ D:\seojung\tools\pg16\pgsql\bin\pg_ctl.exe -D D:\seojung\tools\pgdata -o "-p 543
 powershell -ExecutionPolicy Bypass -File D:\seojung\digital-twin-b\scada_2b\grafana\Start-Grafana-2B.ps1
 ```
 
-DB를 처음부터 만들 때: battery-db `schema/01~08`(06 · 08 꼭) → `schema/09_2b.sql` → `schema/10_2b_views.sql`.
+DB를 처음부터 만들 때: battery-db `schema/01~10`(06 · 08 꼭) → `schema/11_2b.sql` → `schema/12_2b_views.sql`.
+  - 12-07: 공용 서버처럼 표 주인은 `battery`(08 트리거 함수가 battery 권한으로 sim_run을 읽음 — postgres 주인이면 writer_2b 전송이 'permission denied for table sim_run'으로 막힘). battery-db 최신(ff3bcfe, 08 12/1 판: 알람 확인을 같은 entity 먼저)으로 새 DB를 만들어 지난 실시간 운전 13회 모두 같음 확인.
 
 데이터를 다시 만들 때: `py -3.12 tools/make_fake_2b.py` → `psql -p 5434 -U postgres -d battery -f test/fake_2b_cleanup.sql -f test/fake_2b_runs.sql`
 

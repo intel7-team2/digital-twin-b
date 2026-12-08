@@ -290,6 +290,6 @@ RUN_VAR = {"name": "run_id", "label": "운전", "type": "query", "datasource": D
 dash = {"uid": "cellect-2b-main-next", "title": "Cellect 2B · 01 메인 (다음 판 · 검토용)", "tags": ["2B", "검토용"], "timezone": "Asia/Seoul",
         "editable": False, "graphTooltip": 0, "refresh": "5s", "schemaVersion": 41, "time": {"from": "now-6h", "to": "now"},
         "templating": {"list": [RUN_VAR]}, "panels": panels, "links": []}
-out = os.path.join(H, "dashboards", "2b", "cellect-2b-main-next.json")
+out = os.path.join(H, "dashboards", "archive_2b", "cellect-2b-main-next.json")
 io.open(out, "w", encoding="utf-8", newline="\n").write(json.dumps(dash, ensure_ascii=False, indent=1))
 print("저장", out, len(panels), "패널")

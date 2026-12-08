@@ -1,0 +1,17 @@
+{
+ "_note": "저장소 밖에 둠: 기본 ~/.scada_2b/operators.json(환경 변수 SCADA2B_OPERATORS로 바꿈). 이 예시를 복사해 값만 채움. pin_sha256 = sha256(salt + PIN), PIN 원문은 받지 않음. role: operator(운전원) | engineer(관리자)",
+ "operators": {
+  "op1": {
+   "name": "운전원 1",
+   "role": "operator",
+   "salt": "<무작위>",
+   "pin_sha256": "<sha256(salt+PIN)>"
+  },
+  "eng1": {
+   "name": "관리자 1",
+   "role": "engineer",
+   "salt": "<무작위>",
+   "pin_sha256": "<sha256(salt+PIN)>"
+  }
+ }
+}
