@@ -3,7 +3,7 @@
 SQLite(일지 · 계측 엔진 DB · Grafana)는 파일 복사 대신 백업 기능으로(쓰는 중이어도 온전한 사본)."""
 import datetime as dt, hashlib, io, os, shutil, sqlite3, subprocess, sys, zipfile
 sys.stdout.reconfigure(encoding="utf-8")
-SRC = r"D:\seojung\digital-twin-b\scada_2b"
+SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # scada_2b
 RUNS_DIR = r"D:\seojung\fio_shots"
 RUNS = ["v9e", "demo1", "hmi1", "demo1130", "mount3", "spin1", "jr1", "jr2"]
 BIN = r"D:\seojung\tools\pg16\pgsql\bin"

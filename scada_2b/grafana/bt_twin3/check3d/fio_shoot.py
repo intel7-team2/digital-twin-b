@@ -1,17 +1,17 @@
 # -*- coding: utf-8 -*-
 """Factory I/O를 시점별 씬 사본으로 열어 화면을 찍는다(원본 V7_plc_3.factoryio는 읽기만).
 사용: py -3.12 fio_shoot.py [시점 이름 ...]   (없으면 views.json 전부)  → check3d/fio/<이름>.jpg
-씬 사본: factoryio_test/tmp_cam3d.factoryio (매번 덮어씀 · 커밋 금지 대상)"""
+씬 사본: scene/tmp_cam3d.factoryio (매번 덮어씀 · 커밋 금지 대상)"""
 import ctypes, json, os, re, socket, struct, subprocess, sys, time
 ctypes.windll.user32.SetProcessDPIAware()
 from PIL import ImageGrab
 H = os.path.dirname(os.path.abspath(__file__))
-R = r"D:\seojung\digital-twin-b"
-sys.path.insert(0, os.path.join(R, "computer_use"))
+R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))   # 저장소 맨 위
+sys.path.insert(0, os.path.join(R, "line"))   # fio_scene (final: line/)
 import fio_scene as F
 EXE = r"C:\Program Files (x86)\Real Games\Factory IO\Factory IO.exe"
-SRC = os.path.join(R, "factoryio_test", "V7_plc_3.factoryio")
-DST = os.path.join(R, "factoryio_test", "tmp_cam3d.factoryio")
+SRC = os.path.join(R, "scene", "V7_plc_3.factoryio")
+DST = os.path.join(R, "scene", "tmp_cam3d.factoryio")
 OUT = os.path.join(H, "fio"); os.makedirs(OUT, exist_ok=True)
 base = F.load(SRC)
 V = json.load(open(os.path.join(H, "views.json"), encoding="utf-8"))

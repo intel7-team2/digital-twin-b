@@ -23,7 +23,7 @@ from urllib.parse import urlparse
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 H = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.abspath(os.path.join(H, "..", "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(H, "..", "..", "line")))   # plc_link (final: line/)
 import plc_link as P                                                   # noqa: E402
 
 PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8792

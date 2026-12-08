@@ -7,7 +7,7 @@ GX Works2 심플 프로젝트 래더 편집 화면의 [편집] → [CSV 파일�
   - 1행 프로젝트 이름, 2행 "PLC 정보:" + 기종, 3행 열 이름
   - 명령 1개 = 첫 행(스텝 번호 · 행 간 스테이트먼트 · 명령 · 첫 피연산자) + 피연산자마다 한 행
 사용:
-  python plc/mnemonic_to_gxw_csv.py plc/ladder_mnemonic_v6.txt test_results/B_v6_ladder_import.csv
+  python plc/mnemonic_to_gxw_csv.py plc/v3/ladder_mnemonic_v3.txt <출력.csv>
 목록에 "; @PROGRAM 이름" 줄이 있으면 프로그램 파일마다 따로 만듭니다: <출력>_<이름>.csv (예: B_v6_ladder_import_RFID.csv).
 GX Works2에서 같은 이름의 프로그램을 만들고 각각 [CSV 파일에서 읽기], PLC 파라미터 [프로그램 설정]에 위 순서대로 스캔 등록.
 """

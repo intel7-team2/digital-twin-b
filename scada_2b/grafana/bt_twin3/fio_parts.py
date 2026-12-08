@@ -3,7 +3,7 @@
 사용: py -3.12 fio_parts.py [씬 파일] [출력 json]"""
 import json, math, os, sys, xml.etree.ElementTree as ET
 H = os.path.dirname(os.path.abspath(__file__))
-src = sys.argv[1] if len(sys.argv) > 1 else r"D:\seojung\digital-twin-b\factoryio_test\V7_plc_3.factoryio"
+src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scene", "V7_plc_3.factoryio")
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(H, "fio_parts.json")
 root = ET.parse(src).getroot()
 parts = []

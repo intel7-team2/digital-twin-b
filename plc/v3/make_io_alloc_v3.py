@@ -3,9 +3,9 @@ v3 래더 I/O 할당표 만들기 (11-27, 안건 A30)
 
 래더 명령어 목록(plc/v3/ladder_mnemonic_v3.txt)에 실제로 나오는 번지를 모두 모아
 뜻 · 출처 · 쓰는 프로그램 · MX OPC 등록 여부를 한 표로 만듭니다.
-  - 설명 출처: Factory I/O 번지 안(computer_use/fio_io_map_v6.csv) → 내부 번지 배정(plc/ladder_alloc_v6.csv)
+  - 설명 출처: Factory I/O 번지 안(line/fio_io_map_v6.csv) → 내부 번지 배정(plc/ladder_alloc_v6.csv)
     → v3 스텝 릴레이(plc/v3/steps_relay_v3.md) → 이 파일의 V3_EXTRA(v3에서 더한 번지)
-  - MX OPC 등록: test_results/MXOPC_B_v7g.mdb 태그 이름(computer_use/mxopc_db.py로 읽음, 없으면 빈칸)
+  - MX OPC 등록: plc/mxopc/MXOPC_B_v7g.mdb 태그 이름(line/mxopc_db.py로 읽음, 없으면 빈칸)
 사용:
   python plc/v3/make_io_alloc_v3.py          → plc/v3/io_alloc_v3.csv · plc/v3/io_alloc_v3.md
 """
@@ -18,10 +18,10 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MNEMONIC = os.path.join(HERE, "ladder_mnemonic_v3.txt")
-FIO_MAP = os.path.join(ROOT, "computer_use", "fio_io_map_v6.csv")
+FIO_MAP = os.path.join(ROOT, "line", "fio_io_map_v6.csv")
 ALLOC = os.path.join(ROOT, "plc", "ladder_alloc_v6.csv")
 STEPS_MD = os.path.join(HERE, "steps_relay_v3.md")
-MDB = os.path.join(ROOT, "test_results", "MXOPC_B_v7g.mdb")
+MDB = os.path.join(ROOT, "plc", "mxopc", "MXOPC_B_v7g.mdb")
 
 # v3에서 더했거나 배정 초안 · 번지 안에 뜻이 없는 번지 (11-27 기준)
 V3_EXTRA = {
@@ -139,7 +139,7 @@ def load_steps():
 
 def load_opc():
     try:
-        sys.path.insert(0, os.path.join(ROOT, "computer_use"))
+        sys.path.insert(0, os.path.join(ROOT, "line"))
         import mxopc_db as M
         # 11-27: v7d부터 허브(가상 래더 설명용) 읽기 전용 태그('ladder (dtwin-hub)')도 들어 있음 → 그것은 '등록'으로 세지 않음
         out = M.run_vbs('Set r = cn.Execute("SELECT Name, Description FROM MX_DataTagsRoot")\r\ns=""\r\nDo While Not r.EOF\r\n'
@@ -221,7 +221,7 @@ def main():
           "래더를 바꾸면 다시 실행하세요. 같은 내용의 CSV: `io_alloc_v3.csv`.", "",
           "- 확정 방식(11-27 사용자 지시): 11-20 배정 초안(`plc/ladder_alloc_v6.csv`)과 v3에서 더한 번지를 **그대로 확정**. 번지 범위는 1500~19FF(Factory I/O · HMI · Python과 같은 블록)",
           "- C 인계 값(`M1510` · `D1516` · `D1518` · 팩 전압)을 PLC에 쓰는 주체: **`measurement_engine.py serve`**로 정함 — 구현은 공유 DB 연결(A14) 때. 그 전까지는 시험 도구(`opc_outside.py`)가 대신 씀",
-          "- MX OPC 등록 = `test_results/MXOPC_B_v7g.mdb`에 태그가 있음(HMI · Python이 읽고 쓰는 번지). 래더 안에서만 쓰는 번지는 등록하지 않음",
+          "- MX OPC 등록 = `plc/mxopc/MXOPC_B_v7g.mdb`에 태그가 있음(HMI · Python이 읽고 쓰는 번지). 래더 안에서만 쓰는 번지는 등록하지 않음",
           "", "| 구분 | 개수 |", "|---|---|"] + [f"| {k} | {v} |" for k, v in cnt.items()] + ["", "| " + " | ".join(head) + " |",
                                                                                          "|" + "---|" * len(head)]
     md += ["| " + " | ".join(c.replace("|", "/") for c in r) + " |" for r in rows]

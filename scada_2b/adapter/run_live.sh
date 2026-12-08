@@ -11,7 +11,7 @@
 set -u
 N=${1:?이름}; PLAN=${2:-1,1L,1,H,1,1}; CFG=${3:-config_local.toml}
 HERE=$(cd "$(dirname "$0")" && pwd)
-RR=/d/seojung/digital-twin-b/test_results/B_v6_d23/run_real.sh
+RR="$(cd "$(dirname "$0")/../.." && pwd)/line/run_real.sh"   # final: 실행 스크립트는 line/
 export OUT=${OUT:-D:/seojung/fio_shots}
 # 기본 = 지금 메인(12-01 보강판): 씬 V7_plc_3 + 래더 B_v7m(NG 놓기 854). GX Simulator2에는 B_v7m.gxw를 열어 시뮬레이션을 켜 둘 것
 # (옛 판으로 돌리려면 SCENE=V7_plc_2.factoryio LADDER="B_v7 (v3 297회로)" + GX에 B_v7.gxw)
